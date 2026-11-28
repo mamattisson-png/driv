@@ -66,7 +66,7 @@ function freeTrainView() {
     }
     actsOn(date).forEach((a, i) => items.push(row("aktivitet", "actic", esc(a.name), esc(`${when} · ${actLine(a)} · ${actKcal(a)} kcal`), `data-actedit="${i}" data-actdate="${date}"`, icon("edit", 18))));
   }
-  const L = tpls().filter(p => !p.hjalp);
+  const L = tpls();
   return `<div class="muted small toplabel">Vecka ${weekNo(TODAY)} · ${passGoal(passes)}</div><h1>Träna</h1>
     ${bar}
     <div class="row between freehead"><span class="muted small">Inget schema · du loggar fritt</span><button class="linkbtn2" data-tab="upplagg">Välj schema${icon("right", 14)}</button></div>

@@ -1,46 +1,54 @@
-"""Passhjälp: tre frågor ger ett pass som passar utrustningen och kan startas eller sparas."""
+"""Passhjälp: några frågor ger ett förslag på ett helt schema, som sparas i Träningsschema."""
 from conftest import start, go
 
 
-def answer(page, mins="30", place="hemma", focus="hel"):
+def answer(page, goal="muskler", days="4", mins="45", place="gym", level="van"):
     go(page, 'pass')
     page.click('[data-phopen]')
-    page.click(f'[data-phmin="{mins}"]')
-    page.click(f'[data-phplace="{place}"]')
-    page.click(f'[data-phfocus="{focus}"]')
+    for v in (goal, days, mins, place, level):
+        page.click(f'[data-phans="{v}"]')
 
 
-def test_questions_give_pass_that_fits_gear(page):
+def test_answers_give_schedule_and_it_is_saved_in_schema(page):
     start(page)
-    answer(page, "30", "bw", "hel")
-    ids = page.evaluate("ph.picks")
-    assert len([i for i in ids if i]) == 4 and len(set(ids)) == len(ids)
-    assert page.evaluate("ph.picks.every(id => fitsGear(id, 'bw'))")
-    before = page.evaluate("ph.picks[0]")
-    page.click('[data-phswap="0"]')
-    assert page.evaluate("ph.picks[0]") != before
+    answer(page, "muskler", "4", "30", "gym", "van")
+    assert 'Över/Underkropp' in page.text_content('.ph-prog')
+    page.click('[data-phuse]')
+    assert page.evaluate("tab") == "upplagg"
+    assert page.locator('.ph-from').count() == 1
+    # Inget ändras förrän man sparar i Träningsschema
+    assert page.evaluate("S.plan.program") == "ppl"
+    page.click('[data-savesetup]')
+    assert page.evaluate("S.plan.program") == "overunder"
+    assert page.evaluate("S.plan.days.length") == 4
+    assert page.evaluate("S.plan.days.every(d => d.ex.length <= 4)")
 
 
-def test_back_and_close(page):
+def test_place_and_goal_pick_program(page):
     start(page)
-    go(page, 'pass')
-    page.click('[data-phopen]')
-    page.click('[data-phmin="45"]')
+    answer(page, "muskler", "3", "60", "bw", "ny")
+    assert 'Calisthenics' in page.text_content('.ph-prog')
     page.click('[data-phback]')
-    assert page.locator('[data-phmin]').count() == 4
+    page.click('[data-phback]')
+    page.click('[data-phans="gym"]')
+    page.click('[data-phans="ny"]')
+    assert 'Helkropp' in page.text_content('.ph-prog')
+    page.evaluate("ph = null; render()")
+    page.click('[data-phopen]')
+    for v in ("styrka", "3", "45", "gym", "van"):
+        page.click(f'[data-phans="{v}"]')
+    assert '5×5' in page.text_content('.ph-prog')
+
+
+def test_back_close_and_link_from_schema(page):
+    start(page)
+    go(page, 'pass')
+    page.click('[data-phopen]')
+    page.click('[data-phans="form"]')
+    page.click('[data-phback]')
+    assert page.locator('[data-phans="muskler"]').count() == 1
     page.click('[data-phclose]')
     assert page.locator('[data-phopen]').count() == 1
-
-
-def test_start_runs_hidden_pass_and_save_makes_own(page):
-    start(page)
-    answer(page, "20", "hemma", "over")
-    page.click('[data-phsave]')
-    assert page.evaluate("tpls().filter(p => !p.hjalp).length") == 1
-    page.click('[data-phstart]')
-    assert page.evaluate("focus && focus.dayId") == "tpl-hjalp"
-    assert page.evaluate("tpls().filter(p => p.hjalp).length") == 1
-    # Det tillfälliga passet syns inte bland egna pass
-    page.evaluate("focus = null; ph = null; render()")
-    go(page, 'pass')
-    assert 'Överkropp · 20' not in page.text_content('[data-trsheet="tpls"]')
+    page.evaluate("setupFrom = 'pass'; tab = 'upplagg'; render()")
+    page.click('.ph-link')
+    assert page.locator('.phv').count() == 1

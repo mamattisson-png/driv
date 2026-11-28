@@ -2787,9 +2787,13 @@ body:has(.frestv) .rest { display: none; }
 .ph-ex { display: flex; align-items: center; gap: 12px; min-height: 64px; }
 .ph-ex + .ph-ex { border-top: 1px solid var(--line); }
 .ph-ex .grow { display: flex; flex-direction: column; gap: 2px; } .ph-ex b { font-weight: 600; } .ph-ex small { color: var(--muted); font-size: 13px; }
-.ph-ex .small { display: flex; align-items: center; gap: 6px; flex: none; }
-.ph-f { width: 48px; height: 48px; border-radius: 14px; background: #0b0c0e; display: grid; place-items: center; overflow: hidden; flex: none; } .ph-f svg { height: 44px; width: auto; }
-.ph-save { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+.ph-days { grid-template-columns: repeat(5, 1fr); } .ph-days .ph-opt { min-height: 84px; padding: 10px 4px; }
+.ph-prog { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; } .ph-prog b { font: 600 18px "Unbounded", sans-serif; }
+.ph-ex { padding: 10px 0; } .ph-ex small { line-height: 1.35; }
+.ph-dot { width: 36px; height: 36px; border-radius: 18px; background: var(--card2, #202329); display: grid; place-items: center; font-weight: 700; flex: none; align-self: flex-start; }
+.ph-note { text-align: center; margin: 12px 8px 0; }
+.ph-from { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; margin: 0 0 14px; border-color: var(--accent); }
+.ph-link { display: flex; align-items: center; gap: 8px; background: none; border: 0; color: var(--accent-text); font: inherit; font-weight: 600; padding: 4px 4px 14px; }
 .up-goal2 { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 20px; background: rgba(255, 138, 71, .12); color: var(--text); font: inherit; text-align: left; }
 .up-goal2 .grow { display: flex; flex-direction: column; gap: 2px; } .up-goal2 small { color: var(--muted); font-size: 13px; } .up-goal2 > svg:first-child { color: var(--accent-text); }
 .up-opt { margin-top: 26px; padding: 18px; border-radius: 22px; border: 1.5px dashed var(--line-strong); }

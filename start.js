@@ -234,6 +234,8 @@ function upplaggView() {
   const prog = k === "gym" || k === "both";
   return `<button class="backbtn backlink" data-cancelsetup>${icon("left", 18)}${back}</button>
     <h1>Träningsschema</h1>
+    ${draft.fromHelp ? `<p class="card ph-from">${icon("idea", 18)}<span>Förslag från Passhjälp. Ändra det du vill och tryck <b>Spara schema</b>.</span></p>`
+      : `<button class="ph-link" data-phopen>${icon("idea", 16)}Osäker? Låt Passhjälp föreslå ett schema</button>`}
     ${head("Hur vill du träna?")}
     ${onbKinds()}
     ${prog ? `${head(k === "both" ? "Gymprogram" : "Program")}
