@@ -2773,6 +2773,23 @@ body:has(.frestv) .rest { display: none; }
 .msk-zoom { position: absolute; right: 2px; bottom: 2px; width: 20px; height: 20px; border-radius: 10px; display: grid; place-items: center; background: var(--card-2); color: var(--text); }
 .figzoom .figbig { display: grid; place-items: center; height: min(62vh, 420px); margin-top: 8px; border-radius: 20px; background: #0b0c0e; }
 .figzoom .figbig svg { width: 100%; height: 100%; }
+.phv h1 { margin: 18px 4px 16px; }
+.ph-dots { display: flex; gap: 6px; margin: 8px 4px 0; } .ph-dots i { flex: 1; height: 4px; border-radius: 2px; background: var(--line-strong); } .ph-dots i.on { background: var(--accent); }
+.ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ph-list { display: flex; flex-direction: column; gap: 10px; }
+.ph-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 76px; padding: 16px 18px; border-radius: 20px; border: 1.5px solid var(--line); background: var(--card); color: var(--text); font: inherit; text-align: left; }
+.ph-grid .ph-opt { align-items: center; justify-content: center; text-align: center; min-height: 100px; }
+.ph-opt b { font: 700 19px "Unbounded", sans-serif; } .ph-list .ph-opt b { font: 600 17px "Lexend", sans-serif; }
+.ph-opt small { color: var(--muted); font-size: 13px; }
+.ph-opt.on { border-color: var(--accent); }
+.ph-sum { margin: -8px 4px 14px; }
+.ph-exs { display: flex; flex-direction: column; border-radius: 22px; background: var(--card); border: 1px solid var(--line); padding: 4px 12px; margin-bottom: 16px; }
+.ph-ex { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.ph-ex + .ph-ex { border-top: 1px solid var(--line); }
+.ph-ex .grow { display: flex; flex-direction: column; gap: 2px; } .ph-ex b { font-weight: 600; } .ph-ex small { color: var(--muted); font-size: 13px; }
+.ph-ex .small { display: flex; align-items: center; gap: 6px; flex: none; }
+.ph-f { width: 48px; height: 48px; border-radius: 14px; background: #0b0c0e; display: grid; place-items: center; overflow: hidden; flex: none; } .ph-f svg { height: 44px; width: auto; }
+.ph-save { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
 .up-goal2 { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 20px; background: rgba(255, 138, 71, .12); color: var(--text); font: inherit; text-align: left; }
 .up-goal2 .grow { display: flex; flex-direction: column; gap: 2px; } .up-goal2 small { color: var(--muted); font-size: 13px; } .up-goal2 > svg:first-child { color: var(--accent-text); }
 .up-opt { margin-top: 26px; padding: 18px; border-radius: 22px; border: 1.5px dashed var(--line-strong); }
@@ -3050,6 +3067,7 @@ button.hstatbtn .muted { display: inline-flex; align-items: center; gap: 2px; co
 <script src="malrutiner.js"></script>
 <script src="paus.js"></script>
 <script src="kortpass.js"></script>
+<script src="passhjalp.js"></script>
 <script src="varden.js"></script>
 <script src="grafer.js"></script>
 <script src="app.js"></script>

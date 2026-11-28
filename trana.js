@@ -130,7 +130,8 @@ function traningView() {
     <section class="h3-list">${acts.map((a, i) => row("aktivitet", esc(a.name), esc([actLine(a), `${actKcal(a)} kcal`, actCounts(a) ? "+1 pass" : ""].filter(Boolean).join(" · ")), `data-actedit="${i}" data-actdate="${TODAY}"`, "edit")).join("")}</section>` : ""}
     <div class="klabel h3-sec">Mer</div>
     <section class="h3-list">
-      ${row("trana", "Egna pass", tpls().length ? esc(tpls().map(p => p.name).join(", ")) : "Skapa pass för jobbet, hemma eller resan", 'data-trsheet="tpls"')}
+      ${row("idea", "Passhjälp", "Tre frågor, sedan ett färdigt pass", "data-phopen")}
+      ${row("trana", "Egna pass", tpls().filter(p => !p.hjalp).length ? esc(tpls().filter(p => !p.hjalp).map(p => p.name).join(", ")) : "Skapa pass för jobbet, hemma eller resan", 'data-trsheet="tpls"')}
       ${row("search", "Övningar", `${Object.keys(EX).length} övningar och stretch · sök och läs instruktioner`, "data-exlib")}
       ${row("aktivitet", "Logga annan träning", "Utanför schemat · padel, löpning, EMS …", `data-actnew="" data-actdate="${TODAY}"`, "plus")}
     </section>
@@ -197,7 +198,7 @@ function fixView(d) {
 }
 let tplNew = null;   // { name, gear } medan ett eget pass skapas
 function tplSheet() {
-  const L = tpls();
+  const L = tpls().filter(p => !p.hjalp);
   const form = tplNew ? `<section class="card tplnew"><label class="field">Namn<input id="tplnewname" maxlength="30" value="${esc(tplNew.name)}" placeholder="Till exempel Jobbet"></label>
       <div class="row sheetbtns"><button class="grow" data-tplnewcancel>Avbryt</button><button class="grow primary" data-tplcreate>Skapa och välj övningar</button></div></section>`
     : `<button class="primary wide" data-tplnew>${icon("plus", 16)}Skapa eget pass</button>`;

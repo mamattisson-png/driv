@@ -1289,6 +1289,7 @@ const VIEWS = {
 
   pass() {
     if (editDate) return pastView();
+    if (ph && !focus) return phView();
     if (fixPass && !focus) return fixView(dayById(fixPass) || currentPassDay());
     if (focus && !editing && !focus.suspended) return focusView();
     const d = currentPassDay();
