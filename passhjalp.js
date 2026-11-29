@@ -67,7 +67,7 @@ function phView() {
   }
   const [prog, why] = phProgram(ph), days = phDays(ph, prog);
   const place = { gym: "Gym", hemma: "Hemma", bw: "Utan vikter" }[ph.place];
-  const list = days.map(d => `<div class="ph-day"><i class="ph-c" style="background:var(--${TYPES[d.type].color})"></i><span class="grow"><b>${esc(d.name)}</b>
+  const list = days.map(d => `<div class="ph-day"><i class="ph-c" style="background:var(--${TYPES[d.type].color || d.type}, var(--accent))"></i><span class="grow"><b>${esc(d.name)}</b>
       <small>${d.ex.length} övningar · ${esc(d.ex.slice(0, 2).map(x => EX[x.id].name).join(", "))}${d.ex.length > 2 ? " …" : ""}</small></span></div>`).join("");
   return `<div class="phv">${back}${dots}<span class="muted small ph-kick">Förslag</span><h1>Ditt schema</h1>
     <section class="ph-prog"><b>${esc(PROGRAMS[prog].name)}</b><span class="ph-chips"><span>${ph.days} pass i veckan</span><span>${ph.min >= 60 ? "60+" : ph.min} min</span><span>${place}</span></span>
