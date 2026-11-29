@@ -150,6 +150,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 146 | Fokusläget: stor figur, set som streck, kg och reps sida vid sida, vilan som ring i stället för figuren och övriga val under ⋯; raden med passets övningar kvar överst | Träna | Medel | Klar |
 | 147 | Korrigera dagens pass på en sida med alla set (passet förblir sparat), rättade figurer för benpress och lutande press, figuren på övningssidan går att förstora, och Visa alla på fast plats som nollställer muskel och utrustning | Träna | Liten | Klar |
 | 148 | Passhjälp under Träna: några frågor (plats, mål, dagar, tid, vana) ger ett förslag på ett helt schema, plus fler förslag att välja mellan. Förslaget öppnas i Träningsschema med Spara schema fast i botten; pass av samma typ behåller sin historik | Klar |
+| 149 | Testläget börjar med en kopia av din riktiga data (Ny kopia, Tom app), synkas aldrig och visas med en flytande testknapp och en tunn ram i stället för ett band | Klar |
 
 ## Detaljer och acceptanskriterier
 
