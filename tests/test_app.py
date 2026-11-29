@@ -1527,19 +1527,23 @@ def test_testlage_har_egen_data(page):
     assert page.evaluate("localStorage.getItem('ppl-traning-v2')") == real
     page.reload()
     assert page.evaluate("day().food[0].name") == "Testmat"
-    # Tom ger en ny app från början
+    # Tom ger en ny app från början (valen ligger bakom den flytande testknappen)
+    page.click("[data-testpill]")
     page.click("[data-testreset]")
     page.wait_for_function("document.readyState === 'complete' && S.setupDone === false")
     assert page.get_attribute('link[rel="manifest"]', "href") == "manifest-test.webmanifest"
+    page.click("[data-testpill]")
     page.click("[data-testseed]")
     assert page.evaluate("Object.keys(S.log).length") >= 20 and page.evaluate("S.setupDone") is True
     assert page.evaluate("localStorage.getItem('ppl-traning-v2')") == real
     assert page.evaluate("JSON.parse(localStorage.getItem('driv-test')).setupDone") is True
     # Ny kopia tar den riktiga datan igen; den riktiga är orörd
+    page.click("[data-testpill]")
     page.click("[data-testcopy]")
     page.wait_for_function("document.readyState === 'complete' && S.setupDone === true && day().food.length === 1")
     assert page.evaluate("day().food[0].name") == "Riktig mat"
     assert page.evaluate("localStorage.getItem('ppl-traning-v2')") == real
+    page.click("[data-testpill]")
     page.click("[data-testexit]")
     page.wait_for_function("!new URLSearchParams(location.search).has('test') && document.readyState === 'complete'")
     assert page.locator(".testbar").count() == 0 and page.evaluate("day().food[0].name") == "Riktig mat"

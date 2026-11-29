@@ -2515,12 +2515,20 @@ function seedDemo() {
   toast("Exempeldata tillagd");
 }
 if (window.DRIV_TEST) {
-  document.body.insertAdjacentHTML("afterbegin", `<div class="testbar" role="status"><b>Testläge</b>
-    <span class="grow"><span class="testsub">· ${localStorage.getItem("driv-test-blank") === "1" ? "tom app" : "kopia av din data"}, rör inte din träning</span></span>
-    ${Object.keys(S.log).length ? "" : "<button data-testseed>Exempeldata</button>"}<button data-testcopy>Ny kopia</button><button data-testreset>Tom</button><button data-testexit>Lämna</button></div>`);
-  // Balken tar plats överst; vyer som fyller skärmen räknar bort den så att inget hamnar utanför
-  const tbh = () => document.documentElement.style.setProperty("--tb", `${document.querySelector(".testbar").offsetHeight}px`);
-  tbh(); addEventListener("resize", tbh);
+  // En flytande knapp i stället för ett band: den tar ingen plats, och en tunn ram runt skärmen visar läget hela tiden.
+  // Tryck på den för att få fram valen.
+  const blank = localStorage.getItem("driv-test-blank") === "1";
+  document.body.insertAdjacentHTML("beforeend", `<div class="testbar" role="status" aria-label="Testläge"><div class="testframe" aria-hidden="true"></div>
+    <div class="testmenu" hidden><b>Testläge</b><span class="muted small">${blank ? "En tom app." : "En kopia av din data."} Inget här rör din riktiga träning.</span>
+      ${Object.keys(S.log).length ? "" : "<button data-testseed>Exempeldata</button>"}<button data-testcopy>Ny kopia av min data</button>
+      <button data-testreset>Tom app</button><button class="primary" data-testexit>Lämna testläget</button></div>
+    <button class="testpill" data-testpill aria-expanded="false">${icon("test", 14)}Test</button></div>`);
+  document.addEventListener("click", ev => {
+    const m = document.querySelector(".testmenu"), p = ev.target.closest && ev.target.closest("[data-testpill]");
+    if (p) { m.hidden = !m.hidden; p.setAttribute("aria-expanded", String(!m.hidden)); return; }
+    // Ett val eller ett tryck utanför stänger menyn
+    if (!m.hidden && (!(ev.target.closest && ev.target.closest(".testmenu")) || ev.target.closest("button"))) { m.hidden = true; document.querySelector("[data-testpill]").setAttribute("aria-expanded", "false"); }
+  }, true);
   document.addEventListener("click", ev => {
     const t = ev.target.closest && ev.target.closest("[data-testseed],[data-testreset],[data-testcopy],[data-testexit]");
     if (!t) return;

@@ -653,13 +653,15 @@
   .subex .small { flex: none; }
   .subex input { flex: none; padding: 8px 10px; }
   /* Testläge */
-  .testbar { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: 8px;
-    padding: calc(4px + env(safe-area-inset-top, 0px)) 12px 4px; background: var(--accent-strong); color: var(--on-accent); font-size: 12px; }
-  .testbar b { font-weight: 600; }
-  .testbar .grow { opacity: .85; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  @media (max-width: 479px) { .testsub { display: none; } }
-  .testbar button { min-height: 28px; padding: 0 9px; font-size: 12px; border-radius: 10px; border-color: transparent;
-    background: rgba(0, 0, 0, .18); color: var(--on-accent); }
+  .testframe { position: fixed; inset: 0; z-index: 60; pointer-events: none; border: 2px solid var(--accent); border-radius: 0; }
+  .testpill { position: fixed; z-index: 61; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+    display: flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 12px; border-radius: 16px; border: 0;
+    background: var(--accent-strong); color: var(--on-accent); font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+  .testmenu { position: fixed; z-index: 61; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 136px);
+    width: min(280px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px;
+    background: var(--card); border: 1px solid var(--accent); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+  .testmenu[hidden] { display: none; }
+  .testmenu button { min-height: 40px; font-size: 14px; }
   /* ---------- Profil ---------- */
   .phead { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
   .phead h1 { margin: 0; min-height: 0; }
