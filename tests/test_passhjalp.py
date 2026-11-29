@@ -2,53 +2,55 @@
 from conftest import start, go
 
 
-def answer(page, goal="muskler", days="4", mins="45", place="gym", level="van"):
+def answer(page, *vals):
     go(page, 'pass')
     page.click('[data-phopen]')
-    for v in (goal, days, mins, place, level):
+    for v in vals:
         page.click(f'[data-phans="{v}"]')
 
 
 def test_answers_give_schedule_and_it_is_saved_in_schema(page):
     start(page)
-    answer(page, "muskler", "4", "30", "gym", "van")
-    assert 'Över/Underkropp' in page.text_content('.ph-prog')
+    old = page.evaluate("S.plan.days.map(d => d.id)")
+    answer(page, "gym", "muskler", "5", "30", "van")
+    assert 'Push / Pull / Legs' in page.text_content('.ph-prog')
     page.click('[data-phuse]')
     assert page.evaluate("tab") == "upplagg"
     assert page.locator('.ph-from').count() == 1
     # Inget ändras förrän man sparar i Träningsschema
-    assert page.evaluate("S.plan.program") == "ppl"
+    assert page.evaluate("S.plan.days.length") == 3
     page.click('[data-savesetup]')
-    assert page.evaluate("S.plan.program") == "overunder"
-    assert page.evaluate("S.plan.days.length") == 4
+    assert page.evaluate("S.plan.days.length") == 5
     assert page.evaluate("S.plan.days.every(d => d.ex.length <= 4)")
+    # Passen av samma typ behåller sina id, så historiken hittar dem
+    assert page.evaluate("S.plan.days.slice(0, 3).map(d => d.id)") == old
 
 
 def test_place_and_goal_pick_program(page):
     start(page)
-    answer(page, "muskler", "3", "60", "bw", "ny")
+    answer(page, "bw", "3", "60", "ny")
     assert 'Calisthenics' in page.text_content('.ph-prog')
-    page.click('[data-phback]')
-    page.click('[data-phback]')
-    page.click('[data-phans="gym"]')
-    page.click('[data-phans="ny"]')
-    assert 'Helkropp' in page.text_content('.ph-prog')
+    ids = page.evaluate("phDays(ph, 'cali').flatMap(d => d.ex.map(x => x.id))")
+    assert not {"pullups", "dips", "pistol"} & set(ids)
     page.evaluate("ph = null; render()")
-    page.click('[data-phopen]')
-    for v in ("styrka", "3", "45", "gym", "van"):
-        page.click(f'[data-phans="{v}"]')
+    answer(page, "hemma", "3", "45", "van")
+    assert 'Hemma med hantlar' in page.text_content('.ph-prog')
+    page.evaluate("ph = null; render()")
+    answer(page, "gym", "styrka", "3", "45", "van")
     assert '5×5' in page.text_content('.ph-prog')
 
 
-def test_back_close_and_link_from_schema(page):
+def test_back_close_leave_and_link_from_schema(page):
     start(page)
-    go(page, 'pass')
-    page.click('[data-phopen]')
-    page.click('[data-phans="form"]')
+    answer(page, "gym")
     page.click('[data-phback]')
-    assert page.locator('[data-phans="muskler"]').count() == 1
+    assert page.locator('[data-phans="hemma"]').count() == 1
     page.click('[data-phclose]')
     assert page.locator('[data-phopen]').count() == 1
+    # Lämnar man Träna mitt i frågorna börjar hjälpen om nästa gång
+    answer(page, "gym")
+    go(page, 'idag')
+    assert page.evaluate("ph") is None
     page.evaluate("setupFrom = 'pass'; tab = 'upplagg'; render()")
     page.click('.ph-link')
     assert page.locator('.phv').count() == 1

@@ -981,6 +981,7 @@ function celebrate() {
 }
 function render() {
   if (libCtx && libCtx.tab !== tab) libCtx = null;   // en annan flik lämnar biblioteket
+  if (ph && (tab !== "pass" || focus)) ph = null;      // Passhjälp stängs när man lämnar Träna
   const oldFocusScroll = document.querySelector(".focus-scroll");
   if (focus && oldFocusScroll) focus.scrollTop = oldFocusScroll.scrollTop;
   if (TABS.some(([id]) => id === tab)) profBack = tab;
@@ -997,7 +998,7 @@ function render() {
     ? `<div class="editbar">Du ändrar <b>${dateLabel(editDate)}</b><button class="small" data-editdone>Klar</button></div>` : "";
   // Samma inställningsknapp på alla huvudvyer. Hem har knappen i sin egen header.
   // Kugghjulet ligger på samma plats överallt; under ett pass har fokusvyn egna knappar där
-  const gear = tab === "idag" || tab === "profil" || tab === "minprofil" || tab === "upplagg" || tab === "varden" || passDone || inFocus || (tab === "dailys" && dailyClock) ? "" : `<button class="gear" data-tab="profil" aria-label="Inställningar">${GEAR_SVG}</button>`;
+  const gear = tab === "idag" || tab === "profil" || tab === "minprofil" || tab === "upplagg" || tab === "varden" || passDone || inFocus || (tab === "dailys" && dailyClock) || (tab === "pass" && ph) ? "" : `<button class="gear" data-tab="profil" aria-label="Inställningar">${GEAR_SVG}</button>`;
   document.getElementById("app").innerHTML = passDone ? passDoneView()
     : actSheet ? actPage() + tourView()   // Logga motion är en egen sida (aktivitet.js)
     : gear + banner + focusBar() + (libCtx ? muscleView() : VIEWS[tab]()) + (modal ? renderModal() : "") + (sgAdd && EX[sgAdd] ? stretchAddSheet(sgAdd) : "") + tourView();
