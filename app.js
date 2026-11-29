@@ -330,7 +330,10 @@ const normalize = s => upgradeSame(upgradeFood(upgradeWorkouts(upgradeDailies(s)
 
 function load() {
   try {
-    const raw = localStorage.getItem(KEY);
+    let raw = localStorage.getItem(KEY);
+    // Testläget börjar med en kopia av den riktiga datan (schema, historik, dailys), om man inte valt en tom app.
+    // Kopian sparas under testnyckeln och synkas aldrig, så den riktiga träningen rörs inte.
+    if (!raw && window.DRIV_TEST && localStorage.getItem("driv-test-blank") !== "1") raw = localStorage.getItem("ppl-traning-v2");
     if (raw) {
       const { _localOwner, ...state } = JSON.parse(raw);
       account.localUid = _localOwner === undefined ? localOwner() : _localOwner;
@@ -1380,7 +1383,7 @@ const VIEWS = {
         ${typeof stats !== "undefined" && stats.admin ? `<div class="prow"><div class="prow-line"><button class="prow-head" data-tab="statistik"><span class="pic">${icon("trend", 20)}</span><span class="grow"><b>Statistik</b>
           <span class="muted small">Aktiva, händelser och fel (bara för dig)</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>` : ""}
         ${isDevAccount() ? `<div class="prow"><div class="prow-line"><button class="prow-head" data-opentest><span class="pic">${icon("test", 20)}</span><span class="grow"><b>Testläge</b>
-          <span class="muted small">Egen data som inte rör ditt konto</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>` : ""}`)}
+          <span class="muted small">Klicka runt på en kopia av din data, utan att störa din träning</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>` : ""}`)}
 `;
     return profOpen && PROF_PAGES[profOpen] ? profPage(profOpen) : main;
   },
@@ -2513,17 +2516,21 @@ function seedDemo() {
 }
 if (window.DRIV_TEST) {
   document.body.insertAdjacentHTML("afterbegin", `<div class="testbar" role="status"><b>Testläge</b>
-    <span class="grow"><span class="testsub">· egen data, sparas inte på kontot</span></span>
-    <button data-testseed>Exempeldata</button><button data-testreset>Börja om</button><button data-testexit>Lämna</button></div>`);
+    <span class="grow"><span class="testsub">· ${localStorage.getItem("driv-test-blank") === "1" ? "tom app" : "kopia av din data"}, rör inte din träning</span></span>
+    ${Object.keys(S.log).length ? "" : "<button data-testseed>Exempeldata</button>"}<button data-testcopy>Ny kopia</button><button data-testreset>Tom</button><button data-testexit>Lämna</button></div>`);
   // Balken tar plats överst; vyer som fyller skärmen räknar bort den så att inget hamnar utanför
   const tbh = () => document.documentElement.style.setProperty("--tb", `${document.querySelector(".testbar").offsetHeight}px`);
   tbh(); addEventListener("resize", tbh);
   document.addEventListener("click", ev => {
-    const t = ev.target.closest && ev.target.closest("[data-testseed],[data-testreset],[data-testexit]");
+    const t = ev.target.closest && ev.target.closest("[data-testseed],[data-testreset],[data-testcopy],[data-testexit]");
     if (!t) return;
     if (t.dataset.testseed !== undefined) seedDemo();
-    else if (t.dataset.testreset !== undefined) {
-      try { localStorage.removeItem(KEY); } catch (e) { /* blockerad lagring */ }
+    else if (t.dataset.testreset !== undefined || t.dataset.testcopy !== undefined) {
+      // Tom: en ny app från början. Ny kopia: en färsk kopia av den riktiga datan.
+      try {
+        localStorage.removeItem(KEY);
+        if (t.dataset.testcopy !== undefined) localStorage.removeItem("driv-test-blank"); else localStorage.setItem("driv-test-blank", "1");
+      } catch (e) { /* blockerad lagring */ }
       location.reload();
     }
     else location.href = location.pathname;

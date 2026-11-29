@@ -1519,19 +1519,26 @@ def test_testlage_har_egen_data(page):
     assert page.locator(".testbar").count() == 0
     # Enheten som har öppnat med rätt kod minns det (koden finns inte i koden, bara i webbläsaren)
     page.evaluate("localStorage.setItem('driv-dev', '1')")
-    # Testläget börjar från noll, utan konto, och sparar under en egen nyckel
+    # Testläget börjar med en kopia av den riktiga datan, utan konto, och sparar under en egen nyckel
     page.goto(page.base_url + "?test")
     assert page.locator(".testbar").count() == 1 and page.evaluate("sbEnabled") is False
-    assert page.evaluate("S.setupDone") is False
+    assert page.evaluate("day().food[0].name") == "Riktig mat"
+    page.evaluate("day().food[0].name = 'Testmat'; save()")
+    assert page.evaluate("localStorage.getItem('ppl-traning-v2')") == real
+    page.reload()
+    assert page.evaluate("day().food[0].name") == "Testmat"
+    # Tom ger en ny app från början
+    page.click("[data-testreset]")
+    page.wait_for_function("document.readyState === 'complete' && S.setupDone === false")
     assert page.get_attribute('link[rel="manifest"]', "href") == "manifest-test.webmanifest"
     page.click("[data-testseed]")
     assert page.evaluate("Object.keys(S.log).length") >= 20 and page.evaluate("S.setupDone") is True
     assert page.evaluate("localStorage.getItem('ppl-traning-v2')") == real
     assert page.evaluate("JSON.parse(localStorage.getItem('driv-test')).setupDone") is True
-    # Börja om tömmer bara testdatan
-    page.click("[data-testreset]")
-    page.wait_for_function("document.readyState === 'complete' && S.setupDone === false")
-    assert page.evaluate("localStorage.getItem('driv-test')") is None
+    # Ny kopia tar den riktiga datan igen; den riktiga är orörd
+    page.click("[data-testcopy]")
+    page.wait_for_function("document.readyState === 'complete' && S.setupDone === true && day().food.length === 1")
+    assert page.evaluate("day().food[0].name") == "Riktig mat"
     assert page.evaluate("localStorage.getItem('ppl-traning-v2')") == real
     page.click("[data-testexit]")
     page.wait_for_function("!new URLSearchParams(location.search).has('test') && document.readyState === 'complete'")
