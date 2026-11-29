@@ -285,8 +285,9 @@ const EX = {
     cues: ["Sitt med böjda knän och luta överkroppen bakåt.",
       "Vrid överkroppen och för händerna från sida till sida.",
       "Lyft fötterna för en svårare variant."],
-    A: { h: [48, 89], t: 214, a: [50, 60], f: [82, 80], kb: -1, eb: -1 },
-    B: { h: [48, 89], t: 214, a: [38, 80], f: [82, 80], kb: -1, eb: -1 },
+    // Händerna ihop rakt fram från bröstet, sedan ned mot golvet vid sidan av höften
+    A: { h: [48, 89], t: 214, a: [62, 73], f: [82, 80], kb: -1, eb: -1 },
+    B: { h: [48, 89], t: 214, a: [50, 90], f: [82, 80], kb: -1, eb: -1 },
   },
   benlyft_liggande: {
     name: "Liggande benlyft", cat: "core", bw: true, muscles: "Nedre mage", sets: 3, reps: "12–15",
