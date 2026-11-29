@@ -1444,6 +1444,7 @@ const profName = () => (social.profile && social.profile.name) || S.name || (acc
 // annars är reglaget (extra) själva raden, som Utseende och Figur.
 let PROF_PAGES = {};
 const PROF_INTRO = {
+  tyck: "Vad är krångligt, vad saknas, vad gillar du? Allt hjälper Driv att bli bättre.",
   paus: "Sjuk, på semester eller behöver vila? Under en paus bryts inte sviten, veckans mål krymper och påminnelserna tystnar.",
   vila: "Efter varje set räknar en timer ned vilan. Basövningar behöver längre vila än isolering och mage.",
   aktiviteter: "Padel, löpning, vandring och annat som du loggar med tid.",

@@ -295,31 +295,49 @@ async function signOut() {
 
 // ---------- Tyck till ----------
 // Synpunkter sparas i tabellen driv_feedback; bara projektägaren kan läsa dem i Supabase
-const feedback = { msg: "", busy: false, sent: false };
+// Inloggad: ingen e-post i formuläret, kontot visar vem det kommer från (och svaret går dit).
+// Utan konto: e-post bara om man vill ha svar.
+const feedback = { msg: "", busy: false, sent: false, kind: "" };
+const FB_KINDS = [["krangligt", "Något krånglar"], ["saknar", "Jag saknar något"], ["gillar", "Jag gillar"]];
 function feedbackCard() {
   if (!sbEnabled) return "";
-  if (feedback.sent) return `<div class="card"><h2>Tyck till</h2><div>Tack! Din synpunkt är skickad.</div>
-    <button class="small" style="margin-top:10px" data-fbagain>Skicka en till</button></div>`;
-  return `<div class="card"><h2>Tyck till</h2>
-    <div class="muted" style="margin-bottom:8px">Vad är krångligt, vad saknas, vad gillar du? Allt hjälper Driv att bli bättre.</div>
-    <textarea id="fbtext" rows="4" maxlength="2000" placeholder="Skriv här…"></textarea>
-    <input id="fbemail" type="email" autocomplete="email" style="margin-top:8px" placeholder="E-post om du vill ha svar (valfritt)" value="${esc(account.email || "")}">
-    <button class="primary" style="margin-top:8px" data-fbsend ${feedback.busy ? "disabled" : ""}>Skicka</button>
-    ${feedback.msg ? `<div class="muted small" style="margin-top:8px">${esc(feedback.msg)}</div>` : ""}</div>`;
+  const kommande = `<button class="ghost wide fbkom" data-tab="kommande">${icon("idea", 16)}Kommande funktioner</button>`;
+  if (feedback.sent) return `<div class="card fbcard"><span class="fbok">${icon("check", 22)}</span><b class="fbtitle">Tack, det är skickat!</b>
+    <p class="muted">Håll utkik under Kommande funktioner för att se om ditt förslag planeras.</p>${kommande}
+    <button class="link" data-fbagain>Skicka en till</button></div>`;
+  const inl = account.step === "in";
+  return `<div class="card fbcard">
+    <div class="fbkinds">${FB_KINDS.map(([k, l]) => `<button class="fbkind ${feedback.kind === k ? "on" : ""}" data-fbkind="${k}" aria-pressed="${feedback.kind === k}">${l}</button>`).join("")}</div>
+    <textarea id="fbtext" rows="5" maxlength="2000" placeholder="Berätta med egna ord. Vad hände, var i appen?" aria-label="Din synpunkt"></textarea>
+    ${inl ? "" : `<input id="fbemail" type="email" autocomplete="email" placeholder="E-post, bara om du vill ha svar" aria-label="E-post (valfritt)">`}
+    <button class="primary wide bigbtn" data-fbsend ${feedback.busy ? "disabled" : ""}>Skicka</button>
+    ${feedback.msg ? `<div class="muted small">${esc(feedback.msg)}</div>` : ""}
+    <p class="muted small fbnote">${inl ? "Skickas från ditt konto, så vi kan svara dig." : "Skickas utan namn."} Håll utkik under Kommande funktioner för att se om ditt förslag planeras.</p></div>`;
 }
+document.addEventListener("click", ev => {
+  const t = ev.target.closest && ev.target.closest("[data-fbkind]");
+  if (!t) return;
+  ev.stopImmediatePropagation();
+  const txt = $("fbtext") && $("fbtext").value;
+  feedback.kind = feedback.kind === t.dataset.fbkind ? "" : t.dataset.fbkind;
+  render();
+  if (txt && $("fbtext")) $("fbtext").value = txt;
+}, true);
 async function sendFeedback() {
-  const message = ($("fbtext").value || "").trim(), email = ($("fbemail").value || "").trim();
+  const kind = (FB_KINDS.find(k => k[0] === feedback.kind) || [])[1];
+  const text = ($("fbtext").value || "").trim(), message = text && kind ? `${kind}: ${text}` : text;
+  const email = (($("fbemail") && $("fbemail").value) || "").trim();
   if (!message) { feedback.msg = "Skriv något först."; return render(); }
   feedback.busy = true; feedback.msg = ""; render();
   try {
     const sb = await supabaseClient();
     const { error } = await sb.from("driv_feedback").insert({ message: message.slice(0, 2000), email: email.slice(0, 200) || null, page: tab });
     if (error) throw error;
-    feedback.sent = true;
+    feedback.sent = true; feedback.kind = "";
   } catch (e) {
     feedback.msg = "Kunde inte skicka just nu. Försök igen om en stund.";
     // Behåll texten så att inget skrivet försvinner
-    setTimeout(() => { const t = $("fbtext"); if (t) t.value = message; }, 0);
+    setTimeout(() => { const t = $("fbtext"); if (t) t.value = text; }, 0);
   }
   feedback.busy = false; render();
 }

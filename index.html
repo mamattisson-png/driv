@@ -662,6 +662,17 @@
     background: var(--card); border: 1px solid var(--accent); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
   .testmenu[hidden] { display: none; }
   .testmenu button { min-height: 40px; font-size: 14px; }
+  /* Tyck till */
+  .fbcard { display: flex; flex-direction: column; gap: 12px; }
+  .fbkinds { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fbkind { min-height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; }
+  .fbkind.on { border-color: var(--accent); background: var(--accent-soft, rgba(255,138,71,.14)); color: var(--accent-text); }
+  .fbcard textarea { min-height: 130px; }
+  .fbnote { margin: 0; text-align: center; }
+  .fbok { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; background: var(--ok-soft, rgba(76,197,131,.16)); color: var(--ok-text); }
+  .fbtitle { font: 600 20px "Unbounded", sans-serif; } .fbcard p { margin: 0; }
+  .fbkom { display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-strong) !important; }
+  .stfb { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; } .stfb + .stfb { border-top: 1px solid var(--line); } .stfb div { white-space: pre-wrap; }
   /* ---------- Profil ---------- */
   .phead { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
   .phead h1 { margin: 0; min-height: 0; }

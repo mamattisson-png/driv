@@ -73,6 +73,9 @@ async function loadStats() {
     const sb = await supabaseClient(), { data, error } = await sb.rpc("driv_stats");
     if (error) throw error;
     stats.data = data;
+    // Synpunkterna från Tyck till; saknas funktionen (synpunkter.sql inte körd) visas en påminnelse i stället
+    const fb = await sb.rpc("driv_feedback_list");
+    stats.fb = fb.error ? null : fb.data || [];
   } catch (e) { stats.error = (e && e.message) || "Kunde inte hämta statistiken."; }
   render();
 }
@@ -91,7 +94,13 @@ function statsView() {
     ? barChart({ vals: weeks.map((w, i) => ({ v: +w.active, label: i === 0 || i === weeks.length - 1 ? `v.${weekNo(w.week)}` : "", tip: `Vecka ${weekNo(w.week)}: ${w.active} aktiva`, top: i === weeks.length - 1 ? String(w.active) : "" })), aria: "Aktiva per vecka", fmt: v => String(Math.round(v)) })
     : `<p class="muted small">Inga aktiva veckor än.</p>`;
   const row = (l, a, b) => `<div class="strow"><span class="grow">${l}</span><b>${a}</b><span class="muted small">${b}</span></div>`;
-  return `${back}<p class="muted small">Anonymt: inga namn, e-postadresser eller id. Aktiva räknas en gång per enhet och vecka.</p>
+  const fbs = stats.fb;
+  const inbox = `<div class="klabel sechead">Synpunkter${fbs ? ` · ${fbs.length}` : ""}</div>
+    <section class="card stcard">${!fbs ? `<p class="muted small">Kör supabase/synpunkter.sql i Supabase (SQL Editor) för att se synpunkterna här.</p>`
+      : fbs.length ? fbs.map(f => `<div class="stfb"><span class="muted small">${shortDate(String(f.created_at).slice(0, 10))}${f.page ? ` · ${esc(f.page)}` : ""}</span>
+        <div>${esc(f.message)}</div>${f.email ? `<a class="small accenttext" href="mailto:${esc(f.email)}?subject=${encodeURIComponent("Din synpunkt på Driv")}">Svara ${esc(f.email)}</a>` : ""}</div>`).join("")
+      : `<p class="muted small">Inga synpunkter än.</p>`}</section>`;
+  return `${back}${inbox}<p class="muted small">Statistiken nedan är anonym: inga namn, e-postadresser eller id. Aktiva räknas en gång per enhet och vecka.</p>
     <section class="card stcard"><span class="klabel">Aktiva den här veckan</span>
       <div class="stbig"><b>${last ? last.active : 0}</b>${prev ? `<span class="muted small">förra veckan ${prev.active}</span>` : ""}</div>${chart}</section>
     <div class="klabel sechead">Händelser</div>

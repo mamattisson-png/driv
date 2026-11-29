@@ -1493,18 +1493,25 @@ def test_tyck_till_skickar_synpunkt(page):
     start(page, SUPABASE_MOCK)
     prof(page, "tyck")
     page.click("[data-fbsend]")
-    assert "Skriv något" in page.inner_text('.card:has(h2:text-is("Tyck till"))')
+    assert "Skriv något" in page.inner_text('.fbcard')
     page.evaluate("window.__fbFail = true")
     page.fill("#fbtext", "Vilotimern är toppen")
     page.click("[data-fbsend]")
     page.wait_for_function("feedback.msg.includes('Kunde inte')")
     assert page.input_value("#fbtext") == "Vilotimern är toppen"
     page.evaluate("window.__fbFail = false")
+    # Typen läggs först i texten; texten finns kvar när man väljer typ
+    page.click('[data-fbkind="gillar"]')
+    assert page.input_value("#fbtext") == "Vilotimern är toppen"
     page.fill("#fbemail", "jag@exempel.se")
     page.click("[data-fbsend]")
     page.wait_for_function("feedback.sent")
-    assert page.evaluate("window.__fb") == {"message": "Vilotimern är toppen", "email": "jag@exempel.se", "page": "profil"}
-    assert "Tack" in page.inner_text('.card:has(h2:text-is("Tyck till"))')
+    assert page.evaluate("window.__fb") == {"message": "Jag gillar: Vilotimern är toppen", "email": "jag@exempel.se", "page": "profil"}
+    assert "Tack" in page.inner_text('.fbcard')
+    assert page.locator('.fbcard [data-tab="kommande"]').count() == 1
+    # Inloggad: ingen e-postruta, kontot visar vem det kommer från
+    page.evaluate("feedback.sent = false; account.step = 'in'; account.email = 'a@b.se'; render()")
+    assert page.locator("#fbemail").count() == 0
 
 
 def test_testlage_har_egen_data(page):
