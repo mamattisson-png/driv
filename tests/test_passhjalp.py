@@ -80,3 +80,17 @@ def test_schema_from_help_is_short_and_time_adds_sets(page):
     assert page.locator('.upsave-fix [data-savesetup]').count() == 1
     page.click('[data-phkinds]')
     assert page.locator('.onbkinds').count() == 1
+
+
+def test_swap_shows_what_the_pass_lacks(page):
+    start(page)
+    go(page, 'pass')
+    legs = page.evaluate("S.plan.days[2].ex.map(e => e.id)")
+    page.evaluate(f"openLibrary({{kind: 'workout', target: S.plan.days[2].id, replace: {legs.index('vadpress')}}}); render()")
+    assert page.evaluate("passGaps(libCtx).miss").count("vader") == 1
+    assert "Vader" in page.text_content(".msk-gaps")
+    assert page.locator(".an-reg.st-gap").count() >= 1 and page.locator(".an-reg.st-have").count() >= 1
+    assert page.evaluate("msk.view") == "b"
+    # Det som fyller luckan kommer först i listan
+    first = page.get_attribute(".msk-row [data-libpick]", "data-libpick")
+    assert page.evaluate(f"trainsMuscle('{first}', 'vader') || trainsMuscle('{first}', 'sate')")

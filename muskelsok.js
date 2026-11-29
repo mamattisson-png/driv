@@ -86,7 +86,23 @@ function openLibrary(ctx) {
   msk = { ...msk, mode: orig && EX[orig.id].cat === "stretch" ? "st" : "ex", sel: null, view: "f", q: "", limit: 30,
     cat: d && d.own ? "alla" : typeCat || "alla", gear: (d && d.gearSet) || "" };
   mskDetail = null;
+  // Kartan visar den sida där det mesta som saknas i passet finns
+  const g = msk.mode === "ex" && passGaps(libCtx);
+  if (g && g.miss.length) msk.view = g.miss.filter(k => MUSKEL_FRAM.includes(k)).length >= g.miss.filter(k => !MUSKEL_FRAM.includes(k)).length ? "f" : "b";
   window.scrollTo(0, 0);
+}
+// Vad passet saknar: muskler som passtypen brukar träna men som ingen av de andra övningarna i passet tränar.
+// Byter man en övning räknas den bort, så att det den ensam stod för syns som saknat.
+function passGaps(ctx) {
+  if (!ctx || ctx.kind !== "workout") return null;
+  const d = ctx.target.startsWith("draft:") ? draft.days[+ctx.target.slice(6)] : dayById(ctx.target);
+  if (!d) return null;
+  const others = exList(ctx.target).filter((e, i) => i !== ctx.replace && EX[e.id]).map(e => e.id);
+  const typical = Object.keys(DEFAULT_EX).filter(k => k.replace(/\d$/, "") === d.type).flatMap(k => DEFAULT_EX[k]).map(s => s.split("@")[0]).filter(id => EX[id]);
+  const keys = MUSKLER.map(m => m[0]).filter(k => k !== "nacke");
+  const want = typical.length && !d.own ? keys.filter(k => typical.some(id => trainsMuscle(id, k))) : keys;
+  const have = keys.filter(k => others.some(id => trainsMuscle(id, k)));
+  return { miss: want.filter(k => !have.includes(k)), have };
 }
 const libTargetName = t => t === "daily" ? "Dailys" : String(t).startsWith("dag:") ? "dagens dailys" : String(t).startsWith("rut:") ? (routineById(t.slice(4)) || { name: "Dailys" }).name : t.startsWith("draft:") ? draft.days[+t.slice(6)].name : dayById(t).name;
 
@@ -104,6 +120,9 @@ function muscleView() {
     && (q || !msk.sel || (st ? stretchMuscles(id).includes(msk.sel) : trainsMuscle(id, msk.sel)))
     && (st || catMatches(id, cat)) && (st || fitsGear(id, gear)));
   if (q) list.sort((a, b) => score[b] - score[a]);
+  // I ett pass: övningar som tränar det passet saknar kommer först
+  const gaps = !st && !q && !msk.sel ? passGaps(ctx) : null;
+  if (gaps && gaps.miss.length) { const fill = id => gaps.miss.filter(k => trainsMuscle(id, k)).length; list.sort((a, b) => fill(b) - fill(a)); }
   const title = q ? "Sökresultat" : msk.sel ? MUSKEL_NAMN[msk.sel] : st ? "Alla stretchövningar" : typeOf(cat) ? `Övningar för ${TYPES[typeOf(cat)].label.toLowerCase()}` : "Alla övningar";
   const heading = replacing ? `Byt ut ${esc(EX[replacing.id].name)}` : ctx.kind === "daily" ? "Lägg till daily" : ctx.kind === "workout" ? `Lägg till i ${esc(libTargetName(ctx.target))}` : "Övningar";
   const back = browse ? `<button class="backbtn" ${msk.back === "idag" ? 'data-tab="idag"' : "data-exlibclose"}>${icon("left", 18)}${msk.back === "idag" ? "Hem" : "Träna"}</button>`
@@ -124,8 +143,12 @@ function muscleView() {
     ${ctx.today != null ? `<div class="tseg pswapwhen" role="radiogroup" aria-label="Hur länge">${[[true, "Bara i dag"], [false, "Även framåt"]].map(([v, n]) =>
       `<button role="radio" data-libtoday="${v}" class="${ctx.today === v ? "on" : ""}" aria-checked="${ctx.today === v}">${n}</button>`).join("")}</div>` : ""}
     <div class="msk-tabs" role="tablist"><button role="tab" aria-selected="${!st}" class="${st ? "" : "on"}" data-mskmode="ex">Övningar</button><button role="tab" aria-selected="${st}" class="${st ? "on" : ""}" data-mskmode="st">Stretch</button></div>
+    ${gaps ? `<div class="msk-gaps">${gaps.miss.length ? `<span><span class="gp-dot gap"></span>Saknas i passet: <b>${gaps.miss.map(k => MUSKEL_NAMN[k]).join(", ")}</b></span>` : `<span class="gp-dot have"></span>Passet tränar redan allt det brukar. Välj fritt.`}
+        ${gaps.have.length ? `<span class="muted"><span class="gp-dot have"></span>Tränas redan</span>` : ""}</div>` : ""}
     <section class="msk-map"><div class="msk-side" role="radiogroup" aria-label="Sida"><button class="${msk.view === "f" ? "on" : ""}" data-mskview="f" aria-pressed="${msk.view === "f"}">Fram</button><button class="${msk.view === "b" ? "on" : ""}" data-mskview="b" aria-pressed="${msk.view === "b"}">Bak</button></div>
-      ${anatSvg(msk.view, { strong: q ? [] : msk.sel ? [msk.sel] : MUSKLER.map(m => m[0]), whole: !q && !msk.sel, mode: msk.mode })}</section>
+      ${gaps ? anatSvg(msk.view, { strong: gaps.miss, mode: msk.mode, states: Object.fromEntries([...gaps.have.map(k => [k, "have"]), ...gaps.miss.map(k => [k, "gap"])]) })
+        : anatSvg(msk.view, { strong: q ? [] : msk.sel ? [msk.sel] : MUSKLER.map(m => m[0]), whole: !q && !msk.sel, mode: msk.mode })}
+</section>
     <div class="psearch">${icon("search", 18)}<input id="mskq" type="search" placeholder="${st ? "Sök stretchövning" : "Sök övning eller muskel"}" value="${esc(msk.q)}" autocomplete="off" aria-label="Sök"></div>
     ${filters}
     <div class="row between sg-head"><h2>${title}</h2><span class="muted small">${list.length} ${st ? (list.length === 1 ? "stretch" : "stretchövningar") : (list.length === 1 ? "övning" : "övningar")}${(msk.sel && !q) || (!st && GEAR_SETS[gear]) ? ` · <button class="link small" data-mskall>Visa alla</button>` : ""}</span></div>
