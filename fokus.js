@@ -223,6 +223,8 @@ function fitBigNums() {
   for (const el of document.querySelectorAll(".bignum input")) el.style.width = `calc(${Math.max(1, String(el.value || el.placeholder).length) + 0.4}ch + 24px)`;
 }
 document.addEventListener("input", ev => { if (ev.target.closest && ev.target.closest(".bignum")) fitBigNums(); });
+// Trycker man i ett tal markeras det, så att det man skriver ersätter det i stället för att hamna bredvid
+document.addEventListener("focusin", ev => { const el = ev.target; if (el.matches && el.matches(".bignum input") && el.value) setTimeout(() => { try { el.select(); } catch (e) { /* ingen markering */ } }, 0); });
 
 const restText = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 // Passets klocka: tiden sedan passet startade

@@ -2782,6 +2782,15 @@ body:has(.frestv) .rest { display: none; }
 .focus .fset.active .bigrow > .bstep:first-child { grid-area: m; } .focus .fset.active .bigrow > .bignum { grid-area: n; flex-direction: column; align-items: center; } .focus .fset.active .bigrow > .bstep:last-child { grid-area: p; }
 .focus .fset.active .bstep { width: 34px; height: 44px; border-radius: 12px; background: var(--card); }
 .focus .fset.active .bignum input { font-size: 25px; letter-spacing: -.04em; width: 100% !important; min-width: 0; padding: 4px 0; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); }
+/* Skriva själv: en diskret, lite insänkt ruta så att det syns att talet går att skriva i. Trycker man blir den orange
+   med en mjuk ring, enheten under lyser upp och förslaget bleknar så att markören syns. */
+.focus .fset.active .bignum input { background: var(--bg); border-color: var(--line-strong); caret-color: var(--accent); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35);
+  transition: border-color .15s, box-shadow .15s, background .15s; }
+.focus .fset.active .bignum input:focus { outline: none; border-color: var(--accent); background: var(--card); box-shadow: 0 0 0 3px rgba(255, 138, 71, .22); }
+.focus .fset.active .bignum input:focus::placeholder { opacity: .18; }
+.focus .fset.active .bigstep { transition: box-shadow .15s; }
+.focus .fset.active .bigstep:focus-within { box-shadow: inset 0 0 0 1px rgba(255, 138, 71, .35); }
+.focus .fset.active .bigstep:focus-within .klabel { color: var(--accent-text); }
 .fiinfo { width: 24px; height: 24px; min-height: 0; padding: 0; border: 0; border-radius: 12px; background: var(--accent-strong); color: var(--on-accent); font: 700 13px "Lexend", sans-serif; vertical-align: 4px; }
 .ffig.thumb { border-radius: 0; overflow: visible; }
 .focus .fset.active .bignum { min-width: 0; gap: 0; }
