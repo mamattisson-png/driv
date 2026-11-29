@@ -41,7 +41,7 @@ const EX = {
       "Pressa uppåt och lite inåt, sänk kontrollerat."],
     scene: [["line", 63, 70, 16, 30], ["rect", 54, 65, 24, 4], ["line", 64, 68, 64, 95]],
     hold: "db",
-    A: P(INCLINE, { a: [42, 44], eb: 1 }), B: P(INCLINE, { a: [40, 8], eb: -1 }),
+    A: P(INCLINE, { a: [47, 32], eb: 1 }), B: P(INCLINE, { a: [46, 12], eb: 1 }),
   },
   militarpress: {
     name: "Militärpress", cat: "push", muscles: "Axlar, triceps", sets: 3, reps: "8–10",
@@ -398,7 +398,7 @@ const EX = {
       "Pressa upp tills armarna är raka."],
     scene: [["line", 63, 70, 16, 30], ["rect", 54, 65, 24, 4], ["line", 64, 68, 64, 95]],
     hold: "bar",
-    A: P(INCLINE, { a: [42, 44], eb: 1 }), B: P(INCLINE, { a: [40, 8], eb: -1 }),
+    A: P(INCLINE, { a: [47, 32], eb: 1 }), B: P(INCLINE, { a: [46, 12], eb: 1 }),
   },
   smal_bankpress: {
     name: "Bänkpress smalt grepp", cat: "push", muscles: "Triceps, bröst", sets: 3, reps: "8–10",
@@ -820,8 +820,12 @@ Object.assign(EX, {
   kickbacks: { name: "Tricepskickbacks", cat: "push", hold: "db", muscles: "Triceps", sets: 3, reps: "12–15",
     cues: ["Luta dig framåt med en hand på en bänk.", "Överarmen längs kroppen, sträck armen bakåt.", "Bara underarmen rör sig."],
     A: { h: [46, 58], t: 112, a: [66, 74], f: [56, 95], eb: 1 }, B: { h: [46, 58], t: 112, a: [44, 62], f: [56, 95], eb: 1 } },
-  bankdips: SAME("dips", { name: "Dips mellan bänkar", cat: "push", bw: true, muscles: "Triceps, bröst", sets: 3, reps: "10–15",
-    cues: ["Händerna på en bänk bakom dig och benen framåt.", "Sänk dig tills armbågarna är i rät vinkel.", "Tryck upp med triceps."] }),
+  // En bänk bakom kroppen, benen framåt; armbågarna böjs bakåt mot bänken
+  bankdips: { name: "Bänkdips", cat: "push", bw: true, muscles: "Triceps, bröst", sets: 3, reps: "10–15",
+    cues: ["Händerna på en bänk bakom dig och benen framåt.", "Sänk dig tills armbågarna är i rät vinkel.", "Tryck upp med triceps."],
+    scene: [["rect", 16, 69, 28, 4], ["line", 20, 73, 20, 95], ["line", 40, 73, 40, 95]],
+    A: { h: [47, 70], t: 178, a: [40, 69], f: [86, 94], kb: -1, eb: 1 },
+    B: { h: [49, 84], t: 175, a: [40, 69], f: [86, 94], kb: -1, eb: 1 } },
   // Ben
   bakatutfall: SAME("utfall", { name: "Bakåtutfall", cat: "legs", hold: "db", muscles: "Lår, säte", sets: 3, reps: "10/ben",
     cues: ["Ta ett långt steg bakåt och sänk bakre knät mot golvet.", "Tryck tillbaka med främre benet.", "Skonsammare för knäna än framåtutfall."] }),

@@ -262,7 +262,10 @@
   /* Medan man skriver på en telefon behövs inte menyn; den skulle annars ligga ovanpå tangentbordet */
   @media (pointer: coarse) { body.typing nav, body.typing::after { display: none; }
     /* Knappar som annars ligger fast i nederkanten följer sidan, så att de inte täcker fältet */
-    body.typing .pagefoot, body.typing .kadd { position: static; } }
+    body.typing .pagefoot, body.typing .kadd { position: static; }
+    /* Vilotimern hör till nederkanten; med tangentbordet uppe skulle den sväva mitt på skärmen. Den räknar vidare
+       och kommer tillbaka när man slutar skriva. (I passet visas vilan i själva vyn.) */
+    body.typing:not(.infocus) .rest { display: none; } }
   nav button { border: 0; border-radius: 18px; background: transparent; padding: 0; min-height: 0; font-size: 12px; color: var(--muted);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
   nav button.on { background: var(--text); color: var(--bg); font-weight: 600; }
