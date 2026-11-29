@@ -54,3 +54,15 @@ def test_back_close_leave_and_link_from_schema(page):
     page.evaluate("setupFrom = 'pass'; tab = 'upplagg'; render()")
     page.click('.ph-link')
     assert page.locator('.phv').count() == 1
+
+
+def test_more_suggestions_can_be_picked(page):
+    start(page)
+    answer(page, "gym", "muskler", "4", "45", "van")
+    assert page.locator('[data-phpick]').count() >= 2
+    page.click('[data-phpick="helkropp"]')
+    assert 'Helkropp' in page.text_content('.ph-prog')
+    assert page.locator('[data-phpick="overunder"]').count() == 1
+    page.click('[data-phuse]')
+    page.click('[data-savesetup]')
+    assert page.evaluate("S.plan.program") == "helkropp"

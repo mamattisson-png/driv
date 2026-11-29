@@ -36,6 +36,16 @@ function phProgram(a) {
   if (a.days === 4) return ["overunder", "Över- och underkropp två gånger var i veckan."];
   return ["ppl", "Tryck, drag och ben på egna dagar. Klassiskt för att bygga muskler."];
 }
+// Fler förslag som också passar svaren: program som är gjorda för så många dagar och går att göra på platsen
+const PH_ALT = { gym: ["helkropp", "overunder", "ppl", "styrka5x5", "styrkelyft", "rumpa", "arnold", "split"], hemma: ["cali"], bw: [] };
+const PH_WHY = { helkropp: "Hela kroppen varje pass.", overunder: "Överkropp och underkropp varannan gång.", ppl: "Tryck, drag och ben på egna dagar.",
+  styrka5x5: "Få basövningar med tunga set om fem.", styrkelyft: "Knäböj, bänkpress och marklyft i fokus.", rumpa: "Extra säte och baksida lår.",
+  arnold: "Bröst och rygg, axlar och armar, ben. Mycket volym.", split: "En muskelgrupp per pass.", cali: "Bara kroppsvikt, en stång behövs." };
+function phOptions(a) {
+  const first = phProgram(a);
+  return [first, ...PH_ALT[a.place].filter(p => p !== first[0] && PROGRAMS[p].fit.includes(a.days)).slice(0, 3).map(p => [p, PH_WHY[p]])];
+}
+const phPick = a => phOptions(a).find(o => o[0] === a.pick) || phOptions(a)[0];
 // Passen i förslaget. Ett pass av samma typ i det nuvarande schemat behåller sitt id (och därmed historiken och ett
 // påbörjat pass idag); bara övningarna byts.
 function phDays(a, prog) {
@@ -65,30 +75,33 @@ function phView() {
           ${ic ? `<span class="ph-ic">${icon(ic, 20)}</span>` : ""}<span class="grow"><b>${t}</b>${s ? `<small>${s}</small>` : ""}</span></button>`).join("")}</div>`;
     return `<div class="phv">${back}${dots}<div class="ph-q"><span class="muted small">Fråga ${ph.step + 1} av ${n}</span><h1>${q}</h1>${body}</div></div>`;
   }
-  const [prog, why] = phProgram(ph), days = phDays(ph, prog);
+  const opts = phOptions(ph), [prog, why] = phPick(ph), days = phDays(ph, prog), best = prog === opts[0][0];
   const place = { gym: "Gym", hemma: "Hemma", bw: "Utan vikter" }[ph.place];
   const list = days.map(d => `<div class="ph-day"><i class="ph-c" style="background:var(--${TYPES[d.type].color || d.type}, var(--accent))"></i><span class="grow"><b>${esc(d.name)}</b>
       <small>${d.ex.length} övningar · ${esc(d.ex.slice(0, 2).map(x => EX[x.id].name).join(", "))}${d.ex.length > 2 ? " …" : ""}</small></span></div>`).join("");
-  return `<div class="phv">${back}${dots}<span class="muted small ph-kick">Förslag</span><h1>Ditt schema</h1>
+  return `<div class="phv">${back}${dots}<span class="muted small ph-kick">${best ? "Bäst för dig" : "Annat förslag"}</span><h1>Ditt schema</h1>
     <section class="ph-prog"><b>${esc(PROGRAMS[prog].name)}</b><span class="ph-chips"><span>${ph.days} pass i veckan</span><span>${ph.min >= 60 ? "60+" : ph.min} min</span><span>${place}</span></span>
       <span class="muted small">${why}</span></section>
     <section class="ph-days">${list}</section>
-    <button class="primary wide bigbtn" data-phuse>Använd schemat</button>
+    ${opts.length > 1 ? `<h2 class="ph-h2">Fler förslag</h2><div class="ph-alts">${opts.filter(o => o[0] !== prog).map(([p, w], i) =>
+      `<button class="ph-alt" data-phpick="${p}"><span class="grow"><b>${esc(PROGRAMS[p].name)}${p === opts[0][0] ? ` <em>Bäst för dig</em>` : ""}</b><small>${w}</small></span>${icon("right", 18)}</button>`).join("")}</div>` : ""}
+    <button class="primary wide bigbtn" data-phuse>Använd ${esc(PROGRAMS[prog].name)}</button>
     <p class="muted small ph-note">Du ser det i Träningsschema innan du sparar.${S.plan && S.plan.days && S.plan.days.length ? " Det ersätter ditt nuvarande schema, men historiken finns kvar." : ""}</p></div>`;
 }
 
 document.addEventListener("click", ev => {
-  const t = ev.target.closest && ev.target.closest("[data-phopen],[data-phclose],[data-phback],[data-phans],[data-phuse]");
+  const t = ev.target.closest && ev.target.closest("[data-phopen],[data-phclose],[data-phback],[data-phans],[data-phuse],[data-phpick]");
   if (!t) return;
   ev.stopImmediatePropagation();
   const ds = t.dataset;
   if (ds.phopen !== undefined) { ph = { step: 0 }; draft = null; if (typeof trSheet !== "undefined") trSheet = null; editing = false; tab = "pass"; }
   else if (ds.phclose !== undefined) ph = null;
-  else if (ds.phback !== undefined) ph.step--;
+  else if (ds.phback !== undefined) { ph.step--; ph.pick = null; }
+  else if (ds.phpick) ph.pick = ds.phpick;
   else if (ds.phans !== undefined) { const key = phQs()[ph.step][0]; ph[key] = /^\d+$/.test(ds.phans) ? +ds.phans : ds.phans; ph.step++; }
   else if (ds.phuse !== undefined) {
     // Förslaget blir ett utkast i Träningsschema; där sparas det
-    const [prog] = phProgram(ph), days = phDays(ph, prog);
+    const [prog] = phPick(ph), days = phDays(ph, prog);
     draft = { program: prog, count: days.length, mode: (S.plan && S.plan.mode) || "flex", free: false, motionOnly: false,
       weekdays: DEFAULT_WEEKDAYS[days.length].slice(), days, fromHelp: true };
     ph = null; setupFrom = "pass"; tab = "upplagg";
