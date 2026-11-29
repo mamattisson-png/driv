@@ -498,9 +498,17 @@ function frontJoints(p) {
     facedCache.set(ex, out);
     return out;
   }
+  // En stretch som hålls har bara ett läge. Animerad glider den mellan ett lite mjukare läge och stretchen:
+  // kroppen (höften och bålen) rör sig några steg in i sträckningen medan händer och fötter står still,
+  // så att en hand mot väggen eller golvet ligger kvar.
+  const soften = A => {
+    const dx = A.a[0] - A.h[0], dy = A.a[1] - A.h[1], d = Math.hypot(dx, dy) || 1, k = Math.min(3.5, d / 3) / d;
+    return Object.assign({}, A, { h: [A.h[0] + dx * k, A.h[1] + dy * k] }, A.s ? { s: [A.s[0] + dx * k, A.s[1] + dy * k] } : {});
+  };
   function figure(id, cls = "", animate = false) {
-    const ex = EX[id] && EX[id].A ? faced(EX[id]) : EX[id];
+    let ex = EX[id] && EX[id].A ? faced(EX[id]) : EX[id];
     if (!ex || !ex.A) return "";
+    if (animate && !ex.B && EX[id].cat === "stretch" && ex.A.a && ex.A.h) ex = Object.assign({}, ex, { B: ex.A, A: soften(ex.A) });
     const still = !ex.B || REDUCED || !animate;
     const key = id + "|" + cls;
     if (still && cache.has(key)) return cache.get(key);

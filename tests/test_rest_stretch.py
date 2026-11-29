@@ -12,6 +12,9 @@ def test_stretch_suggestion_during_rest(page):
     assert page.locator(".vstretch svg").count() >= 1   # appens gubbe, ingen bild utifrån
     page.click(".vstretch")
     assert page.locator(".vssheet").count() == 1 and page.locator(".vsanim svg").count() >= 1
+    # Gubben rör sig, även för en stretch som hålls, och det finns en länk till MuscleWiki
+    assert page.locator(".vsanim svg animate, .vsanim svg animateTransform, .vsanim svg [style*=animation], .vsanim svg style").count() >= 1
+    assert "musclewiki" in page.get_attribute(".vssheet .mwlink", "href")
     first = page.inner_text(".vssheet .sheeth")
     page.click("[data-vsnext]")
     assert page.inner_text(".vssheet .sheeth") != first

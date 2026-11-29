@@ -42,6 +42,12 @@ function restStretchRow(exId) {
     <span class="grow"><span class="klabel">Under vilan</span><b>${esc(EX[id].name)}</b><small>${esc(stretchDur(id))} · töjer ${esc(area)} du just tränat</small></span>
     <span class="vsgo">Visa${icon("right", 14)}</span></button>`;
 }
+// Saknas en kontrollerad länk söks stretchen på MuscleWiki. Stretchar som bara har en lista ("exercises/bröst/stretches")
+// söks på muskelgruppen, t.ex. "chest stretch".
+function stretchSearch(id) {
+  const m = /^exercises\/([^/]+)\/stretches$/.exec(MW[id] || "");
+  return m ? `https://www.google.com/search?q=${encodeURIComponent(`${m[1].replace(/-/g, " ")} stretch site:musclewiki.com`)}` : mwSearch(id);
+}
 // Bladet med stretchen: gubben, instruktionerna och vilan som fortsätter
 function restStretchSheet() {
   if (!restStretchOpen || !focus) return "";
@@ -51,9 +57,11 @@ function restStretchSheet() {
   return `<div class="overlay" data-vsclose><div class="sheet vssheet" role="dialog" aria-label="Stretch under vilan">
     <div class="row between"><div><span class="klabel vsk">Under vilan</span><h2 class="sheeth">${esc(EX[id].name)}</h2></div>
       <span class="vstime">${icon("timer", 16)}<span class="frest-time">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</span></span></div>
-    <div class="vsanim">${figure(id)}</div>
+    <div class="vsanim">${figure(id, "", true)}</div>
     <div class="muted small">${esc(stretchDur(id))}</div>
     <ol class="vscues">${(EX[id].cues || []).map(c => `<li>${esc(c)}</li>`).join("")}</ol>
+    ${mwUrl(id) ? `<a class="mwlink" href="${mwUrl(id)}" target="_blank" rel="noopener">Mer om stretchen på MuscleWiki <span aria-hidden="true">↗</span></a>`
+      : `<a class="mwlink" href="${stretchSearch(id)}" target="_blank" rel="noopener">Sök stretchen på MuscleWiki <span aria-hidden="true">↗</span></a>`}
     <div class="row vsbtns">${stretchesFor(ex.id).length > 1 ? `<button class="grow" data-vsnext>Annan stretch</button>` : ""}<button class="primary grow" data-vsclose>Klar</button></div>
     <div class="muted small vsnote">Vilan fortsätter. När den är slut stängs rutan och nästa set väntar.</div></div></div>`;
 }
