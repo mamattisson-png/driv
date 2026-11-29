@@ -11,7 +11,7 @@ const PH_Q = [
   ["goal", "Vad vill du helst?", [["muskler", "Bygga muskler", "Större och starkare", "trana"], ["styrka", "Bli starkare", "Tyngre lyft i basövningarna", "trend"],
     ["form", "Komma i form", "Må bra och orka mer", "flame"], ["rumpa", "Rumpa och ben", "Extra fokus på säte och lår", "vikt"]], a => a.place === "gym"],
   ["days", "Hur många dagar i veckan?", [2, 3, 4, 5, 6].map(n => [n, `${n}`])],
-  ["min", "Hur lång tid per pass?", [[20, "20 min", "3 övningar"], [30, "30 min", "4 övningar"], [45, "45 min", "5 övningar"], [60, "60+ min", "6 övningar"]]],
+  ["min", "Hur lång tid per pass?", [[20, "20 min", "Kort och effektivt"], [30, "30 min", ""], [45, "45 min", ""], [60, "60+ min", "Gott om tid"]]],
   ["level", "Hur van är du?", [["ny", "Ny eller efter uppehåll", "Lättare övningar att börja med", "idea"], ["van", "Har tränat ett tag", "", "check"]]],
 ];
 const PH_EX = { 20: 3, 30: 4, 45: 5, 60: 6 };
@@ -59,13 +59,16 @@ function phDays(a, prog) {
     }
     const prev = old.find(o => o.type === d.type && !used.has(o.id));
     if (prev) used.add(prev.id);
-    return { ...d, ...(prev ? { id: prev.id } : {}), ex: ex.slice(0, PH_EX[a.min]) };
+    // Färre övningar än tiden räcker till (t.ex. 5×5): ett set till på varje, högst fem
+    const want = PH_EX[a.min], cut = ex.slice(0, want), more = cut.length < want - 1;
+    return { ...d, ...(prev ? { id: prev.id } : {}), ex: more ? cut.map(x => ({ ...x, sets: Math.min(5, Math.max(x.sets, (+x.sets || 3) + 1)) })) : cut };
   });
 }
 
 function phView() {
   const qs = phQs(), n = qs.length, back = `<button class="backbtn" ${ph.step > 0 ? "data-phback" : "data-phclose"}>${icon("left", 18)}${ph.step > 0 ? "Tillbaka" : "Träna"}</button>`;
-  const dots = `<div class="ph-dots" aria-hidden="true">${qs.map((q, k) => `<i class="${k <= ph.step ? "on" : ""}"></i>`).join("")}</div>`;
+  // En jämn stapel i stället för en ruta per fråga: att målfrågan bara finns för gym syns då inte som ett hopp
+  const dots = `<div class="ph-bar" aria-hidden="true"><i style="width:${Math.round(100 * Math.min(ph.step + 1, n) / n)}%"></i></div>`;
   if (ph.step < n) {
     const [key, q, opts] = qs[ph.step];
     const body = key === "days"
@@ -73,7 +76,7 @@ function phView() {
          <p class="muted small ph-hint">Välj hellre färre dagar som du verkligen hinner.</p>`
       : `<div class="${key === "min" ? "ph-grid" : "ph-list"}">${opts.map(([v, t, s, ic]) => `<button class="ph-opt ${ph[key] === v ? "on" : ""}" data-phans="${v}">
           ${ic ? `<span class="ph-ic">${icon(ic, 20)}</span>` : ""}<span class="grow"><b>${t}</b>${s ? `<small>${s}</small>` : ""}</span></button>`).join("")}</div>`;
-    return `<div class="phv">${back}${dots}<div class="ph-q"><span class="muted small">Fråga ${ph.step + 1} av ${n}</span><h1>${q}</h1>${body}</div></div>`;
+    return `<div class="phv">${back}${dots}<div class="ph-q"><span class="muted small">${ph.place ? `Fråga ${ph.step + 1} av ${n}` : "Några snabba frågor"}</span><h1>${q}</h1>${body}</div></div>`;
   }
   const opts = phOptions(ph), [prog, why] = phPick(ph), days = phDays(ph, prog), best = prog === opts[0][0];
   const place = { gym: "Gym", hemma: "Hemma", bw: "Utan vikter" }[ph.place];
@@ -90,7 +93,7 @@ function phView() {
 }
 
 document.addEventListener("click", ev => {
-  const t = ev.target.closest && ev.target.closest("[data-phopen],[data-phclose],[data-phback],[data-phans],[data-phuse],[data-phpick]");
+  const t = ev.target.closest && ev.target.closest("[data-phopen],[data-phclose],[data-phback],[data-phans],[data-phuse],[data-phpick],[data-phkinds]");
   if (!t) return;
   ev.stopImmediatePropagation();
   const ds = t.dataset;
@@ -98,6 +101,7 @@ document.addEventListener("click", ev => {
   else if (ds.phclose !== undefined) ph = null;
   else if (ds.phback !== undefined) { ph.step--; ph.pick = null; }
   else if (ds.phpick) ph.pick = ds.phpick;
+  else if (ds.phkinds !== undefined) { draft.helpKinds = true; render(); return; }
   else if (ds.phans !== undefined) { const key = phQs()[ph.step][0]; ph[key] = /^\d+$/.test(ds.phans) ? +ds.phans : ds.phans; ph.step++; }
   else if (ds.phuse !== undefined) {
     // Förslaget blir ett utkast i Träningsschema; där sparas det

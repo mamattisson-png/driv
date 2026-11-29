@@ -2776,7 +2776,10 @@ body:has(.frestv) .rest { display: none; }
 .phv { display: flex; flex-direction: column; min-height: calc(100svh - 150px - var(--tb, 0px)); }
 .phv h1 { margin: 6px 4px 18px; }
 .ph-q { margin-top: auto; padding-bottom: 8px; } .ph-q > .small { margin: 0 4px; }
-.ph-dots { display: flex; gap: 6px; margin: 8px 4px 22px; } .ph-dots i { flex: 1; height: 4px; border-radius: 2px; background: var(--line-strong); } .ph-dots i.on { background: var(--accent); }
+.ph-bar { height: 4px; border-radius: 2px; background: var(--line-strong); margin: 8px 4px 22px; overflow: hidden; } .ph-bar i { display: block; height: 100%; border-radius: 2px; background: var(--accent); transition: width .25s ease; }
+.upsave-fix { position: sticky; bottom: 0; margin: 0 -16px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); z-index: 5; }
+.upsave-fix .upsave { margin-top: 0; }
+.ph-kinds { margin-top: 10px; }
 .ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ph-list { display: flex; flex-direction: column; gap: 10px; }
 .ph-opt { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; border-radius: 20px; border: 1.5px solid var(--line); background: var(--card); color: var(--text); font: inherit; text-align: left; }

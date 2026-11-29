@@ -236,8 +236,7 @@ function upplaggView() {
     <h1>Träningsschema</h1>
     ${draft.fromHelp ? `<p class="card ph-from">${icon("idea", 18)}<span>Förslag från Passhjälp. Ändra det du vill och tryck <b>Spara schema</b>.</span></p>`
       : `<button class="ph-link" data-phopen>${icon("idea", 16)}Osäker? Låt Passhjälp föreslå ett schema</button>`}
-    ${head("Hur vill du träna?")}
-    ${onbKinds()}
+    ${draft.fromHelp && !draft.helpKinds ? "" : `${head("Hur vill du träna?")}${onbKinds()}`}
     ${prog ? `${head(k === "both" ? "Gymprogram" : "Program")}
       <section class="card progcard" aria-label="Ditt program">
         <span class="grow col"><b class="progname">${esc(pr.name)}</b><span class="muted small">${esc(pr.info)}</span></span>
@@ -257,7 +256,8 @@ function upplaggView() {
     ${head("Passen", draft.days.length > 1 ? `<span class="muted small">Dra för att flytta</span>` : "")}
     ${planList(true)}
     <div class="muted small finish-note">${k === "motion" ? "Varje pass har en aktivitet, tid och nivå." : "Övningarna i gympassen ändrar du under Träna."}</div>`}
-    <button class="primary wide bigbtn upsave" data-savesetup ${draftOk() ? "" : "disabled"}>Spara schema</button>`;
+    ${draft.fromHelp && !draft.helpKinds ? `<button class="ph-link ph-kinds" data-phkinds>${icon("edit", 16)}Vill du hellre träna motion eller utan schema?</button>` : ""}
+    <div class="${draft.fromHelp ? "upsave-fix" : ""}"><button class="primary wide bigbtn upsave" data-savesetup ${draftOk() ? "" : "disabled"}>Spara schema</button></div>`;
 }
 
 document.addEventListener("click", ev => {

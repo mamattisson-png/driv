@@ -66,3 +66,17 @@ def test_more_suggestions_can_be_picked(page):
     page.click('[data-phuse]')
     page.click('[data-savesetup]')
     assert page.evaluate("S.plan.program") == "helkropp"
+
+
+def test_schema_from_help_is_short_and_time_adds_sets(page):
+    start(page)
+    answer(page, "gym", "styrka", "3", "60", "van")
+    # 5×5 har tre övningar; mer tid ger inte fler övningar men set om fem ligger kvar
+    assert page.evaluate("phDays(ph, 'styrka5x5').every(d => d.ex.every(x => x.sets <= 5))")
+    assert page.evaluate("phDays(ph, 'styrka5x5')[0].ex.every(x => x.sets === 5)")
+    assert page.evaluate("phDays(ph, 'helkropp').every(d => d.ex.length === 5)")
+    page.click('[data-phuse]')
+    assert page.locator('.onbkinds').count() == 0
+    assert page.locator('.upsave-fix [data-savesetup]').count() == 1
+    page.click('[data-phkinds]')
+    assert page.locator('.onbkinds').count() == 1
