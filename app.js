@@ -1375,8 +1375,8 @@ const VIEWS = {
         ${profRow("figur", "profil", "Figur", "I kroppskartan", null, figSeg)}
         ${profRow("guide", "info", "Appguide", "En kort rundtur genom flikarna", null, `<button class="small" data-tourstart>Starta</button>`)}
 
-        <div class="prow"><div class="prow-line"><button class="prow-head" data-tab="kommande"><span class="pic">${icon("idea", 20)}</span><span class="grow"><b>Kommande funktioner</b>
-          <span class="muted small">Se vad som är på gång i Driv</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>
+        <div class="prow"><div class="prow-line"><button class="prow-head" data-tab="kommande"><span class="pic">${icon("idea", 20)}</span><span class="grow"><b>Nyheter</b>
+          <span class="muted small">Vad som är nytt och vad som är på gång</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>
         ${sbEnabled ? profRow("tyck", "chat", "Tyck till", "Vad saknas, vad är krångligt?", feedbackCard()) : ""}
         ${sbEnabled ? profRow("statistik", "trend", "Anonym statistik", S.noStats ? "Av" : "Hjälper oss se vad som används och vad som går fel", null,
           `<input type="checkbox" role="switch" class="switch" data-nostats aria-label="Skicka anonym statistik" ${S.noStats ? "" : "checked"}>`) : ""}

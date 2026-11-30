@@ -2,159 +2,159 @@
 
 Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och kontrollerad kod. Ej verifierade funktioner behåller pågående status.
 
-| Nr | Förbättring | Kategori | Prioritet | Status |
-|---|---|---|---|---|
-| 1 | Nästa set-knappen alltid synlig | Bugg | Hög | Klar |
-| 2 | Kompaktare avslutade set | Träning | Hög | Klar |
-| 3 | Skalbar träningsvy | Träning | Hög | Klar |
-| 4 | Facelift av hemskärmen | Design | Hög | Klar |
-| 5 | Tillskott och hälsorutiner i Dailys | Dailys | Medel | Klar |
-| 6 | Interaktiv stretchguide | Dailys | Medel | Klar |
-| 7 | Tydligare övningsfigurer och animationer | Design | Hög | Klar |
-| 8 | Smart grönmarkering av måltider | Kost | Medel | Klar |
-| 9 | Tydligare avklarade aktiviteter | Design | Hög | Klar |
-| 10 | Körbara tränings-Dailys | Dailys | Hög | Klar |
-| 11 | Frivillig appguide | Ny funktion | Medel | Klar |
-| 12 | Enhetlig profil- och inställningsikon | Design | Medel | Klar |
-| 13 | Färdigställ uppvärmningsset | Träning | Medel | Klar |
-| 14 | Lägg till övning under pågående pass | Träning | Hög | Klar |
-| 15 | Tydligare Historik och Utveckling | Historik | Hög | Klar |
-| 16 | Numeriskt tangentbord för alla sifferfält | UX | Hög | Klar |
-| 17 | Ingen inloggningsblinkning vid uppdatering | Bugg | Hög | Klar |
-| 18 | Sista steget i Kom igång: konto eller fortsätt utan | Onboarding | Hög | Klar |
-| 19 | Tydligare e-postadress när inloggningskod inväntas | Konto | Medel | Klar |
-| 20 | Enhetliga DRIV-mejl med kod, länk och original-logga | Konto | Hög | Klar |
-| 21 | Bekräfta viktinmatning med OK istället för att avsluta set | Träning | Hög | Klar |
-| 22 | Tydlig återkoppling när set avslutas och nästa öppnas | Träning | Hög | Klar |
-| 23 | Spara genomfört pass som namngiven passmall | Träning | Hög | Klar |
-| 24 | Testlägets extrabalk får inte skymma träningsvyn | Bugg | Hög | Klar |
-| 27 | Sök och filtrera övningar på passtyp (Push, Pull, Ben) | Träning | Medel | Klar |
-| 28 | Träna som en sida och övningsbibliotek | Träning | Hög | Klar |
-| 29 | Kroppskarta i bibliotek och stretchguide, alla övningar kan läggas till | Träning | Hög | Klar |
-| 30 | Sammanhängande Dailys-vy | Dailys | Medel | Klar |
-| 31 | Passet klart först när alla övningar är gjorda, och ångra genomfört pass | Träning | Hög | Klar |
-| 32 | Sök på muskel: övningar och stretch med realistisk anatomibild | Träning | Hög | Klar |
-| 33 | Ta bort dubbla muskelknappar under kroppskartan | UX | Låg | Klar |
-| 34 | MuscleWiki-länk från stretchövningens detaljsida | Stretch | Medel | Klar |
-| 35 | Direktlänkar till rätt MuscleWiki-övning | Stretch | Medel | Klar |
-| 36 | Gemensamt övningsbibliotek för pass, Dailys och byten | Träning | Hög | Klar |
-| 37 | Testbalken trycker inte ut innehåll utanför skärmen | Testläge | Låg | Klar |
-| 38 | Hela kroppen i Sök på muskel | Träning | Medel | Klar |
-| 39 | Menyn lämnar övningsbiblioteket | Träning | Hög | Klar |
-| 40 | Nollställ allt börjar på välkomstsidan | Start | Medel | Klar |
-| 41 | Välkomstsidan: Skapa konto, Logga in eller utan konto, rundtur för nya | Start | Hög | Klar |
-| 42 | Kvinnlig figur i kroppskartan | Träning | Medel | Klar |
-| 43 | Ett namn, en plats: Övningar, kugghjul och samma tillbakaknapp | UX | Hög | Klar |
-| 44 | Allt om vikten på sidan Vikt | UX | Medel | Klar |
-| 45 | Hälsningen följer tiden och dagens pass | Hem | Låg | Klar |
-| 46 | Muskelkortet med samma anatomibild som Övningar | Träning | Medel | Klar |
-| 47 | Firande när alla dailys är klara | Dailys | Låg | Klar |
-| 48 | Byt övning under passet går att scrolla | Bugg | Hög | Klar |
-| 49 | Uppvärmning under passet, reps och ökning följer med till nästa set | Träning | Hög | Klar |
-| 50 | Träna: välj pass, Starta och Ändra lika tydligt, Träningsschema | Träning | Hög | Klar |
-| 51 | Ändra pass: alltid pilar, vikt per övning, dropset och max reps | Träning | Hög | Klar |
-| 52 | Avslutat pass visar vikter, PB och sammanfattning | Träning | Medel | Klar |
-| 53 | Sparat pass är låst tills man öppnar det igen | Bugg | Medel | Klar |
-| 54 | Övningar får samma sida som stretch | Träning | Medel | Klar |
-| 55 | Inställningar: en sida per sak med samma upplägg | Design | Hög | Klar |
-| 56 | MuscleWiki-länkar tillbaka, kontrollerade | Träning | Medel | Klar |
-| 57 | Kör igen startar ett nytt pass i stället för att öppna det avslutade | Bugg | Hög | Klar |
-| 58 | Alla tester gröna; måltidens innehåll, sparade måltider och kontokort tillbaka | Kvalitet | Hög | Klar |
-| 59 | Hem: raden Vikt säger när veckans vägning saknas | Hem | Medel | Klar |
-| 60 | Fokusläget: påbörjade övningar får en ring i raden överst | Träning | Medel | Klar |
-| 61 | Kortare vila för övningar med ett ben eller en arm i taget | Träning | Medel | Klar |
-| 62 | Sök övningar på engelska, med felstavning och förkortningar | Träning | Hög | Klar |
-| 63 | Träna: listan visar klara, påbörjade och superset-övningar | Träning | Medel | Klar |
-| 64 | Ändra från listan på Träna leder tillbaka till listan | Bugg | Medel | Klar |
-| 65 | Korrigera dagens avslutade pass direkt från Träna | Träning | Hög | Klar |
-| 66 | Stretch under vilan mellan set | Träning | Medel | Klar |
-| 67 | Ta bort övning under pågående pass | Träning | Hög | Klar |
-| 68 | Förbättra menyn Avsluta passet | Design | Medel | Klar |
-| 69 | Anpassa hälsningen efter alla dagens mål | Hem | Medel | Klar |
-| 70 | Flexibelt träningsschema för alla aktiviteter | Träning | Hög | Klar |
-| 71 | Anpassningsbara Dailys med sparade rutiner och rotation | Dailys | Hög | Klar |
-| 72 | Profiler med statistik och profilbild | Vänner | Medel | Klar |
-| 73 | Fokusläget: en rad under setet med Mer, och dra övningar för att flytta dem | Träning | Hög | Klar |
-| 74 | Dra övningar som i andra appar (de andra gör plats) och diskret tips | Träning | Medel | Klar |
-| 75 | Övningsbiblioteket: passtyperna följer det valda schemat | Träning | Medel | Klar |
-| 76 | Träna går att nå under ett pågående pass, med en rad som tar en tillbaka | Träning | Hög | Klar |
-| 77 | Övningsgubbar: rätt håll på kroppen och knän som böjer rätt | Träning | Hög | Klar |
-| 78 | MuscleWiki: bara kontrollerade länkar direkt till rätt övning (304 av 533) | Träning | Hög | Klar |
-| 79 | Streckkodsskannern fungerar på iPhone (egen läsning av kamerabilden när telefonen saknar inbyggd läsare) | Kost | Hög | Klar |
-| 80 | Tillbaka från första steget i starten fungerar även när man är inloggad | Start | Medel | Klar |
-| 81 | Startsidan ryms ovanför telefonens knapprad (Android) | Start | Medel | Klar |
-| 82 | Motion på Träna: mål och resultat som rutor som går att trycka på för att ändra, och Nästa pass | Träning | Hög | Klar |
-| 83 | Gym och Motion: valet Gym, Motion eller Båda i starten och namnet Motion i appen | Träning | Hög | Klar |
-| 84 | 84 sökbara träningsformer med kcal (bl.a. EMS), sökfält, annan träning i egen lista och målet nått i veckotexten | Träning | Hög | Klar |
-| 85 | Inget schema: logga gympass och motion fritt mot ett veckomål | Träning | Hög | Klar |
-| 86 | Logga motion som egen sida: tydlig sökruta, Senast med Igen, Populärt, alla 84 i grupper, dag, tid och intensitet | Träning | Hög | Klar |
-| 87 | Runda knappar i Dailys, på Kost och Hem (play, bock, plus, info) | Design | Låg | Klar |
-| 88 | Fritt pass med eget flöde: klart först vid Avsluta, Nästa övning, Fortsätt leder direkt in i passet | Träning | Hög | Klar |
-| 89 | Inloggning med Google, Microsoft och Facebook på en lättare sida, Fortsätt utan konto kvar, och integritetssida | Konto | Hög | Klar |
-| 90 | Träningsschema i numrerade steg, inga gymprogram för Motion, Tomt schema för motion med veckovy där passen landar | Träning | Hög | Klar |
-| 91 | Dina värden: egen sida med linjaler för ålder, längd och vikt, BMI-skala och aktivitet; motionens kcal räknas efter profilen. Visa fler i Övningar hoppar inte längre till toppen | Kropp | Hög | Klar |
-| 92 | Din profil: egen sida med bild, siffror, veckan, pass per vecka och rekord; profil, data och konto på samma sida, namnet ändras på plats | Konto | Hög | Klar |
-| 93 | Dailys: växla mellan Dag och Vecka, veckotabell med kosttillskott, Planera veckan med en rutin per veckodag och snabbval | Dailys | Hög | Klar |
-| 94 | Dailys: Upplägg samlar allt som ändras (Varje dag med kosttillskott, rutiner, veckan med fasta dagar eller turordning), rutiner dras med fingret, missade dagar bockas av i Vecka | Dailys | Hög | Klar |
-| 95 | Vikt: egen sida med linjal, kurva och BMI; Ditt mål i starten med linjaler; vikt och BMI bara på sidan Vikt; regel om att varje uppgift finns på ett ställe | Kropp | Hög | Klar |
-| 96 | Passet: uppvärmningsset går att ta bort, med × i rutan eller under Mer | Träning | Medel | Klar |
-| 97 | Historik visar dailys och vikt och länkar till där de ändras; Vecka bläddrar bakåt; Vikt kan väga in en tidigare dag | Historik | Medel | Klar |
-| 98 | Grafer i en gemensam stil (stor siffra, tolkning, mjuk kurva eller staplar, mållinje, tryck och dra) och målvikt på sidan Vikt | Design | Hög | Klar |
-| 99 | MuscleWiki: 24 nya kontrollerade länkar (6 säkra, 9 varianter till grundövningen, 9 stretchövningar) | Träning | Låg | Klar |
-| 100 | Tre dubblettövningar (soffstretch, tåstretch mot vägg, knä mot bröst) slås ihop; sparade val byts automatiskt | Träning | Låg | Klar |
-| 101 | Dailys Dag: tydligt kvitto när dagen är klar och kompaktare övningsrader | Dailys | Medel | Klar |
-| 102 | Dailys Dag: sammanfattning med Bra jobbat idag och konfetti ur den stora bocken när allt är klart, listan fälls ut för att ändra | Dailys | Medel | Klar |
-| 103 | Dailys Dag: knappen Ändra övningar, lägg till eller ta bort bara idag eller även framåt | Dailys | Medel | Klar |
-| 104 | Hem: svit i Strava-stil med låga, veckor i rad och veckans dagar | Hem | Medel | Klar |
-| 105 | Hem: bara svit och dagens tre saker, det som återstår först och klart krymper; Stretch och Annan träning finns under Träna | Hem | Medel | Klar |
-| 106 | Hem: knapp till Vänner uppe till höger, med prick när en vän har tränat | Hem | Liten | Klar |
-| 107 | Kost: namn som börjar som ett annat livsmedel (Lingongrova blev lingon) hittas rätt | Kost | Liten | Klar |
-| 108 | Kost: bröd från affären går att logga i skivor (mjukt bröd ca 35 g, knäckebröd ca 12 g) | Kost | Liten | Klar |
-| 109 | Kost: Proviva, Kalles kaviar, Gainomax, Barebells, Nocco, Celsius, Daim, Piggelin, Pannbiff m.fl.; Messmör, Kesella, Nudlar, Risifrutti och Special K hittas rätt | Kost | Liten | Klar |
-| 110 | Träna: telefonen vibrerar när ett pass eller en aktivitet är klar (Android) | Träna | Liten | Klar |
-| 111 | Kost: streckkodsskannern läser dryck bättre (zoom, autofokus, stående koder) och räknar dryck i ml | Kost | Liten | Klar |
-| 112 | Dailys: telefonen vibrerar tydligt när alla dailys är klara, och stora bocken blinkar inte längre | Dailys | Liten | Klar |
-| 113 | Kost: lampknapp i streckkodsskannern (Android) mot dåligt ljus och reflexer | Kost | Liten | Klar |
-| 114 | Dailys: kugghjulet ligger inte längre ovanpå timern för en övning | Dailys | Liten | Klar |
-| 115 | Pass: övningsnamnen överst bryts mellan orden (inte "Bänkpres / s"); större tryckyta för i-knapparna i Upplägg | Träna | Liten | Klar |
-| 116 | Recept: ingredienser söks med förslag medan man skriver, ett tryck lägger till | Kost | Liten | Klar |
-| 117 | Kost: ett 90-tal nya maträtter (t.ex. haggis, pho, butter chicken, kalops, gyoza); ord som bara börjar likadant gissas inte (tempura blev kaffe) | Kost | Liten | Klar |
-| 118 | Kost: ett 70-tal rätter till (pizzor, husmanskost, fika, sallader, snabbmat, Asien); rättade felträffar som fläsk med löksås → läsk | Kost | Liten | Klar |
-| 119 | Dailys: set bockas av ett i taget med en ring som fylls, och alla övningar kan startas i valfri ordning | Dailys | Medel | Klar |
-| 120 | Dailys: siffran i setringen står mitt i ringen | Dailys | Liten | Klar |
-| 121 | Träna: automatisk progression – vikten backar om du missar, lättare pass när du står still, och Nästa gång efter passet | Träna | Medel | Klar |
-| 122 | Hem: frys sviten – en missad vecka per månad räddar sviten, med isbricka under flamman | Hem | Liten | Klar |
-| 123 | Vänner: utmaningar (först till / flest pass) och månadens topplista; kräver supabase/utmaningar.sql | Vänner | Medel | Klar |
-| 124 | Vänner: utmana flera vänner samtidigt, en gemensam topplista per utmaning; kör supabase/utmaningar.sql igen | Vänner | Liten | Klar |
-| 125 | Hem: tryck på isbrickan under flamman för en förklaring av frysningen | Hem | Liten | Klar |
-| 126 | Anonym statistik och felrapporter (utan id), sidan Statistik för admin, går att stänga av; kräver supabase/statistik.sql | Appen | Medel | Klar |
-| 127 | Inloggning: knapparna för Google, Microsoft och Facebook visas bara när de är påslagna i Supabase (ingen felsida) | Konto | Liten | Klar |
-| 128 | Inloggning: Googles egen knapp, Google visar Driv i stället för Supabase-adressen (utan vit kant i mörkt läge) | Konto | Liten | Klar |
-| 129 | Vänner: profilen öppnas från namn i flöde, topplista och utmaningar; pass per vecka (12 veckor) på profilen; kör supabase/profiler.sql igen | Vänner | Liten | Klar |
-| 130 | Historik: Styrka visar från → till per övning, och övningar gjorda en gång samlas på en rad | Historik | Liten | Klar |
-| 131 | Rekordsida (bästa set per övning, nås från Nya PB) och enklare start: ingen kontovarning, tre program först, kroppsvärden valfria, tydligare tom svit | Appen | Medel | Klar |
-| 132 | Hem: månaden i siffror första veckan i ny månad, med egen sida och bild att dela | Hem | Medel | Klar |
-| 133 | Dailys: rutiner efter mål (mage, ländrygg, nacke, hållning, rumpa, höfter, baksida lår, före och efter löpning), byggda på råd från NHS, 1177 och McGill med källan som länk | Dailys | Medel | Klar |
-| 134 | Polering: lugn rad på Hem när veckans pass är klara, guiden startas från ett ställe, tydligare texter för vilotimer, kalorimål och måltidsförslag | Appen | Liten | Klar |
-| 135 | Dailys Vecka: en rad per dag med rutin och hur mycket som blev gjort; dagen fälls ut för att bocka av i efterhand | Dailys | Medel | Klar |
-| 136 | Dailys: en sida med veckan överst för att bocka av, och Mina dailys där Varje dag är grunden och extra för vissa dagar är ett val | Dailys | Stor | Klar |
-| 137 | Mina dailys: ny extra öppnas direkt med namn överst och Spara, frågan om vissa veckodagar eller turas om kommer först, och turordningen visar plats och nästa gång | Dailys | Medel | Klar |
-| 138 | Mina dailys: nya grupper läggs till först vid Spara, förslag efter mål öppnas direkt med Redigera-knapp, och Spara eller Lägg till går tillbaka till gruppen i listan | Dailys | Medel | Klar |
-| 139 | Paus vid sjukdom, semester eller annat (Inställningar → Paus): sviten bryts inte, veckans mål krymper, dailys-sviten hoppar över pausade dagar och påminnelserna tystnar | Appen | Medel | Klar |
-| 140 | Profilsidan: färgad toppruta med siffrorna, zoner med egna former och färger för träning och rekord, och radera-valen i en egen grupp | Profil | Liten | Klar |
-| 141 | Dailys: en övning i taget i ett stort kort som glider vidare, vägen som små bilder, veckan som rutor med prick i extra-gruppens färg | Dailys | Medel | Klar |
-| 142 | Dailys kan stängas av under Inställningar → Träning: fliken, kortet på Hem, dailys under passet och påminnelserna försvinner, och allt finns kvar om man slår på igen | Appen | Liten | Klar |
-| 143 | Mina dailys: veckan på en gång med dagens extra grupp per dag, grupper med namnet först och dagarna till höger, och menyn Kopiera/Ta bort utan överlapp | Dailys | Liten | Klar |
-| 144 | Egna pass (Träna → Egna pass) med val av var passet körs, filter i övningsbiblioteket (Gym, Hemma, Inga vikter, Maskiner) överallt där övningar väljs, och Kort pass på dagens pass | Träna | Medel | Klar |
-| 145 | Eget pass: välj flera övningar i rad med Klar längst ner, utrustningsfiltret valfritt (inget valt från början, ett tryck slår på eller av), och Passmall heter Eget pass | Träna | Liten | Klar |
-| 146 | Fokusläget: stor figur, set som streck, kg och reps sida vid sida, vilan som ring i stället för figuren och övriga val under ⋯; raden med passets övningar kvar överst | Träna | Medel | Klar |
-| 147 | Korrigera dagens pass på en sida med alla set (passet förblir sparat), rättade figurer för benpress och lutande press, figuren på övningssidan går att förstora, och Visa alla på fast plats som nollställer muskel och utrustning | Träna | Liten | Klar |
-| 148 | Passhjälp under Träna: några frågor (plats, mål, dagar, tid, vana) ger ett förslag på ett helt schema, plus fler förslag att välja mellan. Förslaget öppnas i Träningsschema med Spara schema fast i botten; pass av samma typ behåller sin historik | Träna | Medel | Klar |
-| 149 | Testläget börjar med en kopia av din riktiga data (Ny kopia, Tom app), synkas aldrig och visas med en flytande testknapp och en tunn ram i stället för ett band | Appen | Medel | Klar |
-| 150 | Tyck till med typval, utan e-postruta för inloggade och med inkorg under Statistik; Byt övning visar vad passet saknar; snyggare vikt- och repsfält; stretch under vilan rör sig och länkar till MuscleWiki; rättade figurer (Russian twist, lutande press, Bänkdips); vilotimern göms när tangentbordet är uppe | Appen | Medel | Klar |
-| 151 | Mina dailys i tre tydliga steg: Varje dag (övningar och kosttillskott), Extra (grupper vissa dagar eller i tur och ordning) och Hela veckan med det som görs varje dag | Dailys | Medel | Klar |
-| 152 | Lägg till mat: fler träffar medan man skriver och även när ett livsmedel valts (t.ex. köttfärs → köttfärssås, köttfärslåda), och en lugnare sida med listor i kort, flikar, små genvägar och valda livsmedel i ett kort | Kost | Medel | Klar |
-| 153 | Granskning: alla genomförda funktioner syns under Kommande funktioner, och Fram/Bak i muskelkartan är läsbara i ljust läge | Bugg | Medel | Klar |
+| Nr | Förbättring | Kategori | Prioritet | Status | Visas |
+|---|---|---|---|---|---|
+| 1 | Nästa set-knappen alltid synlig | Bugg | Hög | Klar | Intern |
+| 2 | Kompaktare avslutade set | Träning | Hög | Klar | Alla |
+| 3 | Skalbar träningsvy | Träning | Hög | Klar | Alla |
+| 4 | Facelift av hemskärmen | Design | Hög | Klar | Alla |
+| 5 | Tillskott och hälsorutiner i Dailys | Dailys | Medel | Klar | Alla |
+| 6 | Interaktiv stretchguide | Dailys | Medel | Klar | Alla |
+| 7 | Tydligare övningsfigurer och animationer | Design | Hög | Klar | Alla |
+| 8 | Smart grönmarkering av måltider | Kost | Medel | Klar | Alla |
+| 9 | Tydligare avklarade aktiviteter | Design | Hög | Klar | Alla |
+| 10 | Körbara tränings-Dailys | Dailys | Hög | Klar | Alla |
+| 11 | Frivillig appguide | Ny funktion | Medel | Klar | Alla |
+| 12 | Enhetlig profil- och inställningsikon | Design | Medel | Klar | Alla |
+| 13 | Färdigställ uppvärmningsset | Träning | Medel | Klar | Alla |
+| 14 | Lägg till övning under pågående pass | Träning | Hög | Klar | Alla |
+| 15 | Tydligare Historik och Utveckling | Historik | Hög | Klar | Alla |
+| 16 | Numeriskt tangentbord för alla sifferfält | UX | Hög | Klar | Alla |
+| 17 | Ingen inloggningsblinkning vid uppdatering | Bugg | Hög | Klar | Intern |
+| 18 | Sista steget i Kom igång: konto eller fortsätt utan | Onboarding | Hög | Klar | Alla |
+| 19 | Tydligare e-postadress när inloggningskod inväntas | Konto | Medel | Klar | Alla |
+| 20 | Enhetliga DRIV-mejl med kod, länk och original-logga | Konto | Hög | Klar | Alla |
+| 21 | Bekräfta viktinmatning med OK istället för att avsluta set | Träning | Hög | Klar | Alla |
+| 22 | Tydlig återkoppling när set avslutas och nästa öppnas | Träning | Hög | Klar | Alla |
+| 23 | Spara genomfört pass som namngiven passmall | Träning | Hög | Klar | Alla |
+| 24 | Testlägets extrabalk får inte skymma träningsvyn | Bugg | Hög | Klar | Intern |
+| 27 | Sök och filtrera övningar på passtyp (Push, Pull, Ben) | Träning | Medel | Klar | Alla |
+| 28 | Träna som en sida och övningsbibliotek | Träning | Hög | Klar | Alla |
+| 29 | Kroppskarta i bibliotek och stretchguide, alla övningar kan läggas till | Träning | Hög | Klar | Alla |
+| 30 | Sammanhängande Dailys-vy | Dailys | Medel | Klar | Alla |
+| 31 | Passet klart först när alla övningar är gjorda, och ångra genomfört pass | Träning | Hög | Klar | Alla |
+| 32 | Sök på muskel: övningar och stretch med realistisk anatomibild | Träning | Hög | Klar | Alla |
+| 33 | Ta bort dubbla muskelknappar under kroppskartan | UX | Låg | Klar | Alla |
+| 34 | MuscleWiki-länk från stretchövningens detaljsida | Stretch | Medel | Klar | Alla |
+| 35 | Direktlänkar till rätt MuscleWiki-övning | Stretch | Medel | Klar | Alla |
+| 36 | Gemensamt övningsbibliotek för pass, Dailys och byten | Träning | Hög | Klar | Alla |
+| 37 | Testbalken trycker inte ut innehåll utanför skärmen | Testläge | Låg | Klar | Alla |
+| 38 | Hela kroppen i Sök på muskel | Träning | Medel | Klar | Alla |
+| 39 | Menyn lämnar övningsbiblioteket | Träning | Hög | Klar | Alla |
+| 40 | Nollställ allt börjar på välkomstsidan | Start | Medel | Klar | Alla |
+| 41 | Välkomstsidan: Skapa konto, Logga in eller utan konto, rundtur för nya | Start | Hög | Klar | Alla |
+| 42 | Kvinnlig figur i kroppskartan | Träning | Medel | Klar | Alla |
+| 43 | Ett namn, en plats: Övningar, kugghjul och samma tillbakaknapp | UX | Hög | Klar | Alla |
+| 44 | Allt om vikten på sidan Vikt | UX | Medel | Klar | Alla |
+| 45 | Hälsningen följer tiden och dagens pass | Hem | Låg | Klar | Alla |
+| 46 | Muskelkortet med samma anatomibild som Övningar | Träning | Medel | Klar | Alla |
+| 47 | Firande när alla dailys är klara | Dailys | Låg | Klar | Alla |
+| 48 | Byt övning under passet går att scrolla | Bugg | Hög | Klar | Intern |
+| 49 | Uppvärmning under passet, reps och ökning följer med till nästa set | Träning | Hög | Klar | Alla |
+| 50 | Träna: välj pass, Starta och Ändra lika tydligt, Träningsschema | Träning | Hög | Klar | Alla |
+| 51 | Ändra pass: alltid pilar, vikt per övning, dropset och max reps | Träning | Hög | Klar | Alla |
+| 52 | Avslutat pass visar vikter, PB och sammanfattning | Träning | Medel | Klar | Alla |
+| 53 | Sparat pass är låst tills man öppnar det igen | Bugg | Medel | Klar | Intern |
+| 54 | Övningar får samma sida som stretch | Träning | Medel | Klar | Alla |
+| 55 | Inställningar: en sida per sak med samma upplägg | Design | Hög | Klar | Alla |
+| 56 | MuscleWiki-länkar tillbaka, kontrollerade | Träning | Medel | Klar | Alla |
+| 57 | Kör igen startar ett nytt pass i stället för att öppna det avslutade | Bugg | Hög | Klar | Intern |
+| 58 | Alla tester gröna; måltidens innehåll, sparade måltider och kontokort tillbaka | Kvalitet | Hög | Klar | Alla |
+| 59 | Hem: raden Vikt säger när veckans vägning saknas | Hem | Medel | Klar | Alla |
+| 60 | Fokusläget: påbörjade övningar får en ring i raden överst | Träning | Medel | Klar | Alla |
+| 61 | Kortare vila för övningar med ett ben eller en arm i taget | Träning | Medel | Klar | Alla |
+| 62 | Sök övningar på engelska, med felstavning och förkortningar | Träning | Hög | Klar | Alla |
+| 63 | Träna: listan visar klara, påbörjade och superset-övningar | Träning | Medel | Klar | Alla |
+| 64 | Ändra från listan på Träna leder tillbaka till listan | Bugg | Medel | Klar | Intern |
+| 65 | Korrigera dagens avslutade pass direkt från Träna | Träning | Hög | Klar | Alla |
+| 66 | Stretch under vilan mellan set | Träning | Medel | Klar | Alla |
+| 67 | Ta bort övning under pågående pass | Träning | Hög | Klar | Alla |
+| 68 | Förbättra menyn Avsluta passet | Design | Medel | Klar | Alla |
+| 69 | Anpassa hälsningen efter alla dagens mål | Hem | Medel | Klar | Alla |
+| 70 | Flexibelt träningsschema för alla aktiviteter | Träning | Hög | Klar | Alla |
+| 71 | Anpassningsbara Dailys med sparade rutiner och rotation | Dailys | Hög | Klar | Alla |
+| 72 | Profiler med statistik och profilbild | Vänner | Medel | Klar | Alla |
+| 73 | Fokusläget: en rad under setet med Mer, och dra övningar för att flytta dem | Träning | Hög | Klar | Alla |
+| 74 | Dra övningar som i andra appar (de andra gör plats) och diskret tips | Träning | Medel | Klar | Alla |
+| 75 | Övningsbiblioteket: passtyperna följer det valda schemat | Träning | Medel | Klar | Alla |
+| 76 | Träna går att nå under ett pågående pass, med en rad som tar en tillbaka | Träning | Hög | Klar | Alla |
+| 77 | Övningsgubbar: rätt håll på kroppen och knän som böjer rätt | Träning | Hög | Klar | Alla |
+| 78 | MuscleWiki: bara kontrollerade länkar direkt till rätt övning (304 av 533) | Träning | Hög | Klar | Alla |
+| 79 | Streckkodsskannern fungerar på iPhone (egen läsning av kamerabilden när telefonen saknar inbyggd läsare) | Kost | Hög | Klar | Alla |
+| 80 | Tillbaka från första steget i starten fungerar även när man är inloggad | Start | Medel | Klar | Alla |
+| 81 | Startsidan ryms ovanför telefonens knapprad (Android) | Start | Medel | Klar | Alla |
+| 82 | Motion på Träna: mål och resultat som rutor som går att trycka på för att ändra, och Nästa pass | Träning | Hög | Klar | Alla |
+| 83 | Gym och Motion: valet Gym, Motion eller Båda i starten och namnet Motion i appen | Träning | Hög | Klar | Alla |
+| 84 | 84 sökbara träningsformer med kcal (bl.a. EMS), sökfält, annan träning i egen lista och målet nått i veckotexten | Träning | Hög | Klar | Alla |
+| 85 | Inget schema: logga gympass och motion fritt mot ett veckomål | Träning | Hög | Klar | Alla |
+| 86 | Logga motion som egen sida: tydlig sökruta, Senast med Igen, Populärt, alla 84 i grupper, dag, tid och intensitet | Träning | Hög | Klar | Alla |
+| 87 | Runda knappar i Dailys, på Kost och Hem (play, bock, plus, info) | Design | Låg | Klar | Alla |
+| 88 | Fritt pass med eget flöde: klart först vid Avsluta, Nästa övning, Fortsätt leder direkt in i passet | Träning | Hög | Klar | Alla |
+| 89 | Inloggning med Google, Microsoft och Facebook på en lättare sida, Fortsätt utan konto kvar, och integritetssida | Konto | Hög | Klar | Alla |
+| 90 | Träningsschema i numrerade steg, inga gymprogram för Motion, Tomt schema för motion med veckovy där passen landar | Träning | Hög | Klar | Alla |
+| 91 | Dina värden: egen sida med linjaler för ålder, längd och vikt, BMI-skala och aktivitet; motionens kcal räknas efter profilen. Visa fler i Övningar hoppar inte längre till toppen | Kropp | Hög | Klar | Alla |
+| 92 | Din profil: egen sida med bild, siffror, veckan, pass per vecka och rekord; profil, data och konto på samma sida, namnet ändras på plats | Konto | Hög | Klar | Alla |
+| 93 | Dailys: växla mellan Dag och Vecka, veckotabell med kosttillskott, Planera veckan med en rutin per veckodag och snabbval | Dailys | Hög | Klar | Alla |
+| 94 | Dailys: Upplägg samlar allt som ändras (Varje dag med kosttillskott, rutiner, veckan med fasta dagar eller turordning), rutiner dras med fingret, missade dagar bockas av i Vecka | Dailys | Hög | Klar | Alla |
+| 95 | Vikt: egen sida med linjal, kurva och BMI; Ditt mål i starten med linjaler; vikt och BMI bara på sidan Vikt; regel om att varje uppgift finns på ett ställe | Kropp | Hög | Klar | Alla |
+| 96 | Passet: uppvärmningsset går att ta bort, med × i rutan eller under Mer | Träning | Medel | Klar | Alla |
+| 97 | Historik visar dailys och vikt och länkar till där de ändras; Vecka bläddrar bakåt; Vikt kan väga in en tidigare dag | Historik | Medel | Klar | Alla |
+| 98 | Grafer i en gemensam stil (stor siffra, tolkning, mjuk kurva eller staplar, mållinje, tryck och dra) och målvikt på sidan Vikt | Design | Hög | Klar | Alla |
+| 99 | MuscleWiki: 24 nya kontrollerade länkar (6 säkra, 9 varianter till grundövningen, 9 stretchövningar) | Träning | Låg | Klar | Alla |
+| 100 | Tre dubblettövningar (soffstretch, tåstretch mot vägg, knä mot bröst) slås ihop; sparade val byts automatiskt | Träning | Låg | Klar | Alla |
+| 101 | Dailys Dag: tydligt kvitto när dagen är klar och kompaktare övningsrader | Dailys | Medel | Klar | Alla |
+| 102 | Dailys Dag: sammanfattning med Bra jobbat idag och konfetti ur den stora bocken när allt är klart, listan fälls ut för att ändra | Dailys | Medel | Klar | Alla |
+| 103 | Dailys Dag: knappen Ändra övningar, lägg till eller ta bort bara idag eller även framåt | Dailys | Medel | Klar | Alla |
+| 104 | Hem: svit i Strava-stil med låga, veckor i rad och veckans dagar | Hem | Medel | Klar | Alla |
+| 105 | Hem: bara svit och dagens tre saker, det som återstår först och klart krymper; Stretch och Annan träning finns under Träna | Hem | Medel | Klar | Alla |
+| 106 | Hem: knapp till Vänner uppe till höger, med prick när en vän har tränat | Hem | Liten | Klar | Alla |
+| 107 | Kost: namn som börjar som ett annat livsmedel (Lingongrova blev lingon) hittas rätt | Kost | Liten | Klar | Alla |
+| 108 | Kost: bröd från affären går att logga i skivor (mjukt bröd ca 35 g, knäckebröd ca 12 g) | Kost | Liten | Klar | Alla |
+| 109 | Kost: Proviva, Kalles kaviar, Gainomax, Barebells, Nocco, Celsius, Daim, Piggelin, Pannbiff m.fl.; Messmör, Kesella, Nudlar, Risifrutti och Special K hittas rätt | Kost | Liten | Klar | Alla |
+| 110 | Träna: telefonen vibrerar när ett pass eller en aktivitet är klar (Android) | Träna | Liten | Klar | Alla |
+| 111 | Kost: streckkodsskannern läser dryck bättre (zoom, autofokus, stående koder) och räknar dryck i ml | Kost | Liten | Klar | Alla |
+| 112 | Dailys: telefonen vibrerar tydligt när alla dailys är klara, och stora bocken blinkar inte längre | Dailys | Liten | Klar | Alla |
+| 113 | Kost: lampknapp i streckkodsskannern (Android) mot dåligt ljus och reflexer | Kost | Liten | Klar | Alla |
+| 114 | Dailys: kugghjulet ligger inte längre ovanpå timern för en övning | Dailys | Liten | Klar | Alla |
+| 115 | Pass: övningsnamnen överst bryts mellan orden (inte "Bänkpres / s"); större tryckyta för i-knapparna i Upplägg | Träna | Liten | Klar | Alla |
+| 116 | Recept: ingredienser söks med förslag medan man skriver, ett tryck lägger till | Kost | Liten | Klar | Alla |
+| 117 | Kost: ett 90-tal nya maträtter (t.ex. haggis, pho, butter chicken, kalops, gyoza); ord som bara börjar likadant gissas inte (tempura blev kaffe) | Kost | Liten | Klar | Alla |
+| 118 | Kost: ett 70-tal rätter till (pizzor, husmanskost, fika, sallader, snabbmat, Asien); rättade felträffar som fläsk med löksås → läsk | Kost | Liten | Klar | Alla |
+| 119 | Dailys: set bockas av ett i taget med en ring som fylls, och alla övningar kan startas i valfri ordning | Dailys | Medel | Klar | Alla |
+| 120 | Dailys: siffran i setringen står mitt i ringen | Dailys | Liten | Klar | Alla |
+| 121 | Träna: automatisk progression – vikten backar om du missar, lättare pass när du står still, och Nästa gång efter passet | Träna | Medel | Klar | Alla |
+| 122 | Hem: frys sviten – en missad vecka per månad räddar sviten, med isbricka under flamman | Hem | Liten | Klar | Alla |
+| 123 | Vänner: utmaningar (först till / flest pass) och månadens topplista; kräver supabase/utmaningar.sql | Vänner | Medel | Klar | Alla |
+| 124 | Vänner: utmana flera vänner samtidigt, en gemensam topplista per utmaning; kör supabase/utmaningar.sql igen | Vänner | Liten | Klar | Alla |
+| 125 | Hem: tryck på isbrickan under flamman för en förklaring av frysningen | Hem | Liten | Klar | Alla |
+| 126 | Anonym statistik och felrapporter (utan id), sidan Statistik för admin, går att stänga av; kräver supabase/statistik.sql | Appen | Medel | Klar | Alla |
+| 127 | Inloggning: knapparna för Google, Microsoft och Facebook visas bara när de är påslagna i Supabase (ingen felsida) | Konto | Liten | Klar | Alla |
+| 128 | Inloggning: Googles egen knapp, Google visar Driv i stället för Supabase-adressen (utan vit kant i mörkt läge) | Konto | Liten | Klar | Alla |
+| 129 | Vänner: profilen öppnas från namn i flöde, topplista och utmaningar; pass per vecka (12 veckor) på profilen; kör supabase/profiler.sql igen | Vänner | Liten | Klar | Alla |
+| 130 | Historik: Styrka visar från → till per övning, och övningar gjorda en gång samlas på en rad | Historik | Liten | Klar | Alla |
+| 131 | Rekordsida (bästa set per övning, nås från Nya PB) och enklare start: ingen kontovarning, tre program först, kroppsvärden valfria, tydligare tom svit | Appen | Medel | Klar | Alla |
+| 132 | Hem: månaden i siffror första veckan i ny månad, med egen sida och bild att dela | Hem | Medel | Klar | Alla |
+| 133 | Dailys: rutiner efter mål (mage, ländrygg, nacke, hållning, rumpa, höfter, baksida lår, före och efter löpning), byggda på råd från NHS, 1177 och McGill med källan som länk | Dailys | Medel | Klar | Alla |
+| 134 | Polering: lugn rad på Hem när veckans pass är klara, guiden startas från ett ställe, tydligare texter för vilotimer, kalorimål och måltidsförslag | Appen | Liten | Klar | Alla |
+| 135 | Dailys Vecka: en rad per dag med rutin och hur mycket som blev gjort; dagen fälls ut för att bocka av i efterhand | Dailys | Medel | Klar | Alla |
+| 136 | Dailys: en sida med veckan överst för att bocka av, och Mina dailys där Varje dag är grunden och extra för vissa dagar är ett val | Dailys | Stor | Klar | Alla |
+| 137 | Mina dailys: ny extra öppnas direkt med namn överst och Spara, frågan om vissa veckodagar eller turas om kommer först, och turordningen visar plats och nästa gång | Dailys | Medel | Klar | Alla |
+| 138 | Mina dailys: nya grupper läggs till först vid Spara, förslag efter mål öppnas direkt med Redigera-knapp, och Spara eller Lägg till går tillbaka till gruppen i listan | Dailys | Medel | Klar | Alla |
+| 139 | Paus vid sjukdom, semester eller annat (Inställningar → Paus): sviten bryts inte, veckans mål krymper, dailys-sviten hoppar över pausade dagar och påminnelserna tystnar | Appen | Medel | Klar | Alla |
+| 140 | Profilsidan: färgad toppruta med siffrorna, zoner med egna former och färger för träning och rekord, och radera-valen i en egen grupp | Profil | Liten | Klar | Alla |
+| 141 | Dailys: en övning i taget i ett stort kort som glider vidare, vägen som små bilder, veckan som rutor med prick i extra-gruppens färg | Dailys | Medel | Klar | Alla |
+| 142 | Dailys kan stängas av under Inställningar → Träning: fliken, kortet på Hem, dailys under passet och påminnelserna försvinner, och allt finns kvar om man slår på igen | Appen | Liten | Klar | Alla |
+| 143 | Mina dailys: veckan på en gång med dagens extra grupp per dag, grupper med namnet först och dagarna till höger, och menyn Kopiera/Ta bort utan överlapp | Dailys | Liten | Klar | Alla |
+| 144 | Egna pass (Träna → Egna pass) med val av var passet körs, filter i övningsbiblioteket (Gym, Hemma, Inga vikter, Maskiner) överallt där övningar väljs, och Kort pass på dagens pass | Träna | Medel | Klar | Alla |
+| 145 | Eget pass: välj flera övningar i rad med Klar längst ner, utrustningsfiltret valfritt (inget valt från början, ett tryck slår på eller av), och Passmall heter Eget pass | Träna | Liten | Klar | Alla |
+| 146 | Fokusläget: stor figur, set som streck, kg och reps sida vid sida, vilan som ring i stället för figuren och övriga val under ⋯; raden med passets övningar kvar överst | Träna | Medel | Klar | Alla |
+| 147 | Korrigera dagens pass på en sida med alla set (passet förblir sparat), rättade figurer för benpress och lutande press, figuren på övningssidan går att förstora, och Visa alla på fast plats som nollställer muskel och utrustning | Träna | Liten | Klar | Alla |
+| 148 | Passhjälp under Träna: några frågor (plats, mål, dagar, tid, vana) ger ett förslag på ett helt schema, plus fler förslag att välja mellan. Förslaget öppnas i Träningsschema med Spara schema fast i botten; pass av samma typ behåller sin historik | Träna | Medel | Klar | Alla |
+| 149 | Testläget börjar med en kopia av din riktiga data (Ny kopia, Tom app), synkas aldrig och visas med en flytande testknapp och en tunn ram i stället för ett band | Appen | Medel | Klar | Alla |
+| 150 | Tyck till med typval, utan e-postruta för inloggade och med inkorg under Statistik; Byt övning visar vad passet saknar; snyggare vikt- och repsfält; stretch under vilan rör sig och länkar till MuscleWiki; rättade figurer (Russian twist, lutande press, Bänkdips); vilotimern göms när tangentbordet är uppe | Appen | Medel | Klar | Alla |
+| 151 | Mina dailys i tre tydliga steg: Varje dag (övningar och kosttillskott), Extra (grupper vissa dagar eller i tur och ordning) och Hela veckan med det som görs varje dag | Dailys | Medel | Klar | Alla |
+| 152 | Lägg till mat: fler träffar medan man skriver och även när ett livsmedel valts (t.ex. köttfärs → köttfärssås, köttfärslåda), och en lugnare sida med listor i kort, flikar, små genvägar och valda livsmedel i ett kort | Kost | Medel | Klar | Alla |
+| 153 | Granskning: alla genomförda funktioner syns under Kommande funktioner, och Fram/Bak i muskelkartan är läsbara i ljust läge | Bugg | Medel | Klar | Intern |
 
 ## Detaljer och acceptanskriterier
 
@@ -247,6 +247,9 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 72. **Profiler med statistik och profilbild:** En profilsida för användaren och för varje vän. Steg 1: statistik som pass den här månaden, veckor i rad med nått mål, pass totalt, senaste passen och vanligaste passtyp; vänner ser bara att man tränat, aldrig vikter, mat eller kroppsvikt, och det som delas styrs av Dela med vänner. Profilbild som färg och bokstav, emoji eller ikon, utan lagring. Steg 2 (efter lansering, om efterfrågat): riktiga foton i privat Supabase Storage som bara vänner kan se, förminskade i telefonen, raderas med kontot, med möjlighet att anmäla eller ta bort och en rad om bilder i integritetspolicyn. Visa mockup före implementation.
 
 ## Arbetsregler
+
+- Kolumnen Visas: Alla betyder att en planerad punkt syns för användarna under På gång; Intern syns bara för utvecklaren.
+  Genomförda punkter syns för användarna via docs/nyheter.md, inte här.
 
 - Ändra inte appens implementation utan användarens uttryckliga godkännande.
 - Bevara befintlig design, DRIV-logga och övningsfigurer om inte annan ändring godkänns.
