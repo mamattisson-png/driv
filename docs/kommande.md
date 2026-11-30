@@ -152,6 +152,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 148 | Passhjälp under Träna: några frågor (plats, mål, dagar, tid, vana) ger ett förslag på ett helt schema, plus fler förslag att välja mellan. Förslaget öppnas i Träningsschema med Spara schema fast i botten; pass av samma typ behåller sin historik | Klar |
 | 149 | Testläget börjar med en kopia av din riktiga data (Ny kopia, Tom app), synkas aldrig och visas med en flytande testknapp och en tunn ram i stället för ett band | Klar |
 | 150 | Tyck till med typval, utan e-postruta för inloggade och med inkorg under Statistik; Byt övning visar vad passet saknar; snyggare vikt- och repsfält; stretch under vilan rör sig och länkar till MuscleWiki; rättade figurer (Russian twist, lutande press, Bänkdips); vilotimern göms när tangentbordet är uppe | Klar |
+| 151 | Mina dailys i tre tydliga steg: Varje dag (övningar och kosttillskott), Extra (grupper vissa dagar eller i tur och ordning) och Hela veckan med det som görs varje dag | Klar |
 
 ## Detaljer och acceptanskriterier
 
