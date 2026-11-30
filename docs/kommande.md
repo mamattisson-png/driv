@@ -149,11 +149,11 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 145 | Eget pass: välj flera övningar i rad med Klar längst ner, utrustningsfiltret valfritt (inget valt från början, ett tryck slår på eller av), och Passmall heter Eget pass | Träna | Liten | Klar |
 | 146 | Fokusläget: stor figur, set som streck, kg och reps sida vid sida, vilan som ring i stället för figuren och övriga val under ⋯; raden med passets övningar kvar överst | Träna | Medel | Klar |
 | 147 | Korrigera dagens pass på en sida med alla set (passet förblir sparat), rättade figurer för benpress och lutande press, figuren på övningssidan går att förstora, och Visa alla på fast plats som nollställer muskel och utrustning | Träna | Liten | Klar |
-| 148 | Passhjälp under Träna: några frågor (plats, mål, dagar, tid, vana) ger ett förslag på ett helt schema, plus fler förslag att välja mellan. Förslaget öppnas i Träningsschema med Spara schema fast i botten; pass av samma typ behåller sin historik | Klar |
-| 149 | Testläget börjar med en kopia av din riktiga data (Ny kopia, Tom app), synkas aldrig och visas med en flytande testknapp och en tunn ram i stället för ett band | Klar |
-| 150 | Tyck till med typval, utan e-postruta för inloggade och med inkorg under Statistik; Byt övning visar vad passet saknar; snyggare vikt- och repsfält; stretch under vilan rör sig och länkar till MuscleWiki; rättade figurer (Russian twist, lutande press, Bänkdips); vilotimern göms när tangentbordet är uppe | Klar |
-| 151 | Mina dailys i tre tydliga steg: Varje dag (övningar och kosttillskott), Extra (grupper vissa dagar eller i tur och ordning) och Hela veckan med det som görs varje dag | Klar |
-| 152 | Lägg till mat: fler träffar medan man skriver och även när ett livsmedel valts (t.ex. köttfärs → köttfärssås, köttfärslåda), och en lugnare sida med listor i kort, flikar, små genvägar och valda livsmedel i ett kort | Klar |
+| 148 | Passhjälp under Träna: några frågor (plats, mål, dagar, tid, vana) ger ett förslag på ett helt schema, plus fler förslag att välja mellan. Förslaget öppnas i Träningsschema med Spara schema fast i botten; pass av samma typ behåller sin historik | Träna | Medel | Klar |
+| 149 | Testläget börjar med en kopia av din riktiga data (Ny kopia, Tom app), synkas aldrig och visas med en flytande testknapp och en tunn ram i stället för ett band | Appen | Medel | Klar |
+| 150 | Tyck till med typval, utan e-postruta för inloggade och med inkorg under Statistik; Byt övning visar vad passet saknar; snyggare vikt- och repsfält; stretch under vilan rör sig och länkar till MuscleWiki; rättade figurer (Russian twist, lutande press, Bänkdips); vilotimern göms när tangentbordet är uppe | Appen | Medel | Klar |
+| 151 | Mina dailys i tre tydliga steg: Varje dag (övningar och kosttillskott), Extra (grupper vissa dagar eller i tur och ordning) och Hela veckan med det som görs varje dag | Dailys | Medel | Klar |
+| 152 | Lägg till mat: fler träffar medan man skriver och även när ett livsmedel valts (t.ex. köttfärs → köttfärssås, köttfärslåda), och en lugnare sida med listor i kort, flikar, små genvägar och valda livsmedel i ett kort | Kost | Medel | Klar |
 
 ## Detaljer och acceptanskriterier
 

@@ -80,3 +80,11 @@ def test_upcoming_back_preserves_settings_origin(page):
     page.click('.upcoming-page .backbtn')
     page.click('#app > .backbtn')
     assert page.evaluate('tab') == 'kost'
+
+
+def test_alla_rader_har_fem_kolumner():
+    # Sidan Kommande funktioner hoppar över rader med färre kolumner, så en kortare rad syns aldrig i appen
+    from pathlib import Path
+    md = (Path(__file__).resolve().parent.parent / "docs" / "kommande.md").read_text(encoding="utf-8")
+    bad = [l[:40] for l in md.splitlines() if l.startswith("| ") and l.split("|")[1].strip().isdigit() and len(l.split("|")) - 2 != 5]
+    assert not bad, f"Rader utan fem kolumner: {bad}"

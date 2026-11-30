@@ -2412,8 +2412,9 @@ button.acttile { min-height: 64px; cursor: pointer; }
 .msk-tabs button.on { background: var(--text); color: var(--bg); font-weight: 600; }
 .msk-map { position: relative; border-radius: 24px; background: #050608; border: 1px solid var(--line); overflow: hidden; margin-bottom: 10px; }
 .msk-side { position: absolute; top: auto; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 1; display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(22, 24, 27, .9); border: 1px solid var(--line); }
-.msk-side button { min-height: 32px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: var(--muted); font: inherit; font-size: 13px; }
-.msk-side button.on { background: var(--text); color: var(--bg); font-weight: 600; }
+/* Kartan är alltid mörk, så knapparna har fasta färger i både ljust och mörkt läge */
+.msk-side button { min-height: 32px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: #c9ccd2; font: inherit; font-size: 13px; }
+.msk-side button.on { background: #f4f2ee; color: #0d0e10; font-weight: 600; }
 .anat { display: block; width: 100%; height: auto; }
 .an-reg { mix-blend-mode: color; fill: var(--accent); opacity: .14; cursor: pointer; }
 .anat.st .an-reg { fill: var(--stretch); }
