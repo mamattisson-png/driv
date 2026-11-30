@@ -203,11 +203,14 @@ function uppView() {
         <small>${exText(r)}</small></button></div>`).join("")}</div>`
     : L.map(r => `<button class="up-xc" data-rutopen="${esc(r.id)}"><span class="up-xt"><i style="background:${rutColor(r)}"></i><b class="grow">${esc(r.name)}</b><span class="up-xd ${daysOf(r).length ? "" : "none"}">${esc(extraDays(r))}</span>${icon("right", 16)}</span>
       <small>${exText(r)}</small></button>`).join("");
-  // Veckan på en gång: vilken extra varje dag har (tryck på en dag för att öppna gruppen)
-  const dates = weekDates(weekStart(TODAY));
-  const weekView = `<section class="up-week" aria-label="Veckan">${dates.map((d, i) => { const r = routinePlanned(d);
-      return `<${r ? `button data-rutopen="${esc(r.id)}"` : "div"} class="up-wr2 ${d === TODAY ? "t" : ""}"><span class="up-wd2">${WD[i].slice(0, 3)}</span>
-        ${r ? `<span class="up-wn"><i style="background:${rutColor(r)}"></i>${esc(r.name)}</span>${icon("right", 14)}` : `<span class="up-wn muted">Bara Varje dag</span>`}</${r ? "button" : "div"}>`; }).join("")}</section>`;
+  // Tre steg uppifrån och ner: 1 Varje dag (övningar och kosttillskott), 2 Extra (grupper vissa dagar eller i tur och ordning),
+  // 3 Hela veckan: det man faktiskt gör varje dag, Varje dag plus dagens extra.
+  const sec = (n, title, sub) => `<div class="ud-sec"><span class="ud-n">${n}</span><span class="grow"><b>${title}</b><small>${sub}</small></span></div>`;
+  const dates = weekDates(weekStart(TODAY)), nEvery = every.length;
+  const weekView = `<section class="ud-week" aria-label="Hela veckan">${dates.map((d, i) => { const r = routinePlanned(d);
+      return `<${r ? `button data-rutopen="${esc(r.id)}"` : "div"} class="ud-wr ${d === TODAY ? "t" : ""}"><span class="ud-wd">${WD[i].slice(0, 3)}</span>
+        <span class="grow ud-wc">${nEvery ? `<span class="ud-chip">Varje dag · ${nEvery}</span>` : ""}${r ? `<span class="ud-chip x" style="--rc:${rutColor(r)}"><i></i>${esc(r.name)} · ${r.ex.length}</span>` : ""}${!nEvery && !r ? `<span class="muted small">Vilodag</span>` : ""}</span>
+        ${r ? icon("right", 14) : ""}</${r ? "button" : "div"}>`; }).join("")}</section>`;
   const savedDays = (S.dailyWeek || []).some(Boolean);
   const mode = `<div class="seg two up-mode2" role="radiogroup" aria-label="Hur dina extra läggs upp">
       <button role="radio" data-uppmode="week" class="${rot ? "" : "on"}" aria-checked="${!rot}">Vissa veckodagar</button>
@@ -215,22 +218,22 @@ function uppView() {
     <p class="muted small up-note">${rot ? `En grupp om dagen i den här ordningen, sedan börjar den om.${L.length > 1 ? " Dra i ≡ för att ändra ordningen." : ""}${savedDays ? " Dina veckodagar används inte nu, men finns kvar om du byter tillbaka." : ""}`
       : "Varje grupp har sina veckodagar, samma varje vecka."}</p>`;
   return `<div class="dlx up"><button class="backbtn" data-rutback>${icon("left", 18)}Dailys</button><h1>Mina dailys</h1>
-    <div class="klabel up-kl">Varje dag</div>
+    ${sec(1, "Varje dag", "Visas varje dag.")}
     <section class="up-card"><div class="uxlist">${uxRows("daily", every)}</div>
       <button class="up-addx" data-openpick="daily">${icon("plus", 16)}Lägg till övning</button></section>
-    <div class="klabel up-kl">Kosttillskott</div>
+    <div class="klabel up-kl2">Kosttillskott, också varje dag</div>
     <section class="up-card">${a.map((x, i) => supplementEditing === i ? "" : `<div class="up-sr"><button class="grow up-srb" data-suppedit="${i}"><b>${esc(x.name)}</b>${x.dose ? ` <small>${esc(x.dose)}</small>` : ""}</button>
         <button class="ux-x" data-suppdel="${i}" aria-label="Ta bort ${esc(x.name)}">${icon("close", 16)}</button></div>`).join("")}
       ${supplementEditing === null ? `<button class="up-addx" data-suppadd>${icon("plus", 16)}Lägg till</button>` : supplementForm()}</section>
-    ${L.length ? `<div class="klabel up-kl">${rot ? "Extra som turas om" : "Extra vissa dagar"}</div>${mode}
-      <div class="klabel up-kl2">Den här veckan</div>${weekView}
-      <div class="klabel up-kl2">${rot ? "Ordningen" : "Grupperna"}</div>${extras}${addExtra}
+    ${sec(2, "Extra", "Visas bara de dagar du väljer, utöver Varje dag.")}
+    ${L.length ? `${mode}${extras}${addExtra}
       <button class="up-goal2" data-goallist>${icon("idea", 18)}<span class="grow"><b>Färdiga förslag efter mål</b><small>Mage, ländrygg, höfter, hållning …</small></span>${icon("right", 18)}</button>`
-    : `<section class="up-opt"><b>Schema <span class="up-tag2">valfritt</span></b>
-        <p class="muted small">Vill du göra extra övningar utöver Varje dag? Hur vill du lägga upp dem?</p>
+    : `<section class="up-opt"><p class="muted small">Valfritt. Vill du göra fler övningar vissa dagar? Hur vill du lägga upp dem?</p>
         <button class="up-q" data-rutnew="week"><b>Vissa veckodagar</b><small>Till exempel mage på måndag och torsdag</small>${icon("right", 16)}</button>
         <button class="up-q" data-rutnew="rotate"><b>Turas om</b><small>En grupp om dagen, i ordning, sedan börjar den om</small>${icon("right", 16)}</button>
-        <button class="linkbtn2 up-golink" data-goallist>Eller välj ett färdigt förslag efter mål</button></section>`}</div>`;
+        <button class="linkbtn2 up-golink" data-goallist>Eller välj ett färdigt förslag efter mål</button></section>`}
+    ${sec(3, "Hela veckan", "Så här ser dina dailys ut den här veckan.")}
+    ${weekView}</div>`;
 }
 
 // Turordning: när gruppen kommer nästa gång ("idag", "i morgon", "på onsdag")

@@ -99,7 +99,7 @@ def test_week_planner(page):
     assert 'Måndag, onsdag, fredag och söndag' in page.inner_text('.up-xc[data-rutopen=ra]')
     assert 'Inga dagar valda' in page.inner_text('.up-xc[data-rutopen=rc]')
     # Veckan på en gång: en rad per dag med dagens extra
-    assert page.locator('.up-week .up-wr2').count() == 7 and 'Mage A' in page.inner_text('.up-week .up-wr2 >> nth=0')
+    assert page.locator('.ud-week .ud-wr').count() == 7 and 'Mage A' in page.inner_text('.ud-week .ud-wr >> nth=0')
     # Fredag till Rörlighet, söndag utan extra
     page.click('.up-xc[data-rutopen=rc]')
     page.click('[data-plset="4"]')
@@ -179,7 +179,7 @@ def test_utan_extra_visas_schema_som_val(page):
     # Utan extra: inga grupprubriker, bara listan
     assert page.locator('.dl-xh').count() == 0
     page.click('.dl-mine')
-    assert 'valfritt' in page.inner_text('.up-opt')
+    assert 'Valfritt' in page.inner_text('.up-opt')
     # Frågan kommer först: vissa veckodagar eller turas om
     page.click('.up-opt [data-rutnew="week"]')
     page.fill('.up-name', 'Mage')
