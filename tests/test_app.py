@@ -444,7 +444,8 @@ def test_forslag_sorteras_efter_maltiden_och_har_tak(page):
     assert page.evaluate("quickCache.length") <= 20
     text = page.inner_text("#app")
     vanliga = text.split("VANLIGA FÖR FRUKOST")[1] if "VANLIGA FÖR FRUKOST" in text else text.split("Vanliga för frukost")[1]
-    assert vanliga.strip().startswith("Gröt") and "Sak 39" not in vanliga.split("Valda livsmedel")[0]
+    vanliga = vanliga.split("SENAST ANVÄNDA")[0].split("Senast använda")[0]
+    assert vanliga.strip().startswith("Gröt") and "Sak 39" not in vanliga
 
 
 def test_superset_vaxlar_och_vilar_efter_varvet(page):
