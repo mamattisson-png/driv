@@ -156,13 +156,24 @@ function setAmountNutrition(a, values) {
 }
 function draftRows(items) {
   const previous = foodDraft;
-  foodDraft = items.map(i => i.known ? { name: i.name, corrected: i.corrected, amt: amtFromItem(i), text: i.text, typed: i.typed, alts: variantFoods(i.typed, i.food) }
-    : (() => { const { prefix, rest } = splitAmount(i.text); return { text: i.text, prefix, rest, note: i.note, sugg: suggestFoods(rest, 4) }; })());
+  foodDraft = items.map(i => i.known ? { name: i.name, corrected: i.corrected, amt: amtFromItem(i), text: i.text, typed: i.typed, alts: moreFoods(i.typed, i.food) }
+    : (() => { const { prefix, rest } = splitAmount(i.text); return { text: i.text, prefix, rest, note: i.note, sugg: suggestFoods(rest, 8) }; })());
   foodDraft.forEach((d, j) => {
     const old = previous[j];
     if (d.amt && old?.amt?.customNutrition && d.text === old.text && d.name === old.name) d.amt = old.amt;
   });
   return foodDraft.map((d, j) => d.amt ? draftRow(d, j) : askRow(d, j)).join("");
+}
+// Fler träffar på det man skrivit, även när ett livsmedel redan valts: "köttfärs" visar köttfärssås, köttfärslåda …
+// Först andra sorter av samma sak, sedan allt som börjar likadant. Felstavningar räknas inte.
+function moreFoods(typed, chosen, limit = 6) {
+  const out = [], seen = new Set([chosen]);
+  for (const x of [...variantFoods(typed, chosen), ...((typed || "").trim().length >= 3 ? suggestFoods(typed, 14).filter(x => !x.fuzzy) : [])]) {
+    if (seen.has(x.food) || seen.has(x.label) || x.label === (chosen.label || cap(chosen.n[0]))) continue;
+    seen.add(x.food); seen.add(x.label); out.push(x);
+    if (out.length >= limit) break;
+  }
+  return out;
 }
 // Ungefär vad ett förslag ger: per styck eller portion om det finns, annars per 100 g
 const suggKcal = f => Math.round(f.kcal * (f.st || f.portion || 100) / 100);
@@ -184,7 +195,7 @@ function draftRow(d, j) {
     <details class="nutrition-edit" data-dnutrition="${j}"><summary>Ändra näringsvärden</summary>
       <p class="muted small">Näring för <b class="nutrition-amount">${amtText(d.amt)}</b>. Dina värden används när du lägger till produkten.</p>
       ${nutritionFields(amountNutrition(d.amt), !(amtGrams(d.amt) > 0))}</details>
-    ${d.alts && d.alts.length ? `<div class="fvars"><span class="muted small">Annan sort?</span>${d.alts.map((x, k) => `<button data-fvar="${j}:${k}">${esc(x.label)}</button>`).join("")}</div>` : ""}`;
+    ${d.alts && d.alts.length ? `<div class="fvars"><span class="muted small">Fler träffar</span>${d.alts.map((x, k) => `<button data-fvar="${j}:${k}">${esc(x.label)}</button>`).join("")}</div>` : ""}`;
 }
 // En annan sort ersätter namnet i fältet och behåller mängden: "2 msk grädde" → "2 msk matlagningsgrädde"
 function pickVariant(j, k) {

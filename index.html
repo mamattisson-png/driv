@@ -1430,6 +1430,9 @@
   .fvars::-webkit-scrollbar { display: none; }
   .fvars > * { flex: none; }
   .addpage .fvars { margin-right: -16px; padding-right: 16px; }
+  /* Fler träffar radbryts, så att alla syns utan att svepa */
+  .fvars, .addpage .fvars { flex-wrap: wrap; overflow: visible; margin: -2px 0 10px; padding-right: 0; }
+  .fvars > span { flex-basis: 100%; }
   .fvars button { min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line-strong); background: none; color: var(--text); font-size: 13px; }
   .foodsheet .qgrid { display: flex; flex-direction: column; gap: 0; }
   .foodsheet .qadd { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 56px; padding: 8px 2px; border: 0; border-top: 1px solid var(--line);

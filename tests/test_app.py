@@ -2060,6 +2060,12 @@ def test_annan_sort_och_kryddor(page):
     page.click('.fvars button:has-text("Matlagningsgrädde")')
     assert page.input_value("#fname") == "2 msk matlagningsgrädde"
     assert "Matlagningsgrädde" in page.inner_text("#fpreview") and "45 kcal" in page.inner_text("#fpreview")
+    # Även när ett livsmedel valts visas fler träffar på det man skrivit: köttfärs → köttfärssås, köttfärslåda …
+    page.fill("#fname", "köttfärs")
+    more = page.inner_text("#fpreview .fvars")
+    assert "Köttfärssås" in more and "Köttfärslåda" in more
+    page.click('.fvars button:has-text("Köttfärslåda")')
+    assert page.input_value("#fname").lower() == "köttfärslåda"
     # Kryddor och salt känns igen, i små mängder
     names = page.evaluate("['1 tsk salt', 'peppar', 'oregano', 'kryddor', 'chilipulver', 'buljongtärning'].map(w => { const i = parseFood(w).items[0]; return [i.known && i.name, i.kcal]; })")
     assert [n for n, _ in names] == ["Salt", "Svartpeppar", "Oregano", "Kryddor", "Chilipulver", "Buljongtärning"]
