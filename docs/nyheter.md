@@ -18,6 +18,7 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 - Tydligare fält för vikt och reps när du skriver själv.
 - Tyck till: välj vad det gäller, och se under Nyheter om ditt förslag blir av.
 - Rättade figurer för Russian twist, lutande press och bänkdips.
+- Nyheter: här ser du vad som är nytt i varje version och vad som är på gång.
 
 ## Version 0.8 · 29 november 2026
 

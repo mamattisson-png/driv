@@ -155,6 +155,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 151 | Mina dailys i tre tydliga steg: Varje dag (övningar och kosttillskott), Extra (grupper vissa dagar eller i tur och ordning) och Hela veckan med det som görs varje dag | Dailys | Medel | Klar | Alla |
 | 152 | Lägg till mat: fler träffar medan man skriver och även när ett livsmedel valts (t.ex. köttfärs → köttfärssås, köttfärslåda), och en lugnare sida med listor i kort, flikar, små genvägar och valda livsmedel i ett kort | Kost | Medel | Klar | Alla |
 | 153 | Granskning: alla genomförda funktioner syns under Kommande funktioner, och Fram/Bak i muskelkartan är läsbara i ljust läge | Bugg | Medel | Klar | Intern |
+| 154 | Nyheter i stället för Kommande funktioner: versioner i vardagsspråk för användarna, På gång med bara det som är märkt för alla, och hela listan under Allt för utvecklaren | Appen | Medel | Klar | Alla |
 
 ## Detaljer och acceptanskriterier
 
