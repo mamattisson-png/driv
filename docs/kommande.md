@@ -156,6 +156,10 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 152 | Lägg till mat: fler träffar medan man skriver och även när ett livsmedel valts (t.ex. köttfärs → köttfärssås, köttfärslåda), och en lugnare sida med listor i kort, flikar, små genvägar och valda livsmedel i ett kort | Kost | Medel | Klar | Alla |
 | 153 | Granskning: alla genomförda funktioner syns under Kommande funktioner, och Fram/Bak i muskelkartan är läsbara i ljust läge | Bugg | Medel | Klar | Intern |
 | 154 | Nyheter i stället för Kommande funktioner: versioner i vardagsspråk för användarna, På gång med bara det som är märkt för alla, och hela listan under Allt för utvecklaren | Appen | Medel | Klar | Alla |
+| 155 | Koppla Strava: dina pass och aktiviteter från Strava kommer in i Driv automatiskt och räknas mot veckans mål | Träning | Hög | Planerad | Alla |
+| 156 | Hälsoappar: hämta träning, vikt och sömn från Apple Hälsa och Google Health Connect | Appen | Medel | Planerad | Alla |
+| 157 | Stegräknare: dagens steg på Hem och i Historik, med ett eget stegmål | Hem | Medel | Planerad | Alla |
+| 158 | Klockor: Garmin, Polar och andra träningsklockor, via deras egna tjänster eller via Strava | Träning | Låg | Planerad | Alla |
 
 ## Detaljer och acceptanskriterier
 
@@ -246,6 +250,14 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 71. **Anpassningsbara Dailys med sparade rutiner och rotation:** Låt användaren skapa, namnge, spara, redigera, kopiera och välja flera Dailys-rutiner med egna övningar, set, repetitioner och tider. Stöd tre lägen: fritt val av sparad rutin för dagen, automatisk växling varannan dag mellan två rutiner och automatisk rotation mellan exempelvis 3–4 rutiner. Tillåt fasta dagliga Dailys och kosttillskott som visas oberoende av vald rutin. Visa dagens aktiva rutin tydligt och låt användaren byta den utan att förlora redan registrerade genomföranden. Bevara befintlig Dailys-historik, avprickning och synk; utforma och testa innan implementation.
 
 72. **Profiler med statistik och profilbild:** En profilsida för användaren och för varje vän. Steg 1: statistik som pass den här månaden, veckor i rad med nått mål, pass totalt, senaste passen och vanligaste passtyp; vänner ser bara att man tränat, aldrig vikter, mat eller kroppsvikt, och det som delas styrs av Dela med vänner. Profilbild som färg och bokstav, emoji eller ikon, utan lagring. Steg 2 (efter lansering, om efterfrågat): riktiga foton i privat Supabase Storage som bara vänner kan se, förminskade i telefonen, raderas med kontot, med möjlighet att anmäla eller ta bort och en rad om bilder i integritetspolicyn. Visa mockup före implementation.
+
+155. **Koppla Strava:** En knapp under Inställningar kopplar Strava-kontot (OAuth). Nya aktiviteter hämtas och sparas som Annan träning med typ, tid, distans och puls; gympass från Strava dubbleras inte med pass loggade i Driv. Hemligheten ligger i en Supabase edge function, aldrig i appen. Strava kräver ett abonnemang för utvecklaren (Standard tier), högst 10 användare utan granskning, och data får bara visas för användaren själv (inte för vänner). Ansök om granskning före lansering.
+
+156. **Hälsoappar:** Apple Hälsa och Google Health Connect kan inte läsas från en webbapp; det kräver en riktig app i App Store och Google Play (pausat just nu). Fram till dess går det via tjänster som redan synkar dit, till exempel Strava. Börja med att läsa träningspass och vikt; skriv tillbaka Drivs pass när det är möjligt.
+
+157. **Stegräknare:** En webbapp kan inte räkna steg i bakgrunden. Steg hämtas från Apple Hälsa / Health Connect (kräver riktig app) eller från en klocka via dess tjänst; till dess går stegen att skriva in för hand. Visas som en ring på Hem och en kurva i Historik, med ett mål under Dina värden.
+
+158. **Klockor:** Garmin Connect och Polar AccessLink har egna API:er som kräver ansökan som utvecklare. Enklast först: be användaren synka klockan till Strava, så kommer passen in via punkt 155.
 
 ## Arbetsregler
 
