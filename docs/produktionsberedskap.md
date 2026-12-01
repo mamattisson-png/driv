@@ -1,6 +1,6 @@
 # DRIV - Produktionsberedskap
 
-Datum: 2026-10-29. Kodgranskning, inte genomfört belastningstest.
+Datum: 2026-10-29, uppdaterad 2026-12-02. Kodgranskning, inte genomfört belastningstest.
 
 ## Befintlig grund
 - Supabase med ägarstyrd RLS för användardokument.
@@ -9,7 +9,8 @@ Datum: 2026-10-29. Kodgranskning, inte genomfört belastningstest.
 - Offlinecache och automatiska kontroller via GitHub Actions.
 
 ## Återstående tester
-1. Synk mellan två testkonton och två enheter, även offline.
+1. Synk mellan två enheter, även offline: **testad automatiskt** (tests/test_tva_enheter.py, två webbläsare mot ett simulerat
+   Supabase med samma revisionskontroll). Kvar: samma test mot den riktiga testmiljön (DRIV Test) och med två olika konton.
 2. Import, export och återställning av syntetisk träningshistorik.
 3. Test av lagringsgränser och felhantering vid nätavbrott.
 4. Mätning av datastorlek, synkfrekvens och svarstid.

@@ -1377,6 +1377,8 @@ const VIEWS = {
 
         <div class="prow"><div class="prow-line"><button class="prow-head" data-tab="kommande"><span class="pic">${icon("idea", 20)}</span><span class="grow"><b>Nyheter</b>
           <span class="muted small">Vad som är nytt och vad som är på gång</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>
+        <div class="prow"><div class="prow-line"><a class="prow-head" href="integritet.html" target="_blank" rel="noopener"><span class="pic">${icon("info", 20)}</span><span class="grow"><b>Dina uppgifter</b>
+          <span class="muted small">Vad Driv sparar och dina rättigheter</span></span><span class="chev">${icon("right", 18)}</span></a></div></div>
         ${sbEnabled ? profRow("tyck", "chat", "Tyck till", "Vad saknas, vad är krångligt?", feedbackCard()) : ""}
         ${sbEnabled ? profRow("statistik", "trend", "Anonym statistik", S.noStats ? "Av" : "Hjälper oss se vad som används och vad som går fel", null,
           `<input type="checkbox" role="switch" class="switch" data-nostats aria-label="Skicka anonym statistik" ${S.noStats ? "" : "checked"}>`) : ""}
