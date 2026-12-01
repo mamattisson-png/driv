@@ -2495,25 +2495,27 @@ setInterval(() => {
 
 // ---------- Testläge ----------
 // Ett band överst med exempeldata, börja om och lämna. Allt gäller bara testdatan.
+// Fyller på de senaste 20 dagarna: bara det som saknas en dag (pass, mat, dailys, aktivitet), så att en kopia av
+// den riktiga datan behåller allt den har. Vikter läggs till där det inte finns någon vägning.
 function seedDemo() {
   if (!S.setupDone) { ensureDraft(); saveSetup(); }
-  const D = S.plan.days;
+  const D = S.plan.days.filter(d => d.ex && d.ex.length);
+  let n = 0;
   for (let k = 1; k <= 20; k++) {
-    if (S.log[shift(TODAY, -k)]) continue;
-    const d = D[k % D.length], trained = k % 2 === 1;
-    S.log[shift(TODAY, -k)] = {
-      workouts: trained ? [{ dayId: d.id, done: true, sets: Object.fromEntries(d.ex.slice(0, 3).map((x, i) =>
-        [x.id, [{ kg: EX[x.id].bw ? 0 : 40 + 10 * i + Math.round((20 - k) / 3) * 2.5, reps: 8, ok: true }]])) }] : [],
-      dailies: Object.fromEntries(S.daily.filter(e => !isRun(e.id)).map((e, i) => [e.id, (k + i) % 4 !== 0])),
-      food: [{ name: "Havregrynsgröt", kcal: 330, protein: 12, meal: 0 }, { name: "Kyckling och ris", kcal: 650, protein: 45, meal: 1 },
-        { name: "Kvarg", kcal: 180, protein: 30, meal: 2 }, { name: "Lax och potatis", kcal: 700, protein: 40, meal: 3 }],
-      acts: k % 6 === 0 ? [{ name: "Padel", min: 60, int: 2 }] : [],
-    };
+    const date = shift(TODAY, -k), L = S.log[date] || (S.log[date] = { workouts: [], dailies: {}, food: [] });
+    const d = D.length ? D[k % D.length] : null, trained = k % 2 === 1;
+    if (d && trained && !(L.workouts || []).length) { L.workouts = [{ dayId: d.id, done: true, sets: Object.fromEntries(d.ex.slice(0, 3).map((x, i) =>
+        [x.id, [{ kg: EX[x.id] && EX[x.id].bw ? 0 : 40 + 10 * i + Math.round((20 - k) / 3) * 2.5, reps: 8, ok: true }]])) }]; n++; }
+    if (!Object.keys(L.dailies || {}).length) { L.dailies = Object.fromEntries((S.daily || []).filter(e => !isRun(e.id)).map((e, i) => [e.id, (k + i) % 4 !== 0])); n++; }
+    if (!(L.food || []).length) { L.food = [{ name: "Havregrynsgröt", kcal: 330, protein: 12, meal: 0 }, { name: "Kyckling och ris", kcal: 650, protein: 45, meal: 1 },
+        { name: "Kvarg", kcal: 180, protein: 30, meal: 2 }, { name: "Lax och potatis", kcal: 700, protein: 40, meal: 3 }]; n++; }
+    if (k % 6 === 0 && !(L.acts || []).length) { L.acts = [{ name: "Padel", min: 60, int: 2 }]; n++; }
   }
-  for (const k of [21, 14, 7]) weights()[shift(TODAY, -k)] = 82 - (21 - k) / 14;
-  S.profile.weight = latestWeight().kg;
+  const W = weights();
+  for (const k of [21, 14, 7]) if (!W[shift(TODAY, -k)]) { W[shift(TODAY, -k)] = 82 - (21 - k) / 14; n++; }
+  if (latestWeight()) S.profile.weight = latestWeight().kg;
   save(); render();
-  toast("Exempeldata tillagd");
+  toast(n ? "Testdata påfylld" : "Allt fanns redan");
 }
 if (window.DRIV_TEST) {
   // En flytande knapp i stället för ett band: den tar ingen plats, och en tunn ram runt skärmen visar läget hela tiden.
@@ -2521,7 +2523,7 @@ if (window.DRIV_TEST) {
   const blank = localStorage.getItem("driv-test-blank") === "1";
   document.body.insertAdjacentHTML("beforeend", `<div class="testbar" role="status" aria-label="Testläge"><div class="testframe" aria-hidden="true"></div>
     <div class="testmenu" hidden><b>Testläge</b><span class="muted small">${blank ? "En tom app." : "En kopia av din data."} Inget här rör din riktiga träning.</span>
-      ${Object.keys(S.log).length ? "" : "<button data-testseed>Exempeldata</button>"}<button data-testcopy>Ny kopia av min data</button>
+      <button data-testseed>Fyll på med testdata</button><button data-testcopy>Ny kopia av min data</button>
       <button data-testreset>Tom app</button><button class="primary" data-testexit>Lämna testläget</button></div>
     <button class="testpill" data-testpill aria-expanded="false">${icon("test", 14)}Test</button></div>`);
   document.addEventListener("click", ev => {

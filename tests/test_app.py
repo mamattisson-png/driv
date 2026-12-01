@@ -1551,6 +1551,12 @@ def test_testlage_har_egen_data(page):
     page.wait_for_function("document.readyState === 'complete' && S.setupDone === true && day().food.length === 1")
     assert page.evaluate("day().food[0].name") == "Riktig mat"
     assert page.evaluate("localStorage.getItem('ppl-traning-v2')") == real
+    # Fyll på med testdata finns även med en kopia: luckorna fylls, det som fanns ligger kvar, den riktiga datan orörd
+    page.click("[data-testpill]")
+    page.click("[data-testseed]")
+    assert page.evaluate("day().food.length === 1 && day().food[0].name") == "Riktig mat"
+    assert page.evaluate("Object.keys(S.log).filter(d => d < TODAY && S.log[d].food.length).length") >= 20
+    assert page.evaluate("localStorage.getItem('ppl-traning-v2')") == real
     page.click("[data-testpill]")
     page.click("[data-testexit]")
     page.wait_for_function("!new URLSearchParams(location.search).has('test') && document.readyState === 'complete'")
