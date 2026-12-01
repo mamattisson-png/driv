@@ -181,7 +181,8 @@ const FOODS = [
   { n: ["sockerärtor", "haricots verts", "bönor gröna"], kcal: 35, p: 2.5, dl: 30, portion: 100 },
   { n: ["vitkål", "kål", "grönkål", "brysselkål"], kcal: 30, p: 2, dl: 30, portion: 100 },
   { n: ["rödbetor", "rödbeta"], kcal: 43, p: 1.6, st: 80, skiva: 10 },
-  { n: ["rödlök", "vitlök", "purjolök"], kcal: 40, p: 1.2, st: 80, klyfta: 4 },
+  { n: ["rödlök", "purjolök"], kcal: 40, p: 1.2, st: 80, klyfta: 4 },
+  { n: ["vitlök"], kcal: 130, p: 6, klyfta: 4, st: 40, def: "klyfta" },
   { n: ["rucola", "babyspenat", "isbergssallad"], kcal: 20, p: 2, dl: 10, portion: 40 },
   { n: ["oliver"], kcal: 140, p: 1, st: 4, msk: 10 },
   { n: ["edamame", "sojabönor"], kcal: 120, p: 11, dl: 60, portion: 100 },
@@ -200,12 +201,14 @@ const FOODS = [
   { n: ["tzatziki"], kcal: 90, p: 5, msk: 20, dl: 100 },
   { n: ["bearnaisesås", "bearnaise", "hollandaise"], kcal: 600, p: 1, msk: 15, dl: 100 },
   { n: ["vitlökssås", "kebabsås", "dressing"], kcal: 350, p: 1.5, msk: 15, dl: 100 },
-  { n: ["brunsås", "gräddsås", "sås"], kcal: 100, p: 2, dl: 100, msk: 15 },
+  { n: ["brunsås", "sås"], kcal: 100, p: 2, dl: 100, msk: 15 },
+  { n: ["gräddsås"], kcal: 200, p: 2.5, dl: 100, msk: 15 },
   { n: ["salsa", "tacosås", "tomatsås"], kcal: 35, p: 1.3, msk: 15, dl: 100 },
   { n: ["krossade tomater", "passerade tomater", "tomatpuré krossad"], kcal: 24, p: 1.2, dl: 100, burk: 400 },
   { n: ["sojasås", "soja"], kcal: 55, p: 8, msk: 15, tsk: 5 },
   { n: ["sweet chili", "chilisås", "bbq-sås", "bbqsås"], kcal: 200, p: 0.5, msk: 15 },
-  { n: ["senap", "remoulad", "remouladsås"], kcal: 250, p: 2, msk: 15, tsk: 5 },
+  { n: ["senap"], kcal: 250, p: 2, msk: 15, tsk: 5 },
+  { n: ["remoulad", "remouladsås"], kcal: 650, p: 1, msk: 15, tsk: 5 },
   { n: ["lingonsylt", "äppelmos"], kcal: 120, p: 0.2, msk: 15, dl: 100 },
 
   // Snacks, sött och drycker
@@ -281,7 +284,9 @@ const FOODS = [
   // Fett, sött, övrigt
   { n: ["olivolja", "rapsolja", "olja"], kcal: 900, p: 0, msk: 10, tsk: 4 },
   { n: ["jordnötssmör"], kcal: 600, p: 25, msk: 16, tsk: 6 },
-  { n: ["mandlar", "mandel", "cashew", "cashewnötter", "nötter", "jordnötter"], kcal: 600, p: 20, dl: 60, nave: 30 },
+  { n: ["mandlar", "mandel", "nötter"], kcal: 600, p: 20, dl: 60, nave: 30 },
+  { n: ["cashewnötter", "cashew"], kcal: 580, p: 18, dl: 60, nave: 30 },
+  { n: ["jordnötter"], kcal: 590, p: 26, dl: 60, nave: 30 },
   { n: ["mörk choklad"], kcal: 550, p: 7, bit: 10, st: 100 },
   { n: ["choklad", "mjölkchoklad"], kcal: 540, p: 7, bit: 10, st: 100 },
   { n: ["godis", "lösgodis"], kcal: 380, p: 2, pase: 200, nave: 40 },
@@ -617,7 +622,15 @@ function parseItem(raw, index = 0) {
   if (g === null) return { text: raw.trim(), known: false };
   return { text: raw.trim(), known: true, corrected, grams: Math.round(g), kcal: Math.round(food.kcal * g / 100), protein: Math.round(food.p * g / 10) / 10,
     fat: food.fat == null ? null : Math.round(food.fat * g / 10) / 10, fiber: food.fib == null ? null : Math.round(food.fib * g / 10) / 10,
-    food, qty, unit, typed: s, name: cap(corrected || food.label || food.n[0]) };
+    food, qty, unit, typed: s, name: cap(corrected || shownName(food, s)) };
+}
+// Namnet som visas: livsmedlets namn, men har man skrivit ett annat livsmedel som räknas likadant
+// ("te" räknas som kaffe, "hallon" som blåbär) visas det man skrev, så att det inte står fel sak.
+function shownName(food, s) {
+  const label = food.label || food.n[0], hit = food.n.filter(n => startsWord(s, n)).sort((a, b) => b.length - a.length)[0];
+  if (!hit || food.label) return label;
+  const fl = fold(label), fh = fold(hit), stem = fl.replace(/(arna|orna|erna|ar|or|er|en|et|n|r|s)$/, "");
+  return fl.includes(fh) || fh.includes(stem) ? label : hit;
 }
 
 // Delar på komma (inte decimalkomma), "och", "+" och radbrytning

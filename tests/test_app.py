@@ -523,7 +523,7 @@ def test_vanliga_livsmedel_tolkas_ratt(page):
     got = page.evaluate("""() => ['100 g krossade tomater', '1 cappuccino', '1 cola zero', '1 läsk', '100 g spenat',
       '1 smörgås', '1 dl granola', '2 frukostägg', '250 g lasagneplattor'].map(t => { const i = parseFood(t).items[0]; return [i.name, i.kcal]; })""")
     assert got == [["Krossade tomater", 24], ["Cappuccino", 81], ["Cola zero", 1], ["Läsk", 139], ["Spenat", 23],
-                   ["Smörgås", 150], ["Granola", 184], ["Ägg", 154], ["Okokt pasta", 900]]
+                   ["Smörgås", 150], ["Granola", 184], ["Ägg", 154], ["Lasagneplattor", 900]]
 
 
 def test_dailys_under_passet(page):
@@ -3210,3 +3210,13 @@ def test_ovningsfiguren_kan_forstoras(page):
     assert page.locator('.figzoom .figbig svg').count() == 1
     page.click('.figzoom [data-figzoom=""]')
     assert page.locator('.figzoom').count() == 0 and not page.errors
+
+
+def test_annat_livsmedel_i_samma_grupp_visas_med_sitt_namn(page):
+    open_app(page)
+    got = page.evaluate("""() => ['jordnötter', 'te', 'hallon', '1 msk remoulad', 'gräddsås', 'peppar', 'köttfärs']
+      .map(t => { const i = parseFood(t).items[0]; return [i.name, i.kcal]; })""")
+    # Det man skrev står kvar (inte Mandlar, Kaffe eller Blåbär), och remoulad och gräddsås har egna värden
+    names = [n for n, _ in got]
+    assert names == ["Jordnötter", "Te", "Hallon", "Remoulad", "Gräddsås", "Svartpeppar", "Köttfärs"]
+    assert dict(got)["Remoulad"] >= 90 and dict(got)["Jordnötter"] == 590
