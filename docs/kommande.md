@@ -156,7 +156,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 152 | Lägg till mat: fler träffar medan man skriver och även när ett livsmedel valts (t.ex. köttfärs → köttfärssås, köttfärslåda), och en lugnare sida med listor i kort, flikar, små genvägar och valda livsmedel i ett kort | Kost | Medel | Klar | Alla |
 | 153 | Granskning: alla genomförda funktioner syns under Kommande funktioner, och Fram/Bak i muskelkartan är läsbara i ljust läge | Bugg | Medel | Klar | Intern |
 | 154 | Nyheter i stället för Kommande funktioner: versioner i vardagsspråk för användarna, På gång med bara det som är märkt för alla, och hela listan under Allt för utvecklaren | Appen | Medel | Klar | Alla |
-| 155 | Koppla Strava: dina pass och aktiviteter från Strava kommer in i Driv automatiskt och räknas mot veckans mål | Träning | Hög | Planerad | Alla |
+| 155 | Koppla Strava: dina pass och aktiviteter från Strava kommer in i Driv automatiskt och räknas mot veckans mål | Träning | Låg | Parkerad | Intern |
 | 156 | Hälsoappar: hämta träning, vikt och sömn från Apple Hälsa och Google Health Connect | Appen | Medel | Planerad | Alla |
 | 157 | Stegräknare: dagens steg på Hem och i Historik, med ett eget stegmål | Hem | Medel | Planerad | Alla |
 | 158 | Klockor: Garmin, Polar och andra träningsklockor, via deras egna tjänster eller via Strava | Träning | Låg | Planerad | Alla |
