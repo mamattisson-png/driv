@@ -11,6 +11,7 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 ## Version 0.10 · 1 december 2026
 
 - Tillbaka-knappen mellan Dina värden och Vikt hamnar inte längre i en loop.
+- Matsöket visar det du skrev, till exempel jordnötter eller te, och fler livsmedel har egna värden.
 
 ## Version 0.9 · 30 november 2026
 
