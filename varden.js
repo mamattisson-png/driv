@@ -153,7 +153,8 @@ document.addEventListener("click", ev => {
   const t = ev.target.closest && ev.target.closest("[data-vsex],[data-vact],[data-vreset],[data-tab='varden']");
   if (!t) return;
   const ds = t.dataset;
-  if (ds.tab === "varden") { if (tab !== "varden") vardenBack = tab; return; }   // själva bytet sköts av appen
+  // Tillbaka från Vikt till Dina värden ändrar inte vart Dina värden själv går tillbaka (annars blir det en loop)
+  if (ds.tab === "varden") { if (tab !== "varden" && tab !== "vagning") vardenBack = tab; return; }   // själva bytet sköts av appen
   ev.stopImmediatePropagation();
   if (ds.vsex) setProfileValue("sex", ds.vsex);
   else if (ds.vact) setProfileValue("activity", +ds.vact);

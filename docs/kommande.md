@@ -160,6 +160,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 156 | Hälsoappar: hämta träning, vikt och sömn från Apple Hälsa och Google Health Connect | Appen | Medel | Planerad | Alla |
 | 157 | Stegräknare: dagens steg på Hem och i Historik, med ett eget stegmål | Hem | Medel | Planerad | Alla |
 | 158 | Klockor: Garmin, Polar och andra träningsklockor, via deras egna tjänster eller via Strava | Träning | Låg | Planerad | Alla |
+| 159 | Tillbaka från Vikt till Dina värden ger ingen loop: Dina värden går tillbaka dit man kom ifrån | Bugg | Hög | Klar | Intern |
 
 ## Detaljer och acceptanskriterier
 

@@ -8,6 +8,10 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 
 ## Nästa version
 
+## Version 0.10 · 1 december 2026
+
+- Tillbaka-knappen mellan Dina värden och Vikt hamnar inte längre i en loop.
+
 ## Version 0.9 · 30 november 2026
 
 - Passhjälp under Träna: svara på några frågor och få ett förslag på ett helt träningsschema.

@@ -80,3 +80,16 @@ def test_target_weight_and_charts(page):
     assert "kg" in page.text_content(".ch-tipt")
     page.click('[data-wtarget="clear"]')
     assert page.evaluate("S.profile.targetWeight") is None
+
+
+def test_tillbaka_fran_vikt_blir_ingen_loop(page):
+    open_varden(page)
+    # Dina värden → Vikt → tillbaka → tillbaka ska landa i Inställningar, inte på Vikt igen
+    page.click('.varden [data-tab="vagning"]')
+    assert page.evaluate("tab") == "vagning"
+    page.click(".weigh-page .backbtn")
+    assert page.evaluate("tab") == "varden"
+    back = page.locator(".varden .backbtn")
+    assert "Inställningar" in back.inner_text()
+    back.click()
+    assert page.evaluate("tab") == "profil"
