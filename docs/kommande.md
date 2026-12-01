@@ -158,8 +158,8 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 154 | Nyheter i stället för Kommande funktioner: versioner i vardagsspråk för användarna, På gång med bara det som är märkt för alla, och hela listan under Allt för utvecklaren | Appen | Medel | Klar | Alla |
 | 155 | Koppla Strava: dina pass och aktiviteter från Strava kommer in i Driv automatiskt och räknas mot veckans mål | Träning | Låg | Parkerad | Intern |
 | 156 | Hälsoappar: hämta träning, vikt och sömn från Apple Hälsa och Google Health Connect | Appen | Medel | Planerad | Alla |
-| 157 | Stegräknare: dagens steg på Hem och i Historik, med ett eget stegmål | Hem | Medel | Planerad | Alla |
-| 158 | Klockor: Garmin, Polar och andra träningsklockor, via deras egna tjänster eller via Strava | Träning | Låg | Planerad | Alla |
+| 157 | Stegräknare: dagens steg på Hem och i Historik, med ett eget stegmål, hämtade från telefon eller klocka | Hem | Medel | Planerad | Alla |
+| 158 | Klockor: Garmin, Polar och andra träningsklockor, via Garmins och Polars egna tjänster | Träning | Låg | Planerad | Alla |
 | 159 | Tillbaka från Vikt till Dina värden ger ingen loop: Dina värden går tillbaka dit man kom ifrån | Bugg | Hög | Klar | Intern |
 | 160 | Matsök visar det man skrev (jordnötter, te, hallon) i stället för gruppens namn, och egna värden för jordnötter, cashew, vitlök, gräddsås och remoulad | Kost | Hög | Klar | Alla |
 | 161 | Testläget: Fyll på med testdata finns alltid och fyller bara det som saknas i kopian | Appen | Medel | Klar | Intern |
@@ -258,9 +258,9 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 
 156. **Hälsoappar:** Apple Hälsa och Google Health Connect kan inte läsas från en webbapp; det kräver en riktig app i App Store och Google Play (pausat just nu). Fram till dess går det via tjänster som redan synkar dit, till exempel Strava. Börja med att läsa träningspass och vikt; skriv tillbaka Drivs pass när det är möjligt.
 
-157. **Stegräknare:** En webbapp kan inte räkna steg i bakgrunden. Steg hämtas från Apple Hälsa / Health Connect (kräver riktig app) eller från en klocka via dess tjänst; till dess går stegen att skriva in för hand. Visas som en ring på Hem och en kurva i Historik, med ett mål under Dina värden.
+157. **Stegräknare:** En webbapp kan inte räkna steg i bakgrunden. Steg hämtas från Apple Hälsa / Health Connect (kräver riktig app) eller från en klocka via dess tjänst. Ingen inmatning för hand. Visas som en ring på Hem och en kurva i Historik, med ett mål under Dina värden.
 
-158. **Klockor:** Garmin Connect och Polar AccessLink har egna API:er som kräver ansökan som utvecklare. Enklast först: be användaren synka klockan till Strava, så kommer passen in via punkt 155.
+158. **Klockor:** Garmin (Connect Developer Program) och Polar (AccessLink) har egna, kostnadsfria API:er som fungerar från en webbapp via en edge function. Garmin kräver ansökan som företag eller organisation och godkännandet tar tid; Polar är öppnare. Strava som väg dit är parkerad (kräver abonnemang).
 
 ## Arbetsregler
 
