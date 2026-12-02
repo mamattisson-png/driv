@@ -931,7 +931,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const simpleMode = () => S.mode === "enkel";
 const dailysOn = () => !S.noDailys && !simpleMode();
 // Förenklat läge: Hem och Träna är samma sida, så Träna och Dailys syns inte i menyn
-const navTabs = () => TABS.filter(([id]) => (id !== "dailys" || dailysOn()) && (id !== "pass" || !simpleMode()));
+const navTabs = () => TABS.filter(([id]) => (id !== "dailys" || dailysOn()) && (id !== "pass" || !simpleMode()))
+  .map(t => simpleMode() && t[0] === "idag" ? ["idag", "trana", "Träning"] : t);
 const TABS = [["idag", "hem", "Hem"], ["pass", "trana", "Träna"], ["dailys", "check", "Dailys"], ["kost", "kost", "Kost"], ["historik", "historik", "Historik"]];
 let tab = S.setupDone ? "idag" : "upplagg";
 let profBack = "idag";   // fliken man kom från, dit tillbaka-pilen i Profil går

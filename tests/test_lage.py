@@ -7,6 +7,7 @@ def test_ny_anvandare_borjar_forenklat_och_kan_byta(page):
     assert page.evaluate("S.mode") == "enkel"
     # Hem och Träna är samma sida: menyn har bara Hem, Kost och Historik
     assert page.evaluate("[...document.querySelectorAll('#nav [data-tab]')].map(b => b.dataset.tab)") == ["idag", "kost", "historik"]
+    assert page.inner_text('#nav').split() == ["Träning", "Kost", "Historik"]
     page.evaluate("S.tourAsked = true; tab = 'idag'; render()")
     assert page.locator('.en-start').count() == 1
     # Ett annat pass idag: ett tryck startar det
