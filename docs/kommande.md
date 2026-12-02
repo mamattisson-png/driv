@@ -168,6 +168,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 164 | Appguiden i fyra steg om det som är svårast att hitta (anpassa dagens pass, under passet, mat i fritext, dailys), med dämpad bakgrund och lugnare rutor; inget komma före och i appens texter | Appen | Medel | Klar | Alla |
 | 165 | Nya användare börjar utan dailys (förslaget plankan, hängande benlyft och russian twist ett tryck bort), och egna värden för färska fikon, äppelmos, tomatsås och chilisås | Dailys | Medel | Klar | Alla |
 | 166 | Tyck till hänvisar till Nyheter i stället för Kommande funktioner | Bugg | Låg | Klar | Intern |
+| 167 | Förenklat och avancerat läge: nya användare börjar förenklat med menyn Träning, Kost och Historik och ett stort Starta-kort; befintliga behåller allt; förslag om avancerat efter 10 pass; byts under Inställningar → Läge | Appen | Hög | Klar | Alla |
 
 ## Detaljer och acceptanskriterier
 

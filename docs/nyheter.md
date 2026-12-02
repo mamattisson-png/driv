@@ -10,6 +10,7 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 
 ## Version 0.11 · 2 december 2026
 
+- Förenklat läge för dig som är ny: bara träning, kost och historik, och passet startar med ett tryck. Byt till avancerat under Inställningar → Läge.
 - Nya användare väljer själva sina dailys, med ett förslag att börja med.
 - Rätt värden för färska fikon, äppelmos, tomatsås och chilisås.
 - Platser: välj var du tränar idag, till exempel hemma utan vikter, så anpassas dagens pass. Eller kör ditt eget jobbpass när du är på jobbet.
