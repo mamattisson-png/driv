@@ -358,3 +358,12 @@ def test_rutin_efter_mal(page):
     assert page.evaluate("S.dailyWeek[2]") == r["id"]
     # Lägg till går tillbaka till listan, där gruppen syns
     assert page.evaluate("[rutOpen, goalPick]") == [None, None] and page.locator(f'[data-rutopen="{r["id"]}"].up-flash').count() == 1
+
+
+def test_ny_anvandare_borjar_utan_dailys_och_kan_ta_forslaget(page):
+    start(page, dailys=False)
+    assert page.evaluate("S.daily.length") == 0
+    go(page, 'dailys')
+    assert "Inga dailys än" in page.inner_text('.dl-empty')
+    page.click('[data-dlsuggest]')
+    assert page.evaluate("S.daily.map(e => e.id)") == page.evaluate("DEFAULT_DAILY")

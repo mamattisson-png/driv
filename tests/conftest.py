@@ -83,10 +83,13 @@ def to_step(page, n):
         page.click(f'[data-onb="{step}"]')
 
 
-def start(page, init_script=None):
-    """Öppnar appen och slutför starten med standardvalen (Push/Pull/Legs, 3 pass)."""
+def start(page, init_script=None, dailys=True):
+    """Öppnar appen och slutför starten med standardvalen (Push/Pull/Legs, 3 pass).
+    Nya användare börjar utan dailys; de flesta tester utgår från förslaget (plankan m.fl.), så det läggs till här."""
     open_app(page, init_script)
     finish_setup(page)
+    if dailys:
+        page.evaluate("if (!S.daily.length) { S.daily = DEFAULT_DAILY.map(exEntry); save(); render(); }")
     return page
 
 

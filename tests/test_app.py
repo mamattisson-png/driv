@@ -3227,3 +3227,11 @@ def test_annat_livsmedel_i_samma_grupp_visas_med_sitt_namn(page):
     names = [n for n, _ in got]
     assert names == ["Jordnötter", "Te", "Hallon", "Remoulad", "Gräddsås", "Svartpeppar", "Köttfärs"]
     assert dict(got)["Remoulad"] >= 90 and dict(got)["Jordnötter"] == 590
+
+
+def test_fikon_och_appelmos_har_egna_varden(page):
+    open_app(page)
+    got = page.evaluate("""() => ['1 fikon', '2 torkade fikon', '1 dl äppelmos'].map(t => { const i = parseFood(t).items[0]; return [i.name, i.kcal]; })""")
+    assert got[0] == ["Fikon", 37]            # färsk fikon, inte torkad frukt
+    assert got[1][0].lower().startswith("torkade fikon") and got[1][1] == 40
+    assert got[2] == ["Äppelmos", 80]
