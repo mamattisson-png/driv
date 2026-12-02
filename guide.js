@@ -1,22 +1,21 @@
 "use strict";
 // ---------- Appguide ----------
-// Frivillig rundtur: först flikarna, sedan sådant som är svårt att hitta (uppvärmning, supersets, dailys under passet).
+// Frivillig rundtur genom det som är svårast att hitta: anpassa dagens pass, valen under passet, mat i fritext och dailys.
 // Startas med i-knappen på Hem eller från Inställningar, aldrig av sig själv. Varje steg visar det verkliga elementet
 // med en lysande ram och ett kort med en pil som pekar på det. Kan avslutas när som helst.
 // Laddas före app.js; render() i app.js ritar rutan och placerar den efter varje ritning.
 
 const day0 = () => (todaysPass().d || S.plan.days[0]).id;
+// Bara det som är svårt att upptäcka själv, i så få steg som möjligt. Flikarna förklarar sig själva.
 const TOUR_ALL = [
-  { tab: "idag", sel: '#nav [data-tab="idag"]', title: "Hem", text: "Dagens översikt: passet, maten och dina dailys i tur och ordning." },
-  { tab: "pass", sel: '#nav [data-tab="pass"]', title: "Träna", text: "Starta passet, se veckans pass och sök övningar genom att trycka på kroppen." },
-  { tab: "dailys", sel: '#nav [data-tab="dailys"]', title: "Dailys", text: "Det du vill göra varje dag: övningar med timer och kosttillskott att bocka av." },
-  { tab: "kost", sel: '#nav [data-tab="kost"]', title: "Kost", text: "Logga mat per måltid. Ringen visar hur mycket som är kvar idag." },
-  { tab: "historik", sel: '#nav [data-tab="historik"]', title: "Historik", text: "Alla dagar du tränat och ätit, och hur du utvecklas över tid." },
-  { tab: "pass", prep: () => { startEdit(dayById(day0())); editing = true; chosenDay = day0(); passOpen = true; exSheet = 0; },
-    sel: '.exset:has([data-exstep="warm"])', title: "Uppvärmning", text: "Öppna en övning när du ändrar passet och välj hur många lättare set du vill värma upp med. De räknas inte in i dina rekord." },
-  { tab: "pass", prep: () => startFocus(day0()), sel: ".fsteps", title: "Övningarna i passet", text: "Tryck på en övning för att gå till den. Dra den åt höger eller vänster för att ändra ordning." },
-  { tab: "pass", prep: () => startFocus(day0()), sel: "[data-fmore]", title: "Fler val under passet", text: "Under ⋯: dailys, fler set, kör som superset, lägg till uppvärmning, byt, lägg till eller ta bort övningar och ändra ordning." },
-  { tab: "idag", sel: ".homehead .setbtn", title: "Klart!", text: "Guiden startar du igen under Inställningar, bakom kugghjulet." },
+  { tab: "pass", sel: ".pl-bar", title: "Anpassa dagens pass",
+    text: "Tränar du hemma eller på jobbet? Byt plats här, så byts övningarna som inte går. Kort pass tar bara basövningarna. Allt gäller bara idag." },
+  { tab: "pass", prep: () => startFocus(day0()), sel: "[data-fmore]", title: "Under passet",
+    text: "Under ⋯ byter du övning, lägger till uppvärmning eller kör övningar som superset." },
+  { tab: "kost", prep: () => openMealEditor(0), sel: "#fname", title: "Logga mat",
+    text: "Skriv som du pratar, till exempel ”2 ägg och en banan”. Appen räknar ut resten. Ikonen till höger skannar streckkoder." },
+  { tab: "dailys", sel: "[data-rutpage]", title: "Dailys",
+    text: "Här väljer du vad som visas varje dag, och extra övningar vissa dagar. Guiden finns kvar under Inställningar." },
 ];
 // Stegen om Dailys hoppas över när Dailys är avstängt
 let TOUR = TOUR_ALL;
@@ -30,6 +29,8 @@ function tourPrep(step) {
   if (typeof exLib !== "undefined") exLib = null;
   mealPage = null; foodSheet = null; foodItem = null;
   histDay = null; histView = "kalender"; modal = null;
+  if (typeof placeOpen !== "undefined") { placeOpen = null; placesPage = false; placeEdit = null; }
+  if (typeof ph !== "undefined") ph = null;
   tab = step.tab;
   if (step.prep) step.prep();
   window.scrollTo(0, 0);

@@ -2254,7 +2254,8 @@ def test_appguiden_gar_igenom_alla_flikar(page):
         assert page.locator(sel).count() > 0, sel   # varje steg pekar på något som finns
         tabs.append(page.evaluate("tab"))
         page.click("[data-tournext]")
-    assert {"idag", "pass", "dailys", "kost", "historik"} <= set(tabs)
+    # Få steg, bara det som är svårt att hitta: dagens pass, under passet, mat och dailys
+    assert len(tabs) <= 5 and {"pass", "kost", "dailys"} <= set(tabs)
     assert page.evaluate("tour") is None and page.locator(".tour").count() == 0
     # Hem har ingen egen guideknapp; guiden startas igen från Inställningar och kan avslutas när som helst
     assert page.locator(".homehead [data-tourstart]").count() == 0
