@@ -163,6 +163,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 159 | Tillbaka från Vikt till Dina värden ger ingen loop: Dina värden går tillbaka dit man kom ifrån | Bugg | Hög | Klar | Intern |
 | 160 | Matsök visar det man skrev (jordnötter, te, hallon) i stället för gruppens namn, och egna värden för jordnötter, cashew, vitlök, gräddsås och remoulad | Kost | Hög | Klar | Alla |
 | 161 | Testläget: Fyll på med testdata finns alltid och fyller bara det som saknas i kopian | Appen | Medel | Klar | Intern |
+| 162 | Integritetspolicy enligt GDPR (ansvarig, rättslig grund, lagringstid, lagring i EU, rättigheter och IMY), länken Dina uppgifter under Inställningar, och automatiskt test av synk mellan två enheter och offline | Appen | Hög | Klar | Alla |
 
 ## Detaljer och acceptanskriterier
 

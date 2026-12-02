@@ -8,6 +8,10 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 
 ## Nästa version
 
+## Version 0.11 · 2 december 2026
+
+- Ny integritetspolicy: vem som ansvarar, hur länge uppgifterna sparas och dina rättigheter. Du hittar den under Inställningar → Dina uppgifter.
+
 ## Version 0.10 · 1 december 2026
 
 - Tillbaka-knappen mellan Dina värden och Vikt hamnar inte längre i en loop.
