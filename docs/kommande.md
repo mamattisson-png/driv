@@ -167,6 +167,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 163 | Platser: välj var du tränar bredvid Kort pass och på Hem; dagens pass anpassas för utrustningen (byten bara idag), eller så körs ett eget pass för platsen. Platserna ställs in under Träna → Platser | Träna | Hög | Klar | Alla |
 | 164 | Appguiden i fyra steg om det som är svårast att hitta (anpassa dagens pass, under passet, mat i fritext, dailys), med dämpad bakgrund och lugnare rutor; inget komma före och i appens texter | Appen | Medel | Klar | Alla |
 | 165 | Nya användare börjar utan dailys (förslaget plankan, hängande benlyft och russian twist ett tryck bort), och egna värden för färska fikon, äppelmos, tomatsås och chilisås | Dailys | Medel | Klar | Alla |
+| 166 | Tyck till hänvisar till Nyheter i stället för Kommande funktioner | Bugg | Låg | Klar | Intern |
 
 ## Detaljer och acceptanskriterier
 
