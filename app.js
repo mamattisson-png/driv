@@ -930,7 +930,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 // Förenklat läge: bara det man behöver för att komma igång. Inget raderas; allt kommer tillbaka i avancerat läge.
 const simpleMode = () => S.mode === "enkel";
 const dailysOn = () => !S.noDailys && !simpleMode();
-const navTabs = () => TABS.filter(([id]) => id !== "dailys" || dailysOn());
+// Förenklat läge: Hem och Träna är samma sida, så Träna och Dailys syns inte i menyn
+const navTabs = () => TABS.filter(([id]) => (id !== "dailys" || dailysOn()) && (id !== "pass" || !simpleMode()));
 const TABS = [["idag", "hem", "Hem"], ["pass", "trana", "Träna"], ["dailys", "check", "Dailys"], ["kost", "kost", "Kost"], ["historik", "historik", "Historik"]];
 let tab = S.setupDone ? "idag" : "upplagg";
 let profBack = "idag";   // fliken man kom från, dit tillbaka-pilen i Profil går
@@ -1234,6 +1235,7 @@ const VIEWS = {
         <div class="muted small" style="margin-top:4px">Döljer du vikten används den ändå i kalorimålet. Sparade vägningar finns kvar.</div></section></div>`;
   },
   idag() {
+    if (simpleMode()) return simpleHome();
     const m = macros(), e = eaten(), t = todaysPass(), d = t.d, w = t.w;
     m.kcal += burnedOn(TODAY);
     const done = !!(w && w.done), started = !done && (t.active || !!actRunning(d) || (w && d.ex.some(x => ((w.sets[x.id]) || []).some(z => z && z.ok))));
@@ -1307,6 +1309,8 @@ const VIEWS = {
     if (editing) return editView(d) + (exSheet != null && d.ex[exSheet] ? exSheetView(d) : "");
     if (passOpen && chosenDay) return passetView(d);
     if (exLib) return muscleView();
+    // Förenklat läge har ingen Träna-sida: man kommer tillbaka till startsidan
+    if (simpleMode()) { tab = "idag"; enPick = false; return simpleHome(); }
     return traningView() + (typeof placeSheet === "function" ? placeSheet() : "");
   },
 

@@ -5,22 +5,27 @@ from conftest import start, go, open_app
 def test_ny_anvandare_borjar_forenklat_och_kan_byta(page):
     start(page, simple=True)
     assert page.evaluate("S.mode") == "enkel"
-    # Dailys-fliken, platsen och Mer-funktionerna syns inte
-    assert page.locator('#nav [data-tab="dailys"]').count() == 0
-    go(page, 'pass')
-    assert page.locator('[data-plopen], [data-pshort], [data-phopen]').count() == 0
-    assert page.locator('.mode-more').count() == 1
+    # Hem och Träna är samma sida: menyn har bara Hem, Kost och Historik
+    assert page.evaluate("[...document.querySelectorAll('#nav [data-tab]')].map(b => b.dataset.tab)") == ["idag", "kost", "historik"]
+    page.evaluate("S.tourAsked = true; tab = 'idag'; render()")
+    assert page.locator('.en-start').count() == 1
+    # Ett annat pass idag: ett tryck startar det
+    page.click('[data-enpick]')
+    other = page.evaluate("S.plan.days[1].id")
+    page.click(f'.en-others [data-focusstart="{other}"]')
+    assert page.evaluate("focus.dayId") == other
     # Under passet: inga superset eller uppvärmning
-    page.click('.tp-acts [data-focusstart]')
     page.click('[data-fmore]')
     txt = page.inner_text('.fmoresheet')
     assert "Byt övning" in txt and "superset" not in txt and "Uppvärmning" not in txt
-    page.evaluate("endFocus(); focusMore = false; render()")
-    # Fler funktioner slår på avancerat; dailys kommer tillbaka med det som fanns
-    go(page, 'pass')
-    page.click('.mode-more')
+    # Avslutat pass leder tillbaka till startsidan, inte till en Träna-sida
+    page.evaluate("endFocus(); focusMore = false; tab = 'pass'; render()")
+    assert page.evaluate("tab") == "idag" and page.locator('.en-hem').count() == 1
+    # Avancerat under Inställningar: Träna och dailys kommer tillbaka med det som fanns
+    go(page, 'profil')
+    page.click('[data-modeset="avancerad"]')
     assert page.evaluate("S.mode") == "avancerad"
-    assert page.locator('#nav [data-tab="dailys"]').count() == 1
+    assert page.locator('#nav [data-tab="pass"]').count() == 1 and page.locator('#nav [data-tab="dailys"]').count() == 1
     assert page.evaluate("S.daily.length") == 3
 
 
