@@ -69,12 +69,15 @@ def open_app(page, init_script=None):
     return page
 
 
-def finish_setup(page):
-    """Går igenom starten med de val som står: Kom igång, tre steg och Klart."""
+def finish_setup(page, simple=False):
+    """Går igenom starten med de val som står: Kom igång, tre steg och Klart.
+    Nya användare hamnar i förenklat läge; testerna utgår från avancerat om inget annat sägs."""
     for step in ("1", "2", "3"):
         if page.locator(f'[data-onb="{step}"]').count():
             page.click(f'[data-onb="{step}"]')
     page.click("[data-savesetup]")
+    if not simple:
+        page.evaluate("S.mode = 'avancerad'; save(); render()")
 
 
 def to_step(page, n):
@@ -87,10 +90,7 @@ def start(page, init_script=None, dailys=True, simple=False):
     """Öppnar appen och slutför starten med standardvalen (Push/Pull/Legs, 3 pass).
     Nya användare börjar utan dailys; de flesta tester utgår från förslaget (plankan m.fl.), så det läggs till här."""
     open_app(page, init_script)
-    finish_setup(page)
-    # Nya användare börjar i förenklat läge; testerna utgår från avancerat om inget annat sägs
-    if not simple:
-        page.evaluate("S.mode = 'avancerad'; save(); render()")
+    finish_setup(page, simple)
     if dailys:
         page.evaluate("if (!S.daily.length) { S.daily = DEFAULT_DAILY.map(exEntry); save(); render(); }")
     return page
