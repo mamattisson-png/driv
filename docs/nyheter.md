@@ -10,6 +10,8 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 
 ## Version 0.11 · 2 december 2026
 
+- Nya användare väljer själva sina dailys, med ett förslag att börja med.
+- Rätt värden för färska fikon, äppelmos, tomatsås och chilisås.
 - Platser: välj var du tränar idag, till exempel hemma utan vikter, så anpassas dagens pass. Eller kör ditt eget jobbpass när du är på jobbet.
 - Appguiden är kortare: fyra steg om det som är svårast att hitta. Starta den under Inställningar → Appguide.
 - Ny integritetspolicy: vem som ansvarar, hur länge uppgifterna sparas och dina rättigheter. Du hittar den under Inställningar → Dina uppgifter.
