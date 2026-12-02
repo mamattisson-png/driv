@@ -1118,7 +1118,7 @@ const GEAR = {
   db: ["Hantlar", "Skriv in vikten på en hantel.", "kg per hantel"],
   kb: ["Kettlebell", "Skriv in vikten på kettlebellen.", "kg"],
   cable: ["Kabelmaskin", "Ställ sprinten i viktmagasinet och skriv in siffran den står på.", "kg"],
-  machine: ["Maskin", "Ställ in vikten med sprinten i viktmagasinet, eller lägg på skivor, och skriv in vikten.", "kg"],
+  machine: ["Maskin", "Ställ in vikten med sprinten i viktmagasinet eller lägg på skivor. Skriv sedan in vikten.", "kg"],
   bw: ["Kroppsvikt", "Ingen vikt behövs, skriv bara reps. Vill du göra det tyngre kan du skriva in extra vikt, till exempel ett viktbälte.", "extra kg"],
 };
 function gearOf(id) {

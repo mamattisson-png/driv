@@ -16,17 +16,17 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 ## Version 0.10 · 1 december 2026
 
 - Tillbaka-knappen mellan Dina värden och Vikt hamnar inte längre i en loop.
-- Matsöket visar det du skrev, till exempel jordnötter eller te, och fler livsmedel har egna värden.
+- Matsöket visar det du skrev, till exempel jordnötter eller te. Fler livsmedel har egna värden.
 
 ## Version 0.9 · 30 november 2026
 
 - Passhjälp under Träna: svara på några frågor och få ett förslag på ett helt träningsschema.
 - Mina dailys är uppdelad i tre steg: Varje dag, Extra och Hela veckan.
-- Byter du en övning visar muskelkartan vad passet saknar, och de övningar som fyller luckan kommer först.
-- Lättare att söka mat: fler träffar medan du skriver, och en lugnare sida när du lägger till.
+- Byter du en övning visar muskelkartan vad passet saknar. Övningarna som fyller luckan kommer först.
+- Lättare att söka mat: fler träffar medan du skriver och en lugnare sida när du lägger till.
 - Stretchen under vilan rör sig och har en länk till MuscleWiki.
 - Tydligare fält för vikt och reps när du skriver själv.
-- Tyck till: välj vad det gäller, och se under Nyheter om ditt förslag blir av.
+- Tyck till: välj vad det gäller och se under Nyheter om ditt förslag blir av.
 - Rättade figurer för Russian twist, lutande press och bänkdips.
 - Nyheter: här ser du vad som är nytt i varje version och vad som är på gång.
 

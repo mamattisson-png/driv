@@ -201,7 +201,7 @@ function onbView() {
     <div class="stepcta"><button class="primary wide bigbtn" data-onb="3" ${draftOk() ? "" : "disabled"}>Nästa</button></div>`;
   const p = S.profile, m = macros();
   return `${stepTop(3, 'data-onb="2"', "Pass och dagar")}
-    <h1>Ditt mål</h1><div class="muted lead">Välj vad du vill. Kalorimålet räknas fram, och allt går att ändra sen.</div>
+    <h1>Ditt mål</h1><div class="muted lead">Välj vad du vill. Kalorimålet räknas fram och allt går att ändra sen.</div>
     <div class="klabel sechead">Vad vill du?</div>
     <div class="gtiles">${Object.entries(GOALS).map(([k, v]) => `<button data-goalpick="${k}" class="gtile ${p.goal === k ? "on" : ""}" aria-pressed="${p.goal === k}">
       <span class="gic">${{ cut: "↓", keep: "=", bulk: "↑" }[k]}</span><b>${v[0].split(" (")[0]}</b><small>${v[1] > 0 ? `+${v[1]} kcal` : v[1] < 0 ? `−${-v[1]} kcal` : "Som nu"}</small></button>`).join("")}</div>

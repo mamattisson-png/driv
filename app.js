@@ -909,7 +909,7 @@ function streakStrip() {
   const si = typeof streakInfo === "function" ? streakInfo() : { n: 0, frozen: [], left: 0 }, st = si.n, ws = weekStart(TODAY);
   const savedLast = si.frozen.includes(shift(ws, -7));
   const ice = st > 0 ? `<button class="sv-ice ${si.left ? "" : "used"}" data-iceinfo aria-expanded="${iceInfo}" aria-label="${si.left ? "1 frysning kvar den här månaden" : "Månadens frysning är använd"}. Visa förklaring">${SNOW}${si.left}</button>` : "";
-  const iceText = iceInfo ? `<p class="sv-info">${SNOW}<span><b>Frysning.</b> Missar du veckans mål räddar en frysning sviten, så att den inte bryts. Du får en per månad, och den används av sig själv.
+  const iceText = iceInfo ? `<p class="sv-info">${SNOW}<span><b>Frysning.</b> Missar du veckans mål räddar en frysning sviten, så att den inte bryts. Du får en per månad och den används automatiskt.
     ${si.left ? "Du har en kvar den här månaden." : "Månadens frysning är redan använd, nästa kommer den 1:a."} Två missade veckor i rad bryter sviten ändå.</span></p>` : "";
   const days = weekDates(ws).map((d, i) => {
     const trained = workoutsOn(d).some(w => w.done) || actsOn(d).length > 0, pz = !trained && typeof pauseOn === "function" && pauseOn(d);
@@ -1226,7 +1226,7 @@ const VIEWS = {
         ${S.profile.targetWeight != null ? `<button class="link small vk-tclear" data-wtarget="clear">Ta bort målvikt</button>` : ""}
         <label class="field" style="margin-top:12px">Vägningsdag<select data-weighday>${WD.map((w, i) => `<option value="${i}" ${weighDay() === i ? "selected" : ""}>${WD_LONG[i].replace(/^./, c => c.toUpperCase())}</option>`).join("")}</select></label>
         <label class="psw" style="margin-top:12px"><span class="grow">Visa vikt i Historik</span><input type="checkbox" class="switch" data-showweight ${S.hideWeight ? "" : "checked"}></label>
-        <div class="muted small" style="margin-top:4px">Döljer du vikten används den ändå i kalorimålet, och sparade vägningar finns kvar.</div></section></div>`;
+        <div class="muted small" style="margin-top:4px">Döljer du vikten används den ändå i kalorimålet. Sparade vägningar finns kvar.</div></section></div>`;
   },
   idag() {
     const m = macros(), e = eaten(), t = todaysPass(), d = t.d, w = t.w;
