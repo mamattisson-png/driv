@@ -164,6 +164,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 160 | Matsök visar det man skrev (jordnötter, te, hallon) i stället för gruppens namn, och egna värden för jordnötter, cashew, vitlök, gräddsås och remoulad | Kost | Hög | Klar | Alla |
 | 161 | Testläget: Fyll på med testdata finns alltid och fyller bara det som saknas i kopian | Appen | Medel | Klar | Intern |
 | 162 | Integritetspolicy enligt GDPR (ansvarig, rättslig grund, lagringstid, lagring i EU, rättigheter och IMY), länken Dina uppgifter under Inställningar, och automatiskt test av synk mellan två enheter och offline | Appen | Hög | Klar | Alla |
+| 163 | Platser: välj var du tränar bredvid Kort pass och på Hem; dagens pass anpassas för utrustningen (byten bara idag), eller så körs ett eget pass för platsen. Platserna ställs in under Träna → Platser | Träna | Hög | Klar | Alla |
 
 ## Detaljer och acceptanskriterier
 
