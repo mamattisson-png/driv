@@ -330,10 +330,10 @@ function focusView() {
     <section class="h3-list">
       ${moreRow("plus", "Ett set till", `${ex.sets} set nu`, `data-setcount="1" data-ex="${ex.id}"`)}
       ${ex.sets > 1 ? moreRow("minus", "Ett set färre", `${ex.sets} set nu`, `data-setcount="-1" data-ex="${ex.id}"`) : ""}
-      ${nW < 5 && !stretch && !timed && !simpleMode() ? moreRow("plus", "Uppvärmningsset", nW ? `${nW} lagt till` : "Ett lättare set före arbetsseten", `data-warmadd="${ex.id}"`) : ""}
+      ${nW < 5 && !stretch && !timed ? moreRow("plus", "Uppvärmningsset", nW ? `${nW} lagt till` : "Ett lättare set före arbetsseten", `data-warmadd="${ex.id}"`) : ""}
       ${nW ? moreRow("minus", "Ta bort ett uppvärmningsset", nW === 1 ? "Det som lagts till" : `${nW} lagt till · tar bort det sista`, `data-warmdel="${ex.id}"`) : ""}
       ${moreRow("swap", "Byt övning", "Bara i dag eller även framåt", `data-fswap="${focus.idx}"`)}
-      ${!g && d.ex.length > 1 && !simpleMode() ? moreRow("swap", "Kör som superset", "Välj övningen den körs ihop med", "data-sspick") : ""}
+      ${!g && d.ex.length > 1 ? moreRow("swap", "Kör som superset", "Välj övningen den körs ihop med", "data-sspick") : ""}
       ${d.ex.length > 1 ? moreRow("minus", "Ta bort övning", "Bara från dagens pass", "data-fremove") : ""}
     </section>
     <div class="klabel">Passet</div>
@@ -341,7 +341,7 @@ function focusView() {
       ${dList.length && dailysOn() ? moreRow("check", `Dailys ${dDone}/${dList.length}`, "Gör dem mellan seten", "data-fdopen") : ""}
       ${moreRow("plus", "Lägg till övning", "", "data-faddex")}
       ${d.ex.length > 1 ? moreRow("list", "Ändra ordning", "", "data-forder") : ""}
-      ${simpleMode() ? "" : moreRow("timer", "Stretch under vilan", S.restStretch === false ? "Av · tryck för att visa förslag" : "På · tryck för att stänga av", "data-vsoff")}
+      ${moreRow("timer", "Stretch under vilan", S.restStretch === false ? "Av · tryck för att visa förslag" : "På · tryck för att stänga av", "data-vsoff")}
     </section></div></div>` : "";
   return `<div class="focus"><div class="focus-scroll">
     <header class="fhead"><button class="fhbtn" data-fend>Avsluta</button>
