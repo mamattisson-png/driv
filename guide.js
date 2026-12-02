@@ -15,7 +15,7 @@ const TOUR_ALL = [
   { tab: "kost", prep: () => openMealEditor(0), sel: "#fname", title: "Logga mat",
     text: "Skriv som du pratar, till exempel ”2 ägg och en banan”. Appen räknar ut resten. Ikonen till höger skannar streckkoder." },
   { tab: "dailys", sel: "[data-rutpage]", title: "Dailys",
-    text: "Små övningar du bockar av varje dag, till exempel plankan. Här väljer du vilka och kan lägga till fler som bara görs vissa dagar. Guiden finns kvar under Inställningar." },
+    text: "Dailys är små övningar som du bockar av varje dag, till exempel plankan. Här väljer du vilka de ska vara. Du kan också lägga till övningar som bara görs vissa dagar. Guiden hittar du igen under Inställningar." },
 ];
 // Stegen om Dailys hoppas över när Dailys är avstängt
 let TOUR = TOUR_ALL;
