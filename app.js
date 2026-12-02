@@ -218,7 +218,7 @@ function freshState() {
     weights: {},           // datum → kg
     learned: {},           // rätter som Claude räknat ut, så att de känns igen nästa gång
     plan: { program: "ppl", count: 3, mode: "flex", weekdays: DEFAULT_WEEKDAYS[3].slice(), days: makeDays("ppl", 3) },
-    daily: DEFAULT_DAILY.map(exEntry),
+    daily: [],   // Nya användare väljer själva; förslagen (DEFAULT_DAILY) finns ett tryck bort i Dailys
     tpls: [],
     log: {},
   };

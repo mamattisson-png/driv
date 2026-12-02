@@ -76,7 +76,8 @@ function dlDayView() {
   const list = `${ex.length ? dlGroups(date, ex, rut, row, "dl-rows") : ""}
     ${a.length ? `<div class="klabel dl-sec">Kosttillskott</div><div class="dl-pills">${pills}</div>` : ""}`;
   if (!ex.length && !a.length) return `<div class="dl-empty"><b>Inga dailys än</b><span class="muted small">Lägg till det du vill göra varje dag, till exempel plankan eller en promenad.</span>
-      <button class="primary" data-rutpage>Lägg till dina dailys</button></div>`;
+      <button class="primary" data-rutpage>Lägg till dina dailys</button>
+      <button class="ghost dl-sugg" data-dlsuggest>${icon("plus", 14)}Eller börja med ${esc(andList(DEFAULT_DAILY.map(id => EX[id].name.toLowerCase())))}</button></div>`;
   // Flytet: ett stort kort med övningen som står på tur, och vägen dit som små bilder under
   const every = new Set((S.daily || []).map(e => e.id)), isX = e => rut && !every.has(e.id) && rut.ex.some(x => x.id === e.id);
   const cur = ex.find(e => e.id === dlFocus && (dlFocusKeep || !dailyDone(date, e.id))) || next;
@@ -357,3 +358,11 @@ document.addEventListener("click", ev => { if (ev.target.closest && ev.target.cl
   document.addEventListener("pointerup", end);
   document.addEventListener("pointercancel", end);
 })();
+
+// Nya användare börjar utan dailys; förslaget läggs till med ett tryck
+document.addEventListener("click", ev => {
+  const t = ev.target.closest && ev.target.closest("[data-dlsuggest]");
+  if (!t) return;
+  ev.stopImmediatePropagation();
+  S.daily = DEFAULT_DAILY.map(exEntry); save(); render();
+}, true);
