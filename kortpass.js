@@ -12,13 +12,15 @@ function undoPlan(d, w) {
   for (const s of (w.psets || [])) { const e = d.ex.find(x => x.id === s.id); if (e) e.sets = s.sets; }
   for (const s of (w.pswap || []).slice().reverse()) { const i = d.ex.findIndex(x => x.id === s.id); if (i >= 0) { const o = Object.assign({}, s.orig); if (d.ex[i].ss) o.ss = true; else delete o.ss; d.ex[i] = o; } }
   for (const r of (w.premoved || []).slice().reverse()) if (!d.ex.some(x => x.id === r.entry.id)) d.ex.splice(Math.min(r.idx, d.ex.length), 0, Object.assign({}, r.entry));
-  delete w.psets; delete w.pswap; delete w.premoved;
+  delete w.psets; delete w.pswap; delete w.premoved; delete w.pnofit;
 }
 // Kort pass på eller av för dagens pass
 function planDay(d, short) {
   const w = workoutFor(d);
   undoPlan(d, w);
   w.short = !!short;
+  // Platsen först (byten för utrustningen), sedan Kort pass ovanpå
+  if (typeof applyPlaceSwaps === "function") applyPlaceSwaps(d, w);
   if (short) {
     // Basövningarna (minst två), två set var
     const keep = d.ex.filter(e => isBasic(e.id)), keepIds = (keep.length >= 2 ? keep : d.ex.slice(0, 2)).map(e => e.id);
@@ -30,8 +32,9 @@ function planDay(d, short) {
 const swappedFrom = () => "";
 function shortBar(d, w) {
   const on = !!(w && w.short);
-  return `<div class="pl-bar"><button class="pl-chip pl-short ${on ? "on" : ""}" data-pshort="${d.id}" aria-pressed="${on}">${icon("timer", 14)}Kort pass${on ? " · på" : ""}</button>
-    <span class="muted small pl-note">${on ? "Bara basövningarna, två set var. Passet återställs när det är sparat." : "Ont om tid? Bara basövningarna, två set var."}</span></div>`;
+  const place = typeof placeChip === "function" ? placeChip(d) : "";
+  return `<div class="pl-bar"><button class="pl-chip pl-short ${on ? "on" : ""}" data-pshort="${d.id}" aria-pressed="${on}">${icon("timer", 14)}Kort pass${on ? " · på" : ""}</button>${place}
+    ${place.includes("pl-note") ? "" : `<span class="muted small pl-note">${on ? "Bara basövningarna, två set var. Passet återställs när det är sparat." : "Ont om tid eller annan plats? Passet anpassas för dagen."}</span>`}</div>`;
 }
 document.addEventListener("click", ev => {
   const t = ev.target.closest && ev.target.closest("[data-pshort]");

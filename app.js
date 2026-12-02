@@ -1294,13 +1294,14 @@ const VIEWS = {
   pass() {
     if (editDate) return pastView();
     if (ph && !focus) return phView();
+    if (typeof placesPage !== "undefined" && placesPage && !focus) return placesView();
     if (fixPass && !focus) return fixView(dayById(fixPass) || currentPassDay());
     if (focus && !editing && !focus.suspended) return focusView();
     const d = currentPassDay();
     if (editing) return editView(d) + (exSheet != null && d.ex[exSheet] ? exSheetView(d) : "");
     if (passOpen && chosenDay) return passetView(d);
     if (exLib) return muscleView();
-    return traningView();
+    return traningView() + (typeof placeSheet === "function" ? placeSheet() : "");
   },
 
   kost: () => kostView(),

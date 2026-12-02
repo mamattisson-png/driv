@@ -2897,6 +2897,25 @@ body:has(.frestv) .rest { display: none; }
 .nyh h2 { font: 600 16px "Unbounded", sans-serif; margin: 0 0 8px; }
 .nyh ul { margin: 0; padding-left: 18px; } .nyh li { margin: 0 0 8px; line-height: 1.4; }
 .up-allseg { margin-bottom: 12px; }
+/* Platser */
+.pl-where { gap: 6px; } .pl-where svg:last-child { opacity: .7; }
+.plsheet .pl-sub { margin: -4px 0 12px; }
+.pl-opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; margin-bottom: 8px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); color: var(--text); font: inherit; text-align: left; }
+.pl-opt.on { border-color: var(--accent); }
+.pl-opt .grow { display: flex; flex-direction: column; gap: 2px; } .pl-opt b { font-weight: 600; } .pl-opt small { color: var(--muted); font-size: 13px; }
+.pl-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--card-2); color: var(--accent-text); flex: none; }
+.pl-edit { margin-top: 4px; }
+.pl-ask { display: flex; flex-direction: column; gap: 12px; }
+.pl-gearpick, .pl-pass { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.pl-gearpick button, .pl-pass button { min-height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid var(--line-strong); background: none; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; }
+.pl-gearpick button.on, .pl-pass button.on { border-color: var(--accent); background: var(--accent-soft, rgba(255,138,71,.14)); color: var(--accent-text); }
+.pl-tag { font-size: 11px; font-weight: 700; color: var(--accent-text); margin-left: 6px; }
+.pl-was, .pl-nofit { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.pl-nofit { color: var(--warn-text, var(--muted)); } .pl-nofit .linkbtn2 { min-height: 0; font-size: 12px; }
+.plv h1 { margin-bottom: 6px; } .pl-intro { margin: 0 4px 14px; }
+.pl-card { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 10px; text-align: left; color: var(--text); font: inherit; }
+.pl-card .grow { display: flex; flex-direction: column; gap: 3px; } .pl-card b { font-weight: 600; }
+.pl-gear { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; } .pl-gear span { font-size: 12px; padding: 3px 8px; border-radius: 9px; background: var(--card-2); color: var(--muted); }
 .up-goal2 { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 20px; background: rgba(255, 138, 71, .12); color: var(--text); font: inherit; text-align: left; }
 .up-goal2 .grow { display: flex; flex-direction: column; gap: 2px; } .up-goal2 small { color: var(--muted); font-size: 13px; } .up-goal2 > svg:first-child { color: var(--accent-text); }
 .up-opt { margin-top: 26px; padding: 18px; border-radius: 22px; border: 1.5px dashed var(--line-strong); }
@@ -3175,6 +3194,7 @@ button.hstatbtn .muted { display: inline-flex; align-items: center; gap: 2px; co
 <script src="paus.js"></script>
 <script src="kortpass.js"></script>
 <script src="passhjalp.js"></script>
+<script src="plats.js"></script>
 <script src="varden.js"></script>
 <script src="grafer.js"></script>
 <script src="app.js"></script>
