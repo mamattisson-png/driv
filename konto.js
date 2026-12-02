@@ -301,9 +301,9 @@ const feedback = { msg: "", busy: false, sent: false, kind: "" };
 const FB_KINDS = [["krangligt", "Något krånglar"], ["saknar", "Jag saknar något"], ["gillar", "Jag gillar"]];
 function feedbackCard() {
   if (!sbEnabled) return "";
-  const kommande = `<button class="ghost wide fbkom" data-tab="kommande">${icon("idea", 16)}Kommande funktioner</button>`;
+  const kommande = `<button class="ghost wide fbkom" data-tab="kommande">${icon("idea", 16)}Nyheter</button>`;
   if (feedback.sent) return `<div class="card fbcard"><span class="fbok">${icon("check", 22)}</span><b class="fbtitle">Tack, det är skickat!</b>
-    <p class="muted">Håll utkik under Kommande funktioner för att se om ditt förslag planeras.</p>${kommande}
+    <p class="muted">Håll utkik under Nyheter för att se om ditt förslag planeras.</p>${kommande}
     <button class="link" data-fbagain>Skicka en till</button></div>`;
   const inl = account.step === "in";
   return `<div class="card fbcard">
@@ -312,7 +312,7 @@ function feedbackCard() {
     ${inl ? "" : `<input id="fbemail" type="email" autocomplete="email" placeholder="E-post, bara om du vill ha svar" aria-label="E-post (valfritt)">`}
     <button class="primary wide bigbtn" data-fbsend ${feedback.busy ? "disabled" : ""}>Skicka</button>
     ${feedback.msg ? `<div class="muted small">${esc(feedback.msg)}</div>` : ""}
-    <p class="muted small fbnote">${inl ? "Skickas från ditt konto, så vi kan svara dig." : "Skickas utan namn."} Håll utkik under Kommande funktioner för att se om ditt förslag planeras.</p></div>`;
+    <p class="muted small fbnote">${inl ? "Skickas från ditt konto, så att vi kan svara dig." : "Skickas utan namn."} Håll utkik under Nyheter för att se om ditt förslag planeras.</p></div>`;
 }
 document.addEventListener("click", ev => {
   const t = ev.target.closest && ev.target.closest("[data-fbkind]");
