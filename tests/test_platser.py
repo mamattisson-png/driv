@@ -68,3 +68,16 @@ def test_inte_installd_plats_fragar_och_ovning_som_inte_gar(page):
     n = page.evaluate("currentPassDay().ex.length")
     page.click(f'[data-plskip="{nofit[0]}"]')
     assert page.evaluate("currentPassDay().ex.length") == n - 1
+
+
+def test_hem_visar_platsen_och_startar_ratt_pass(page):
+    start(page)
+    page.evaluate("""S.tourAsked = true; S.tpls = [{id:'tpl-jobb', type:'full', name:'Jobbets gym', named:true, own:true, ex:['benpress','latsdrag'].map(exEntry)}];
+      S.places = [...places(), {id:'jobb', name:'Jobbet', gear:'alla', pass:'tpl-jobb', ic:'trana'}]; S.place = 'bw'; save(); tab = 'idag'; render()""")
+    assert "Utan vikter" in page.inner_text('.h3-place') and "byts" in page.inner_text('.h3-place')
+    page.click('.h3-place')
+    page.click('[data-plpick="jobb"]')
+    assert page.evaluate("tab") == "idag"
+    assert "Starta Jobbets gym" in page.inner_text('.h3-passcard')
+    page.click('.h3-passcard [data-focusstart]')
+    assert page.evaluate("focus.dayId") == "tpl-jobb"

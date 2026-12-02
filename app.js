@@ -1256,7 +1256,8 @@ const VIEWS = {
       : freeIdle ? `<div class="row h3-actbtns"><button class="h3-btn primary" data-freegym>${icon("trana", 16)}Gympass</button><button class="h3-btn" data-actnew="" data-actdate="${TODAY}">${icon("aktivitet", 16)}Motion</button></div>`
       : t.rest ? `<button class="h3-btn ghost" data-tab="pass">Kör ett pass ändå</button>`
       : isActDay(d) ? `<div class="row h3-actbtns">${actButtons(d, "h3-btn")}</div>`
-      : d.ex.length ? `<button class="h3-btn" data-focusstart="${d.id}">${icon("play", 16)}${started ? "Fortsätt" : "Starta"} ${esc(d.name)}</button>`
+      : d.ex.length ? `<button class="h3-btn" data-focusstart="${d.id}">${icon("play", 16)}${started ? "Fortsätt" : "Starta"} ${esc(!started && typeof placePass === "function" && S.plan.days.includes(d) && placePass(curPlace()) ? placePass(curPlace()).name : d.name)}</button>
+        ${!started && typeof placeHomeLine === "function" && S.plan.days.includes(d) ? placeHomeLine(d) : ""}`
       : `<button class="h3-btn ghost" data-seepass="${d.id}">Lägg till övningar</button>`;
     const ws = weekStart(TODAY), weighed = weekDates(ws).some(x => x <= TODAY && weights()[x] > 0), avg = weekAvgWeight(ws);
     const others = typeof social !== "undefined" && account.step === "in" && social.loaded ? social.feed.filter(a => !a.mine) : [];
@@ -1288,7 +1289,7 @@ const VIEWS = {
       ${typeof monthCard === "function" ? monthCard() : ""}
       ${typeof friendsNudge === "function" ? friendsNudge() : ""}${accountNudge()}${installNudge()}
       ${homeCards}
-</div>`;
+</div>${typeof placeSheet === "function" ? placeSheet() : ""}`;
   },
 
   pass() {
