@@ -132,7 +132,7 @@ def test_no_schedule_logs_freely(page):
     page.click('[data-onb="3"]')
     page.click('[data-savesetup]')
     assert page.evaluate("[S.plan.free, S.plan.count]") == [True, 4]
-    page.evaluate("S.tourAsked = true; save(); render()")
+    page.evaluate("S.tourAsked = true; S.mode = 'avancerad'; save(); render()")
     page.click(".h3-passcard [data-freegym]")
     page.locator("[data-libpick]").first.click()
     assert page.evaluate("focus && focus.dayId") == "fritt"
