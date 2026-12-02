@@ -34,7 +34,7 @@ const stretchDur = id => String(EX[id].reps || "").replace(/\s*\/\s*sida/, " per
 
 // Raden i fokusläget under vilan
 function restStretchRow(exId) {
-  if (S.restStretch === false || !restActive()) return "";
+  if (S.restStretch === false || !restActive() || (typeof simpleMode === "function" && simpleMode())) return "";
   const id = restStretchPick(exId);
   if (!id) return "";
   const area = EX[exId].prim && EX[exId].prim.length ? (typeof MUSCLE_GROUPS !== "undefined" && MUSCLE_GROUPS[EX[exId].prim[0]] || "musklerna").toLowerCase() : "musklerna";

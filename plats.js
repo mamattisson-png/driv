@@ -82,6 +82,7 @@ function choosePlace(d, id) {
 // Före start: en ihågkommen plats anpassar dagens pass, och en plats med eget pass startar det i stället.
 // Bara för passet som är på tur idag (inte egna pass eller äldre dagar).
 function placeBeforeStart(id) {
+  if (typeof simpleMode === "function" && simpleMode()) return id;
   const d = dayById(id), p = curPlace();
   if (!d || !S.plan.days.includes(d) || editDate) return id;
   const t = placePass(p);
@@ -107,6 +108,7 @@ function placeChip(d) {
 }
 // Raden i passlistan: bytt idag, ersättare i förhandsvisning, eller går kanske inte här
 function placeLine(d, e, k) {
+  if (simpleMode()) return null;
   const w = workoutOn(logDate(), d.id), sw = w && (w.pswap || []).find(s => s.id === e.id && w.place);
   if (sw) return { name: EX[e.id].name, note: `i stället för ${EX[sw.orig.id] ? EX[sw.orig.id].name : sw.orig.id}` };
   if (w && (w.pnofit || []).includes(e.id)) return { name: EX[e.id].name, nofit: true };
@@ -117,6 +119,7 @@ function placeLine(d, e, k) {
 
 // Raden under Starta på Hem: var passet körs, och ett tryck byter plats
 function placeHomeLine(d) {
+  if (simpleMode()) return "";
   const p = curPlace(), t = placePass(p), n = placeAll(p) || t ? 0 : Object.keys(placePreview(d)).length || ((workoutOn(logDate(), d.id) || {}).pswap || []).length;
   return `<button class="h3-place" data-plopen="${d.id}">${icon(p.ic || "hem", 14)}<span>${esc(p.name)}${t ? ` · kör ${esc(t.name)}` : n ? ` · ${n} ${n === 1 ? "övning byts" : "övningar byts"}` : ""}</span><span class="h3-place-byt">Byt</span></button>`;
 }

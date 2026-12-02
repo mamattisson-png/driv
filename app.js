@@ -211,7 +211,7 @@ function planDays(prog, count, old = []) {
 
 function freshState() {
   return {
-    v: 2, setupDone: false,
+    v: 2, setupDone: false, mode: "enkel",   // nya användare börjar i förenklat läge
     profile: { sex: "m", age: 30, height: 180, weight: 80, activity: 1.55, goal: "keep" },
     kcalOverride: null,
     meals: [],
@@ -336,6 +336,8 @@ function load() {
     if (!raw && window.DRIV_TEST && localStorage.getItem("driv-test-blank") !== "1") raw = localStorage.getItem("ppl-traning-v2");
     if (raw) {
       const { _localOwner, ...state } = JSON.parse(raw);
+      // Den som använt appen innan lägen fanns behåller allt (avancerat läge)
+      if (!("mode" in state)) state.mode = "avancerad";
       account.localUid = _localOwner === undefined ? localOwner() : _localOwner;
       return normalize(Object.assign(freshState(), state));
     }
@@ -925,7 +927,9 @@ function streakStrip() {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // Fyra flikar; Profil nås via kugghjulet uppe till höger
 // Dailys kan stängas av helt under Inställningar: då försvinner fliken, kortet på Hem och påminnelserna
-const dailysOn = () => !S.noDailys;
+// Förenklat läge: bara det man behöver för att komma igång. Inget raderas; allt kommer tillbaka i avancerat läge.
+const simpleMode = () => S.mode === "enkel";
+const dailysOn = () => !S.noDailys && !simpleMode();
 const navTabs = () => TABS.filter(([id]) => id !== "dailys" || dailysOn());
 const TABS = [["idag", "hem", "Hem"], ["pass", "trana", "Träna"], ["dailys", "check", "Dailys"], ["kost", "kost", "Kost"], ["historik", "historik", "Historik"]];
 let tab = S.setupDone ? "idag" : "upplagg";
@@ -994,6 +998,7 @@ function render() {
   nav.classList.toggle("hidden", tab === "upplagg" || !!passDone || !!actSheet);
   document.body.classList.toggle("onboard", tab === "upplagg" && !S.setupDone);
   document.body.classList.toggle("infocus", inFocus);
+  document.body.classList.toggle("enkel", simpleMode());
   if (!dailysOn() && tab === "dailys") tab = "idag";
   nav.innerHTML = navTabs().map(([id, ic, lbl]) =>
     `<button data-tab="${id}" class="${tab === id || (tab === "recept" && id === "kost") ? "on" : ""} ${id === "pass" && focus && !editDate ? "live" : ""}" ${tab === id ? 'aria-current="page"' : ""}>${icon(ic, 22)}${lbl}${id === "pass" && focus && !editDate ? `<i class="navdot" aria-label="Pass pågår"></i>` : ""}</button>`).join("");
@@ -1282,7 +1287,7 @@ const VIEWS = {
       <header class="homehead"><div class="brand"><img src="icons/icon-192-v2.png" alt=""><div class="ordbild"><span class="wordmark">DRIV</span><span class="slogan">Ditt mål. <em>Ditt driv.</em></span></div></div>
         <span class="row h3-hbtns"><button class="gear avbtn frbtn" data-tab="vanner" aria-label="${others.length ? `Vänner · ${esc(others[0].name)} har tränat` : "Vänner"}">${icon("vanner", 20)}${others.length ? '<i class="frdot" aria-hidden="true"></i>' : ""}</button>
         <button class="gear avbtn setbtn" data-tab="profil" aria-label="Inställningar">${GEAR_SVG}</button></span></header>
-      ${S.tourAsked !== false ? "" : `<section class="tour-offer"><span class="h3-ic">${icon("info", 20)}</span><span class="grow"><b>Ny i Driv?</b><small>En kort rundtur visar var allt finns.</small></span>
+      ${simpleMode() ? modeOffer() : S.tourAsked !== false ? "" : `<section class="tour-offer"><span class="h3-ic">${icon("info", 20)}</span><span class="grow"><b>Ny i Driv?</b><small>En kort rundtur visar var allt finns.</small></span>
         <button class="small primary" data-tourstart>Visa</button><button class="small ghost" data-tourskip>Inte nu</button></section>`}
       <div class="muted h3-date">${date}</div><h1 class="h3-greet">${greeting}</h1>
       ${streakStrip()}${pz && !done && !started ? pauseCard("h3") : ""}
@@ -1345,6 +1350,8 @@ const VIEWS = {
       <h1 class="ptitle">Inställningar</h1>
       <button class="card pcard pcardbtn" data-tab="minprofil" aria-label="Visa din profil">${myAvatar(name, "avatar")}
         <span class="grow col"><b>${esc(name)}</b><span class="muted small">Visa profil</span></span>${icon("right", 18)}</button>
+      ${`<section class="pgroup" aria-label="Läge"><div class="card plist">` + profRow("lage", "list", "Läge", "", null, `<div class="tseg" role="radiogroup" aria-label="Läge">${[["enkel", "Förenklat"], ["avancerad", "Avancerat"]].map(([k, n]) =>
+        `<button role="radio" data-modeset="${k}" class="${(simpleMode() ? "enkel" : "avancerad") === k ? "on" : ""}" aria-checked="${(simpleMode() ? "enkel" : "avancerad") === k}">${n}</button>`).join("")}</div>`) + `</div></section>`}
       ${group("Träning", `<div class="prow"><div class="prow-line"><button class="prow-head" data-tab="upplagg"><span class="pic">${icon("upplagg", 20)}</span><span class="grow"><b>Träningsschema</b>
           <span class="muted small">${esc(PROGRAMS[S.plan.program || "ppl"].name)} · ${S.plan.count} pass i veckan</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>
         ${profRow("dailysav", "check", "Dailys", dailysOn() ? "Övningar och kosttillskott varje dag" : "Avstängt", null, `<input type="checkbox" class="switch" data-dailysav aria-label="Dailys på" ${dailysOn() ? "checked" : ""}>`)}

@@ -2902,6 +2902,14 @@ body:has(.frestv) .rest { display: none; }
 .nyh ul { margin: 0; padding-left: 18px; } .nyh li { margin: 0 0 8px; line-height: 1.4; }
 .up-allseg { margin-bottom: 12px; }
 .dl-sugg { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; }
+/* Förenklat läge: allt extra döljs (inget raderas) */
+body.enkel .frbtn, body.enkel .kmac.fat, body.enkel .kmac.fib, body.enkel .krecept, body.enkel .fpill[data-rlist], body.enkel .productsearch,
+body.enkel .msk-map, body.enkel .msk-filters, body.enkel .gearchips, body.enkel .msk-tabs, body.enkel .msk-gaps,
+body.enkel #p-dailysav, body.enkel #p-paus, body.enkel #p-vila, body.enkel #p-aktiviteter, body.enkel #p-vanner, body.enkel #p-notiser,
+body.enkel #p-paminnelse, body.enkel #p-figur, body.enkel #p-guide,
+body.enkel .pgroup[aria-label="Vänner och notiser"], body.enkel .pgroup[aria-label="Notiser"] { display: none !important; }
+body.enkel .kmacros { grid-template-columns: 1fr; }
+.mode-more { display: flex; align-items: center; gap: 6px; margin: 14px 4px 0; }
 /* Platser */
 .h3-place { display: flex; align-items: center; gap: 6px; width: 100%; margin-top: 8px; padding: 6px 2px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; text-align: left; }
 .h3-place span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3203,6 +3211,7 @@ button.hstatbtn .muted { display: inline-flex; align-items: center; gap: 2px; co
 <script src="kortpass.js"></script>
 <script src="passhjalp.js"></script>
 <script src="plats.js"></script>
+<script src="lage.js"></script>
 <script src="varden.js"></script>
 <script src="grafer.js"></script>
 <script src="app.js"></script>
