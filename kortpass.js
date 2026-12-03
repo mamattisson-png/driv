@@ -31,11 +31,20 @@ function planDay(d, short) {
 }
 const swappedFrom = () => "";
 function shortBar(d, w) {
+  if (typeof adjustLine === "function") return adjustLine(d, "tp-adj");
   const on = !!(w && w.short);
   const place = typeof placeChip === "function" ? placeChip(d) : "";
   return `<div class="pl-bar"><button class="pl-chip pl-short ${on ? "on" : ""}" data-pshort="${d.id}" aria-pressed="${on}">${icon("timer", 14)}Kort pass${on ? " · på" : ""}</button>${place}
     ${on && !place.includes("pl-note") ? `<span class="muted small pl-note">Bara basövningarna, två set var.</span>` : ""}</div>`;
 }
+document.addEventListener("click", ev => {
+  const t = ev.target.closest && ev.target.closest("[data-pshortset]");
+  if (!t) return;
+  ev.stopImmediatePropagation();
+  const d = dayById(placeOpen), w = workoutOn(logDate(), d.id), on = t.dataset.pshortset === "1";
+  if (!!(w && w.short) !== on) planDay(d, on);
+  render();
+}, true);
 document.addEventListener("click", ev => {
   const t = ev.target.closest && ev.target.closest("[data-pshort]");
   if (!t) return;
