@@ -34,7 +34,7 @@ function shortBar(d, w) {
   const on = !!(w && w.short);
   const place = typeof placeChip === "function" ? placeChip(d) : "";
   return `<div class="pl-bar"><button class="pl-chip pl-short ${on ? "on" : ""}" data-pshort="${d.id}" aria-pressed="${on}">${icon("timer", 14)}Kort pass${on ? " · på" : ""}</button>${place}
-    ${place.includes("pl-note") ? "" : `<span class="muted small pl-note">${on ? "Bara basövningarna, två set var. Passet återställs när det är sparat." : "Ont om tid eller annan plats? Passet anpassas för dagen."}</span>`}</div>`;
+    ${on && !place.includes("pl-note") ? `<span class="muted small pl-note">Bara basövningarna, två set var.</span>` : ""}</div>`;
 }
 document.addEventListener("click", ev => {
   const t = ev.target.closest && ev.target.closest("[data-pshort]");

@@ -104,41 +104,34 @@ function traningView() {
     const ring = started ? ` style="--p:${Math.round(100 * Math.min(1, nOk / Math.max(1, +e.sets || 1)))}%"` : "";
     const cls = [done ? "done" : "", started ? "started" : "", g ? "ss" : "", g && k === g[0] ? "ss-first" : "", g && k === g[1] ? "ss-last" : ""].filter(Boolean).join(" ");
     const pl = typeof placeLine === "function" && p === d && !done ? placeLine(p, e, k) : null;
-    const nm = pl ? `${esc(pl.name)}${pl.note ? `<span class="pl-tag">idag</span><small class="pl-was">${esc(pl.note)}</small>` : ""}${pl.nofit ? `<small class="pl-nofit">Går kanske inte här · <button class="linkbtn2" data-plswapnow="${e.id}" data-plday="${p.id}">Byt</button> · <button class="linkbtn2" data-plskip="${e.id}" data-plday="${p.id}">Hoppa över idag</button></small>` : ""}`
+    const nm = pl ? `${esc(pl.name)}${pl.note ? `<span class="pl-tag" title="${esc(pl.note)}">idag</span>` : ""}${pl.nofit ? `<small class="pl-nofit">Går kanske inte här · <button class="linkbtn2" data-plswapnow="${e.id}" data-plday="${p.id}">Byt</button> · <button class="linkbtn2" data-plskip="${e.id}" data-plday="${p.id}">Hoppa över idag</button></small>` : ""}`
       : esc(EX[e.id] ? EX[e.id].name : e.id);
     return `<li class="${cls}"><span class="tp-n"${ring}>${num}</span><span class="grow">${nm}</span>
       <span class="tp-sr">${started ? `<b>${nOk}</b>/` : ""}${e.sets} × ${reps}</span></li>`; };
   const sOk = !!completedPassDate(sel), sNext = sel === d && !t.rest && !sOk, sGoing = sel === d && started;
   const sets = sel.ex.reduce((a, e) => a + (+e.sets || 0), 0);
   const list = isActDay(sel) ? actPassCard(sel, sOk ? `<span class="pst ok">${icon("check", 12)}Klar</span>` : actRunning(sel) ? `<span class="pst accent">Pågår</span>` : status(sel, si), sOk, sNext) : `<section class="tpass ${sOk ? "ok" : sNext ? "next" : ""}" aria-label="${esc(sel.name)}">
-      <span class="row between tp-top">${sOk ? `<span class="pst ok">${icon("check", 12)}Klar</span>` : status(sel, si)}<span class="muted small">${sel.ex.length} ${sel.ex.length === 1 ? "övning" : "övningar"}${sets ? ` · ~${Math.max(5, Math.round(sets * 2.5 / 5) * 5)} min` : ""}</span></span>
-      <button class="tp-namebtn" data-pick="${sel.id}"><span class="tp-name">${esc(sel.name)}</span><span class="muted small tp-mus">${esc(passMuscles(sel))}</span></button>
+      <span class="row between tp-top">${sOk ? `<span class="pst ok">${icon("check", 12)}Klar</span>` : status(sel, si)}</span>
+      <button class="tp-namebtn" data-pick="${sel.id}"><span class="tp-name">${esc(sel.name)}</span><span class="muted small tp-mus">${esc(passMuscles(sel))}${sets ? ` · ~${Math.max(5, Math.round(sets * 2.5 / 5) * 5)} min` : ""}</span></button>
       ${sel === d && !sOk && !sGoing && !isActDay(sel) && sel.ex.length > 2 && usedPasses() ? shortBar(sel, workoutOn(logDate(), sel.id)) : ""}
       ${sel.ex.length ? `<ol class="tp-ex">${sel.ex.map((e, k) => exLine(sel, e, k)).join("")}</ol>` : `<span class="muted small">Inga övningar än</span>`}
       <div class="tp-acts">${sel.ex.length ? `<button class="${sOk ? "" : "primary"} grow" data-focusstart="${sel.id}">${icon("play", 16)}${sGoing ? "Fortsätt" : sOk ? "Kör igen" : "Starta"} ${esc(sel === d && !sGoing && !sOk && typeof placePass === "function" && placePass(curPlace()) ? placePass(curPlace()).name : sel.name)}</button>` : ""}
         <button class="${sel.ex.length ? "" : "primary grow"}" data-editpass="${sel.id}">${icon("edit", 16)}${sel.ex.length ? "Ändra" : "Lägg till övningar"}</button></div>
       ${completedPassDate(sel) === TODAY ? `<button class="linkbtn2 tp-fix" data-trfix="${sel.id}">${icon("edit", 14)}Korrigera dagens pass</button>` : ""}</section>`;
-  const wd = isFixed() ? S.plan.weekdays.map(x => WD[x].toLowerCase()).join(", ") : "";
-  const schema = `<section class="tschema"><span class="grow"><span class="klabel">Träningsschema</span>
-      <b>${esc(PROGRAMS[S.plan.program || "ppl"].name)}</b><span class="muted small">&nbsp;· ${S.plan.count} pass${wd ? ` · ${wd}` : ""}</span></span>
-    <button class="linkbtn2" data-tab="upplagg">Ändra schema${icon("right", 14)}</button></section>`;
   const acts = actsOn(TODAY);
   const row = (ic, title, sub, attrs, end = "right") => `<button class="h3-row" ${attrs}><span class="h3-ic">${icon(ic, 18)}</span><span class="grow"><b>${title}</b><small>${sub}</small></span>${icon(end, 18)}</button>`;
   const tile = (ic, title, attrs) => `<button class="tr-tile" ${attrs}>${icon(ic, 18)}<span>${title}</span></button>`;
   return `<div class="muted small toplabel">Vecka ${weekNo(TODAY)} · ${passGoal(passes)}</div><h1>Träna</h1>
-    ${schema}
-    <div class="klabel h3-sec">Veckans pass</div>
     ${tiles}
     ${list}
     ${acts.length ? `<div class="klabel h3-sec">Utanför schemat idag</div>
     <section class="h3-list">${acts.map((a, i) => row("aktivitet", esc(a.name), esc([actLine(a), `${actKcal(a)} kcal`, actCounts(a) ? "+1 pass" : ""].filter(Boolean).join(" · ")), `data-actedit="${i}" data-actdate="${TODAY}"`, "edit")).join("")}</section>` : ""}
     <div class="klabel h3-sec">Mer</div>
     <section class="tr-more">
-      ${tile("aktivitet", "Logga annan träning", `data-actnew="" data-actdate="${TODAY}"`)}
+      ${tile("aktivitet", "Annan träning", `data-actnew="" data-actdate="${TODAY}"`)}
       ${tile("search", "Övningar", "data-exlib")}
-      ${tile("idea", "Passhjälp", "data-phopen")}
+      ${tile("upplagg", "Schema", 'data-tab="upplagg"')}
       ${tile("trana", "Egna pass", 'data-trsheet="tpls"')}
-      ${tile("hem", "Platser", "data-plpage")}
     </section>
     ${trSheet === "dailys" ? dailysSheet() : trSheet === "tpls" ? tplSheet() : ""}`;
 }
