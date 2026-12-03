@@ -403,7 +403,7 @@ function stepRow(d, w) {
     : `<button class="xs fmore" data-fstepsall aria-label="Visa alla ${n} övningar">+${n - (to - from)}</button>`;
   const count = to - from + (more ? 1 : 0), cols = count <= 6 ? count : Math.ceil(count / 2);
   // Diskret tips de första gångerna, tills man har dragit en gång
-  const hint = n >= 3 && !S.dragLearned && (S.dragHints || 0) <= 5 ? `<div class="fhint">Dra för att ändra ordning</div>` : "";
+  const hint = n >= 3 && !S.dragLearned && (S.dragHints || 0) <= 1 ? `<div class="fhint">Dra för att ändra ordning</div>` : "";
   return `<div class="fsteps" role="group" aria-label="Övningar i passet" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${tiles}${more}</div>${hint}`;
 }
 // Passets ordning: pilar flyttar en övning ett steg upp eller ned

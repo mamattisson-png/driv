@@ -117,6 +117,7 @@ function placeLine(d, e, k) {
 
 // Raden under Starta på Hem: var passet körs, och ett tryck byter plats
 function placeHomeLine(d) {
+  if (!placesUsed()) return "";
   const p = curPlace(), t = placePass(p), n = placeAll(p) || t ? 0 : Object.keys(placePreview(d)).length || ((workoutOn(logDate(), d.id) || {}).pswap || []).length;
   return `<button class="h3-place" data-plopen="${d.id}">${icon(p.ic || "hem", 14)}<span>${esc(p.name)}${t ? ` · kör ${esc(t.name)}` : n ? ` · ${n} ${n === 1 ? "övning byts" : "övningar byts"}` : ""}</span><span class="h3-place-byt">Byt</span></button>`;
 }
