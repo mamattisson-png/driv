@@ -34,6 +34,7 @@ const stretchDur = id => String(EX[id].reps || "").replace(/\s*\/\s*sida/, " per
 
 // Raden i fokusläget under vilan
 function restStretchRow(exId) {
+  if (typeof usedPasses === "function" && usedPasses() < 3) return "";   // stretch i vilan visas efter några pass
   if (S.restStretch === false || !restActive()) return "";
   const id = restStretchPick(exId);
   if (!id) return "";

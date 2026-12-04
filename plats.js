@@ -116,9 +116,16 @@ function placeLine(d, e, k) {
 }
 
 // Raden under Starta på Hem: var passet körs, och ett tryck byter plats
+// Dagens anpassning i en rad: plats, byten och kort pass. Ett tryck öppnar Anpassa dagens pass.
+function adjustSummary(d) {
+  const p = curPlace(), t = placePass(p), w = workoutOn(logDate(), d.id), short = !!(w && w.short);
+  const n = placeAll(p) || t ? 0 : Object.keys(placePreview(d)).length || ((w || {}).pswap || []).length;
+  return [esc(p.name), t ? `kör ${esc(t.name)}` : n ? `${n} byts` : "", short ? "kort" : ""].filter(Boolean).join(" · ");
+}
+const adjustLine = (d, cls = "") => `<button class="h3-place ${cls}" data-plopen="${d.id}">${icon(curPlace().ic || "hem", 14)}<span>${adjustSummary(d)}</span><span class="h3-place-byt">Anpassa</span></button>`;
 function placeHomeLine(d) {
-  const p = curPlace(), t = placePass(p), n = placeAll(p) || t ? 0 : Object.keys(placePreview(d)).length || ((workoutOn(logDate(), d.id) || {}).pswap || []).length;
-  return `<button class="h3-place" data-plopen="${d.id}">${icon(p.ic || "hem", 14)}<span>${esc(p.name)}${t ? ` · kör ${esc(t.name)}` : n ? ` · ${n} ${n === 1 ? "övning byts" : "övningar byts"}` : ""}</span><span class="h3-place-byt">Byt</span></button>`;
+  const w = workoutOn(logDate(), d.id);
+  return placesUsed() || (w && w.short) ? adjustLine(d) : "";
 }
 function placeSheet() {
   const d = placeOpen && dayById(placeOpen);
@@ -133,9 +140,14 @@ function placeSheet() {
     return n ? `${esc(d.name)} anpassat · ${n} ${n === 1 ? "övning byts" : "övningar byts"}` : `${esc(d.name)} går som det är`;
   };
   const ask = placeAsk && placeById(placeAsk);
-  return `<div class="overlay" data-plclose><div class="sheet plsheet" role="dialog" aria-label="Var tränar du idag?">
-    <div class="row between"><h2>Var tränar du idag?</h2><button class="small ghost iconbtn" data-plclose aria-label="Stäng">${icon("close", 18)}</button></div>
-    <p class="muted small pl-sub">Dagens pass: ${esc(d.name)}. Valet gäller idag och minns till nästa gång.</p>
+  const w = workoutOn(logDate(), d.id), short = !!(w && w.short), sets = d.ex.reduce((a, e) => { const o = ((w && w.psets) || []).find(s => s.id === e.id); return a + (+(o ? o.sets : e.sets) || 0); }, 0)
+    + ((w && w.premoved) || []).reduce((a, r) => a + (+r.entry.sets || 0), 0);
+  const opt = (on, attrs, title, sub) => `<button class="pl-opt ${on ? "on" : ""}" ${attrs} aria-pressed="${on}"><span class="grow"><b>${title}</b><small>${sub}</small></span>${on ? icon("check", 18) : ""}</button>`;
+  return `<div class="overlay" data-plclose><div class="sheet plsheet" role="dialog" aria-label="Anpassa dagens pass">
+    <div class="row between"><h2>Anpassa ${esc(d.name)}</h2><button class="small ghost iconbtn" data-plclose aria-label="Stäng">${icon("close", 18)}</button></div>
+    ${ask ? "" : `<div class="klabel up-kl">Tid</div>
+    <div class="pl-two">${opt(!short, 'data-pshortset="0"', "Hela passet", sets ? `~${Math.max(5, Math.round(sets * 2.5 / 5) * 5)} min` : "Som i schemat")}${opt(short, 'data-pshortset="1"', "Kort pass", "Basövningarna, två set")}</div>
+    <div class="klabel up-kl">Plats</div>`}
     ${ask ? `<div class="pl-ask"><b>Vad finns på ${esc(ask.name)}?</b>${placeGearChips(placeDraft && placeDraft.gear, "data-plaskgear")}
       <button class="primary wide" data-plaskdone>Klar</button></div>`
     : places().map(p => `<button class="pl-opt ${p.id === cur.id ? "on" : ""}" data-plpick="${p.id}" aria-pressed="${p.id === cur.id}">

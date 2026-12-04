@@ -4,6 +4,7 @@ from conftest import start, go
 
 def answer(page, *vals):
     go(page, 'pass')
+    page.click('.tr-more [data-tab="upplagg"]')
     page.click('[data-phopen]')
     for v in vals:
         page.click(f'[data-phans="{v}"]')

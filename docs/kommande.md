@@ -168,6 +168,11 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 164 | Appguiden i fyra steg om det som är svårast att hitta (anpassa dagens pass, under passet, mat i fritext, dailys), med dämpad bakgrund och lugnare rutor; inget komma före och i appens texter | Appen | Medel | Klar | Alla |
 | 165 | Nya användare börjar utan dailys (förslaget plankan, hängande benlyft och russian twist ett tryck bort), och egna värden för färska fikon, äppelmos, tomatsås och chilisås | Dailys | Medel | Klar | Alla |
 | 166 | Tyck till hänvisar till Nyheter i stället för Kommande funktioner | Bugg | Låg | Klar | Intern |
+| 168 | Kom igång utan frågor: rakt in i appen med förvalt schema, och en Kom igång-lista på Hem (schema, mål, konto). Logga in direkt från välkomstsidan | Appen | Hög | Klar | Alla |
+| 169 | Appen växer med användningen: veckosviten efter första passet med förklaring en gång, dailys och Dailys-fliken när det finns dailys, vänknappen med vänner, platsraden när den används, stretch i vilan efter tre pass, dragtipset en gång | Appen | Hög | Klar | Alla |
+| 170 | Anpassa dagens pass samlar Kort pass och plats i en rad och ett ark | Träna | Hög | Klar | Alla |
+| 171 | Sidan Ditt mål: mål, kalorimål och värden på ett ställe; Inställningar har en rad dit | Kost | Hög | Klar | Alla |
+| 172 | Enklare Träna (utan schemaruta och förklaringstexter, Mer som fyra rutor), tydligare välkomsttexter och schema (När det passar, Fasta veckodagar, Passen i ordning) | Design | Medel | Klar | Alla |
 
 ## Detaljer och acceptanskriterier
 

@@ -1383,6 +1383,7 @@
   .progcard .col { gap: 3px; min-width: 0; }
   .progname { font: 700 16px/1.2 "Unbounded", sans-serif; }
   .progcard .linkbtn2 { flex: none; }
+  .up-lead { margin: -4px 4px 10px; }
   .upstep { align-items: center; gap: 10px; margin: 24px 4px 10px; font-weight: 600; font-size: 15px; }
   .upnum { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--text); color: var(--bg); display: grid; place-items: center; font: 700 12px "Lexend", sans-serif; }
   .upsave { margin-top: 18px; }
@@ -1864,6 +1865,20 @@ button.h3-card.h3-head { background: var(--card); padding: 12px 14px; }
 .h3-list { background: var(--card); border-radius: 20px; padding: 0 14px; }
 .h3-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 6px 0; border: 0; border-radius: 0; background: none; color: var(--text); text-align: left; font: inherit; }
 .h3-row + .h3-row { border-top: 1px solid var(--line); }
+.tr-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tr-tile { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border: 0; border-radius: 16px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; text-align: left; }
+.tr-tile svg { color: var(--accent); flex: none; }
+.todo { margin: 6px 0 12px; padding: 14px 16px 6px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+.todo-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; }
+.todo .row + .todo-row { border-top: 0; margin-top: 4px; }
+.todo-row b { display: block; } .todo-row small { display: block; color: var(--muted); margin-top: 2px; }
+.todo-c { width: 26px; height: 26px; flex: none; border-radius: 13px; border: 2px solid var(--line-strong); display: grid; place-items: center; }
+.todo-row.ok .todo-c { background: var(--ok); border-color: var(--ok); color: #0d0e10; }
+.todo-row.ok b { color: var(--muted); }
+.wlogin { margin-top: 4px; } .wlogin .link { font-weight: 700; color: var(--accent-text); }
+.once-tip { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.once-tip b { display: block; }
+.once-tip small { display: block; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 .h3-row .grow { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .h3-row b { font-size: 15px; font-weight: 600; }
 .h3-row > .ic { color: var(--muted); flex: none; }
@@ -2906,6 +2921,9 @@ body:has(.frestv) .rest { display: none; }
 .h3-place { display: flex; align-items: center; gap: 6px; width: 100%; margin-top: 8px; padding: 6px 2px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; text-align: left; }
 .h3-place span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .h3-place-byt { color: var(--accent-text); font-weight: 600; }
+.h3-place.tp-adj { margin: 6px 0 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); }
+.pl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pl-two .pl-opt { margin-bottom: 0; }
 .pl-where { gap: 6px; } .pl-where svg:last-child { opacity: .7; }
 .plsheet .pl-sub { margin: -4px 0 12px; }
 .pl-opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; margin-bottom: 8px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); color: var(--text); font: inherit; text-align: left; }
@@ -3203,6 +3221,7 @@ button.hstatbtn .muted { display: inline-flex; align-items: center; gap: 2px; co
 <script src="kortpass.js"></script>
 <script src="passhjalp.js"></script>
 <script src="plats.js"></script>
+<script src="vaxer.js"></script>
 <script src="varden.js"></script>
 <script src="grafer.js"></script>
 <script src="app.js"></script>

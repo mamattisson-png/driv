@@ -30,17 +30,14 @@ function welcomeView() {
   return `<div class="welcome">
     <div class="welcome-glow" aria-hidden="true"></div>
     ${brandBig()}
-    <div class="wpoints">${pt("trana", "Träna efter ett schema", "Passen, vikterna och vad som är nästa")}
-      ${pt("kost", "Håll koll på maten", "Ett kalorimål som passar dig")}
-      ${pt("check", "Bygg dina vanor", "Dailys: små saker att bocka av varje dag")}
-      ${pt("vanner", "Peppa varandra", "Se när vännerna har tränat")}</div>
+    <div class="wpoints">${pt("trana", "Träna efter ett schema", "Ett färdigt veckoschema. Driv minns dina vikter och visar nästa pass.")}
+      ${pt("kost", "Håll koll på maten", "Skanna eller sök det du äter och se hur mycket som är kvar av dagens mål.")}
+      ${pt("check", "Bygg dina vanor", "Dailys är små saker du vill göra varje dag, som plankan eller vitaminerna.")}
+      ${pt("vanner", "Peppa varandra", "Se när vännerna har tränat och peppa dem med ett tryck.")}</div>
     <p class="wwhy">Varför Driv? <em>Det är enkelt.</em></p>
-    <div class="welcome-cta">${sbEnabled && account.step !== "in"
-      ? `<button class="primary wide bigbtn" data-welcomelogin="create">Skapa konto</button>
-      <button class="wide bigbtn" data-welcomelogin="login">Logga in</button>
-      <button class="link wnoacct" data-onb="1">Fortsätt utan konto</button>`
-      : `<button class="primary wide bigbtn" data-onb="1">Kom igång</button>`}
-      <span class="muted small">Tar ungefär en minut. Allt går att ändra sen.</span></div></div>`;
+    ${accountNote()}
+    <div class="welcome-cta"><button class="primary wide bigbtn" data-peek>Kom igång</button>
+      ${account.step === "in" || !sbEnabled ? "" : `<span class="muted small wlogin">Har du redan ett konto? <button class="link" data-welcomelogin="login">Logga in</button></span>`}</div></div>`;
 }
 
 // Googles "G" på inloggningsknappen (enligt Googles riktlinjer för inloggningsknappar)
@@ -90,7 +87,7 @@ function loginView() {
 // Inloggad men utan sparat upplägg: ett besked överst i stegen
 function accountNote() {
   if (account.step !== "in") return "";   // utan konto: ingen varning i starten, Hem påminner om att spara loggarna senare
-  return `<div class="card note-card"><b>Inloggad som ${esc(account.email)}.</b> <span class="muted">${cloud.status === "cloud" ? "Kontot har inget sparat upplägg än. Välj ett här, så sparas det på kontot."
+  return `<div class="card note-card"><b>Inloggad som ${esc(account.email)}.</b> <span class="muted">${cloud.status === "cloud" ? "Kontot har inget sparat upplägg än. Tryck på Kom igång, så sparas det på kontot."
     : cloud.status === "error" ? "Kunde inte hämta från kontot. Ladda om sidan." : "Hämtar från kontot…"}</span></div>`;
 }
 
@@ -114,11 +111,11 @@ function daysPicker() {
   const sorted = draft.weekdays.slice().sort((a, b) => a - b);
   const plan = fixed && ok ? sorted.map((wd, i) => `${WD_LONG[wd]} ${esc(draft.days[i].name)}`).join(", ") : "";
   return `<div class="seg two">
-      <button data-mode="flex" class="${fixed ? "" : "on"}" aria-pressed="${!fixed}"><b>Olika dagar</b><span>Nästa pass i tur, när du har tid</span></button>
-      <button data-mode="fixed" class="${fixed ? "on" : ""}" aria-pressed="${fixed}"><b>Fasta dagar</b><span>Varje pass har en veckodag</span></button></div>
+      <button data-mode="flex" class="${fixed ? "" : "on"}" aria-pressed="${!fixed}"><b>När det passar</b><span>Nästa pass i tur, vilken dag som helst</span></button>
+      <button data-mode="fixed" class="${fixed ? "on" : ""}" aria-pressed="${fixed}"><b>Fasta veckodagar</b><span>Till exempel måndag, onsdag och fredag</span></button></div>
     ${fixed ? `<div class="card wdcard"><div class="seg wd">${WD.map((name, i) => `<button data-wd="${i}" class="${draft.weekdays.includes(i) ? "on" : ""}" aria-pressed="${draft.weekdays.includes(i)}" aria-label="${cap(WD_LONG[i])}">${name[0]}</button>`).join("")}</div>
       <div class="muted small">${ok ? `<span class="oktext">${icon("check", 14)}</span> ${cap(plan)}` : `Välj ${n} dagar (${draft.weekdays.length} valda)`}</div></div>`
-      : `<div class="muted small daysnote">Appen föreslår nästa pass i ordningen när du tränar, vilken dag det än är.</div>`}`;
+      : ""}`;
 }
 
 // Gym, Motion eller Båda: Motion är programmet Bara motion, Båda är ett gymprogram med motionspass tillagda
@@ -127,9 +124,9 @@ function onbKinds() {
   const k = draftKind();
   const opt = (id, ic, cls, title, sub) => `<button class="onbkind ${k === id ? "on" : ""}" data-onbkind="${id}" role="radio" aria-checked="${k === id}">
     <span class="okic ${cls}">${icon(ic, 22)}</span><span class="grow"><b>${title}</b><small>${sub}</small></span><span class="okrad" aria-hidden="true"></span></button>`;
-  return `<div class="onbkinds" role="radiogroup" aria-label="Hur vill du träna?">${opt("gym", "trana", "g", "Gym", "Färdiga program med övningar, set och vikter")}
-    ${opt("motion", "aktivitet", "m", "Motion", "Promenad, löpning, yoga, cykling … med tid och mål")}
-    ${opt("both", "plus", "b", "Båda", "Ett gymprogram och motion samma vecka")}
+  return `<div class="onbkinds" role="radiogroup" aria-label="Hur vill du träna?">${opt("gym", "trana", "g", "Gym", "Färdiga program med övningar och vikter")}
+    ${opt("motion", "aktivitet", "m", "Motion", "Promenad, löpning, yoga, cykling …")}
+    ${opt("both", "plus", "b", "Båda", "Gym och motion i samma vecka")}
     ${opt("free", "edit", "b", "Inget schema", "Logga det du gör, när du gör det")}</div>`;
 }
 function setDraftKind(kind) {
@@ -178,21 +175,24 @@ function onbView() {
   ensureDraft();
   const pr = PROGRAMS[draft.program], n = draft.count;
   if (onb === 1) return `${stepTop(1, 'data-onb="0"', "Tillbaka")}${accountNote()}
-    <h1>Hur vill du träna?</h1><div class="muted lead">Du kan blanda och ändra när du vill.</div>
+    <h1>Hur vill du träna?</h1><div class="muted lead">Du kan ändra det sen.</div>
     ${onbKinds()}
-    ${draftKind() === "motion" || draft.free ? "" : `<div class="klabel sechead">Välj gymprogram</div><div class="muted small" style="margin:-4px 4px 8px">Övningarna är redan ifyllda.</div>${progTiles(draft.program, true, true)}${progTilesOwn(draft.program)}`}
     <div class="stepcta"><button class="primary wide bigbtn" data-onb="2">Nästa</button></div>`;
-  if (onb === 2 && draft.free) return `${stepTop(2, 'data-onb="1"', "Program")}
+  if (onb === 2 && draft.free) return `${stepTop(2, 'data-onb="1"', "Tillbaka")}
     <h1>Hur ofta?</h1><div class="muted lead">Hur många gånger i veckan vill du träna? Allt du loggar räknas: ${draft.motionOnly ? "promenad, löpning, padel …" : "gympass, löpning, padel …"}</div>
     ${draft.motionOnly ? `<div class="klabel sechead">Upplägg</div>${motionPlan()}` : ""}
     <div class="klabel sechead">Träna i veckan</div>
     <div class="seg count">${[1, 2, 3, 4, 5, 6, 7].map(c => `<button data-count="${c}" class="${n === c ? "on" : ""}" aria-pressed="${n === c}">${c}</button>`).join("")}</div>
     <div class="muted small daysnote">Du kan välja ett schema när som helst under Träningsschema.</div>
     <div class="stepcta"><button class="primary wide bigbtn" data-onb="3">Nästa</button></div>`;
-  if (onb === 2) return `${stepTop(2, 'data-onb="1"', "Program")}
+  if (onb === 2) return `${stepTop(2, 'data-onb="1"', "Tillbaka")}
     <h1>Hur ofta?</h1><div class="muted lead">${draftKind() === "motion" ? "Hur många gånger i veckan vill du röra på dig? Vad och hur länge ändrar du sen under Träningsschema."
-      : draft.program === "eget" ? "Hur många pass vill du ha i veckan?" : `${pr.name} är gjort för ${pr.best} pass i veckan.${draftKind() === "both" ? " Motionspassen kommer utöver dem." : ""}`}</div>
-    ${draftKind() === "motion" ? `<div class="klabel sechead">Upplägg</div>${motionPlan()}` : ""}
+      : `Vi har valt ett program åt dig. Byt om du vill.${draftKind() === "both" ? " Motionspassen kommer utöver gympassen." : ""}`}</div>
+    ${draftKind() === "motion" ? `<div class="klabel sechead">Upplägg</div>${motionPlan()}` : `<div class="klabel sechead">Program</div>
+      <section class="card progcard" aria-label="Ditt program">
+        <span class="grow col"><b class="progname">${esc(pr.name)}</b><span class="muted small">${esc(pr.info || "Döp passen och välj övningar själv")}</span></span>
+        <button class="linkbtn2" data-progtoggle aria-expanded="${progOpen}">${progOpen ? "Stäng" : "Byt"}${icon(progOpen ? "up" : "down", 14)}</button></section>
+      ${progOpen ? `<div class="progpick">${progTiles(draft.program, true)}${progTilesOwn(draft.program)}</div>` : ""}`}
     <div class="klabel sechead">${draftKind() === "motion" ? "Motionspass i veckan" : draftKind() === "both" ? "Gympass i veckan" : "Pass i veckan"}</div>
     <div class="seg count">${counts(draft.program).map(c => `<button data-count="${c}" class="${n === c ? "on" : ""}" aria-pressed="${n === c}">${c}</button>`).join("")}</div>
     <div class="muted small daysnote">Passen blir: <b class="strong">${draft.days.map(d => esc(d.name)).join(", ")}</b>${pr.fit.includes(n) ? "" : `. ${pr.name} är gjort för ${pr.best} pass, så passen har anpassats`}${n === 7 ? ". Sju pass i veckan kräver bra återhämtning" : ""}</div>
@@ -250,10 +250,11 @@ function upplaggView() {
         <span class="row"><button class="grow" data-count="${n - 1}" ${n > c[0] ? "" : "disabled"} aria-label="Färre pass">${icon("minus", 18)}</button>
           <button class="grow" data-count="${n + 1}" ${n < c[c.length - 1] && draft.days.length < 7 ? "" : "disabled"} aria-label="Fler pass">${icon("plus", 18)}</button></span></div>
       <button class="card utile" data-daysopen aria-expanded="${daysOpen}"><span class="row between"><span class="klabel">Dagar</span><span class="accenttext small">${daysOpen ? "Stäng" : "Ändra"}</span></span>
-        <b class="uday">${fixed ? "Fasta dagar" : "Olika dagar"}</b>
+        <b class="uday">${fixed ? "Fasta veckodagar" : "När det passar"}</b>
         <span class="udots" aria-label="${fixed ? draft.weekdays.slice().sort((a, b) => a - b).map(i => WD_LONG[i]).join(", ") : "Nästa pass i tur"}">${WD.map((w, i) => `<i class="${fixed && draft.weekdays.includes(i) ? "on" : ""}">${w[0]}</i>`).join("")}</span></button></div>
     ${daysOpen || (fixed && !draftOk()) ? `<div class="dayspick">${daysPicker()}</div>` : ""}
-    ${head("Passen", draft.days.length > 1 ? `<span class="muted small">Dra för att flytta</span>` : "")}
+    ${head("Passen i ordning", draft.days.length > 1 ? `<span class="muted small">Dra för att flytta</span>` : "")}
+    <div class="muted small up-lead">${fixed ? "Passen fördelas på dina dagar i den här ordningen." : "Du kör passen i den här ordningen. Efter det sista börjar det om."}</div>
     ${planList(true)}
     <div class="muted small finish-note">${k === "motion" ? "Varje pass har en aktivitet, tid och nivå." : "Övningarna i gympassen ändrar du under Träna."}</div>`}
     ${draft.fromHelp && !draft.helpKinds ? `<button class="ph-link ph-kinds" data-phkinds>${icon("edit", 16)}Vill du hellre träna motion eller utan schema?</button>` : ""}

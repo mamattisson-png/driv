@@ -1,4 +1,4 @@
-"""Dina värden: linjaler för ålder, längd och vikt, BMI, standardvärden, och förbränning efter profilen."""
+"""Ditt mål: målet och kalorimålet, och under Gör kalorimålet exakt linjaler för ålder, längd och vikt, BMI, standardvärden, och förbränning efter profilen."""
 from conftest import start  # noqa
 
 
@@ -11,17 +11,18 @@ def open_varden(page):
     start(page)
     page.evaluate("S.tourAsked = true; S.profileSet = false; save(); tab = 'profil'; render()")
     page.click("[data-tab='varden']")
+    page.click("[data-goalmore]")   # värdena ligger under Gör kalorimålet exakt
 
 
 def test_standard_values_and_ruler(page):
     open_varden(page)
-    assert page.locator(".vnote").count() == 1
+    assert "vanlig vuxen" in page.inner_text(".goalmore")
     assert page.inner_text("#rv-height") == "180"
     # Vikt och BMI finns på sidan Vikt; här bara en länk dit
     assert page.locator("[data-rul=weight], .bmicard").count() == 0 and page.locator('.vlink[data-tab="vagning"]').count() == 1
     drag(page, "height", 2)
     page.wait_for_function("S.profile.height === 182")
-    assert page.evaluate("S.profileSet") is True and page.locator(".vnote").count() == 0
+    assert page.evaluate("S.profileSet") is True and "vanlig vuxen" not in page.inner_text(".goalmore")
     page.click("[data-vreset]")
     assert page.evaluate("[S.profile.height, S.profileSet]") == [180, False]
 
@@ -34,7 +35,7 @@ def test_weight_page_ruler_saves_only_on_button(page):
     assert page.inner_text("#bmi-num") == "24,2" and page.evaluate("S.weights[TODAY]") is None
     page.click("[data-wsave]")
     assert page.evaluate("[S.weights[TODAY], S.profile.weight]") == [78.5, 78.5]
-    assert page.inner_text(".backbtn").strip() == "Dina värden"
+    assert page.inner_text(".backbtn").strip() == "Ditt mål"
 
 
 def test_burn_follows_profile(page):
@@ -84,7 +85,7 @@ def test_target_weight_and_charts(page):
 
 def test_tillbaka_fran_vikt_blir_ingen_loop(page):
     open_varden(page)
-    # Dina värden → Vikt → tillbaka → tillbaka ska landa i Inställningar, inte på Vikt igen
+    # Ditt mål → Vikt → tillbaka → tillbaka ska landa i Inställningar, inte på Vikt igen
     page.click('.varden [data-tab="vagning"]')
     assert page.evaluate("tab") == "vagning"
     page.click(".weigh-page .backbtn")

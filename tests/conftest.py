@@ -69,18 +69,33 @@ def open_app(page, init_script=None):
     return page
 
 
-def finish_setup(page):
-    """Går igenom starten med de val som står: Kom igång, tre steg och Klart."""
-    for step in ("1", "2", "3"):
-        if page.locator(f'[data-onb="{step}"]').count():
-            page.click(f'[data-onb="{step}"]')
-    page.click("[data-savesetup]")
+def finish_setup(page, todo=False):
+    """Kom igång: rakt in i appen med förvalt schema. Kom igång-listan på Hem döljs om inte todo=True."""
+    page.click("[data-peek]")
+    if not todo:
+        page.evaluate("S.todo.hidden = true; save(); render()")
+
+
+def used(page, n=1):
+    """Lägger in n gjorda pass bakåt i tiden, så att det som visas efter första passen syns (vaxer.js)."""
+    page.evaluate(f"""for (let i = 1; i <= {n}; i++) {{ const d = shift(TODAY, -7 * i - 1);
+      S.log[d] = S.log[d] || {{ workouts: [], dailies: {{}}, food: [] }};
+      S.log[d].workouts.push({{ dayId: 'tidigare', done: true, sets: {{}} }}); }} save(); render()""")
+
+
+def schema_page(page, prog=None):
+    """Sidan Träningsschema från Träna (Mer → Schema). Med prog byts programmet."""
+    go(page, "pass")
+    page.click('.tr-more [data-tab="upplagg"]')
+    if prog:
+        page.click("[data-progtoggle]")
+        page.click(f'[data-prog="{prog}"]')
 
 
 def to_step(page, n):
-    """Från välkomstsidan till ett steg i starten (1 program, 2 pass och dagar, 3 mål)."""
-    for step in range(1, n + 1):
-        page.click(f'[data-onb="{step}"]')
+    """Stegen i den tidigare starten (1 hur, 2 pass och dagar, 3 mål). De nås inte längre från välkomstsidan,
+    men vyn finns kvar och testas direkt."""
+    page.evaluate(f"onb = {n}; render()")
 
 
 def start(page, init_script=None, dailys=True):

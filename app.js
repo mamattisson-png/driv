@@ -926,7 +926,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 // Fyra flikar; Profil nås via kugghjulet uppe till höger
 // Dailys kan stängas av helt under Inställningar: då försvinner fliken, kortet på Hem och påminnelserna
 const dailysOn = () => !S.noDailys;
-const navTabs = () => TABS.filter(([id]) => id !== "dailys" || dailysOn());
+const navTabs = () => TABS.filter(([id]) => id !== "dailys" || (dailysOn() && hasDailys()));
 const TABS = [["idag", "hem", "Hem"], ["pass", "trana", "Träna"], ["dailys", "check", "Dailys"], ["kost", "kost", "Kost"], ["historik", "historik", "Historik"]];
 let tab = S.setupDone ? "idag" : "upplagg";
 let profBack = "idag";   // fliken man kom från, dit tillbaka-pilen i Profil går
@@ -1180,7 +1180,6 @@ const VIEWS = {
   upplagg() {
     if (S.setupDone) return upplaggView();
     if (welcomeLogin && sbEnabled && account.step !== "in") return loginView();
-    if (account.step === "in" && !onb && !welcomeAgain) onb = 1;
     return onb ? onbView() : welcomeView();
   },
 
@@ -1195,7 +1194,7 @@ const VIEWS = {
   rekord() { return rekordView(); },
   manad() { return monthPage(); },
   vagning() {
-    const back = { pass: "Träna", dailys: "Dailys", kost: "Kost", historik: "Historik", profil: "Inställningar", varden: "Dina värden" }[vikBack] || "Hem";
+    const back = { pass: "Träna", dailys: "Dailys", kost: "Kost", historik: "Historik", profil: "Inställningar", varden: "Ditt mål" }[vikBack] || "Hem";
     const days = Object.keys(weights()).sort().reverse(), last = latestWeight();
     // Förändringen de senaste åtta veckorna; grön när den går åt det håll målet säger
     const old = days.filter(d => d >= shift(TODAY, -wRange)).pop(), diff = last && old && old !== last.date ? Math.round((last.kg - weights()[old]) * 10) / 10 : null;
@@ -1275,20 +1274,21 @@ const VIEWS = {
     const dailyCard = n => `<button class="h3-card h3-head ${dailysOk ? "done" : ""}" data-tab="dailys">${no(n, dailysOk)}<span class="grow"><b>${dailysOk ? "Dailys klara" : "Gör dina dailys"}</b>
         <small>${total ? `${completed} av ${total} idag` : "Lägg till det du vill göra varje dag"}</small></span>${icon("right", 18)}</button>`;
     // Under en paus: pausens kort i stället för passet och dailys (de går fortfarande att nå från flikarna)
-    const items = pz && !done && !started ? [[foodCard, foodOk]] : [[passCard, done || !!t.rest || weekDone], [foodCard, foodOk], ...(dailysOn() ? [[dailyCard, dailysOk]] : [])];
+    const items = pz && !done && !started ? [[foodCard, foodOk]] : [[passCard, done || !!t.rest || weekDone], [foodCard, foodOk], ...(dailysOn() && hasDailys() ? [[dailyCard, dailysOk]] : [])];
     let nr = 0;
     const homeCards = [...items.filter(x => !x[1]), ...items.filter(x => x[1])].map(([f, ok]) => f(ok ? 0 : ++nr)).join("");
     return `<div class="home3">
       <header class="homehead"><div class="brand"><img src="icons/icon-192-v2.png" alt=""><div class="ordbild"><span class="wordmark">DRIV</span><span class="slogan">Ditt mål. <em>Ditt driv.</em></span></div></div>
-        <span class="row h3-hbtns"><button class="gear avbtn frbtn" data-tab="vanner" aria-label="${others.length ? `Vänner · ${esc(others[0].name)} har tränat` : "Vänner"}">${icon("vanner", 20)}${others.length ? '<i class="frdot" aria-hidden="true"></i>' : ""}</button>
+        <span class="row h3-hbtns">${hasFriends() ? `<button class="gear avbtn frbtn" data-tab="vanner" aria-label="${others.length ? `Vänner · ${esc(others[0].name)} har tränat` : "Vänner"}">${icon("vanner", 20)}${others.length ? '<i class="frdot" aria-hidden="true"></i>' : ""}</button>` : ""}
         <button class="gear avbtn setbtn" data-tab="profil" aria-label="Inställningar">${GEAR_SVG}</button></span></header>
-      ${S.tourAsked !== false ? "" : `<section class="tour-offer"><span class="h3-ic">${icon("info", 20)}</span><span class="grow"><b>Ny i Driv?</b><small>En kort rundtur visar var allt finns.</small></span>
+      ${true ? "" : `<section class="tour-offer"><span class="h3-ic">${icon("info", 20)}</span><span class="grow"><b>Ny i Driv?</b><small>En kort rundtur visar var allt finns.</small></span>
         <button class="small primary" data-tourstart>Visa</button><button class="small ghost" data-tourskip>Inte nu</button></section>`}
       <div class="muted h3-date">${date}</div><h1 class="h3-greet">${greeting}</h1>
-      ${streakStrip()}${pz && !done && !started ? pauseCard("h3") : ""}
+      ${usedPasses() ? streakStrip() + onceTip("svit", "Din veckosvit", "Siffran vid flamman visar hur många veckor i rad du har klarat.") : ""}${pz && !done && !started ? pauseCard("h3") : ""}
       ${typeof monthCard === "function" ? monthCard() : ""}
-      ${typeof friendsNudge === "function" ? friendsNudge() : ""}${accountNudge()}${installNudge()}
+      ${typeof friendsNudge === "function" ? friendsNudge() : ""}${todoOn() ? "" : accountNudge()}${installNudge()}
       ${homeCards}
+      ${todoCard()}
 </div>${typeof placeSheet === "function" ? placeSheet() : ""}`;
   },
 
@@ -1358,15 +1358,8 @@ const VIEWS = {
           <label class="card psw"><span class="grow">En aktivitet på minst 45 minuter räknas som ett pass i veckan</span><input type="checkbox" class="switch" data-actcount ${S.actCount !== false ? "checked" : ""}></label>
           <label class="card psw"><span class="grow">Lägg till förbrända kcal i dagens kalorimål</span><input type="checkbox" class="switch" data-actkcal ${S.actKcal ? "checked" : ""}></label>
           <div class="muted small" style="margin-top:6px">Förbrända kcal är en uppskattning efter aktivitet, tid och din vikt. Den blir lätt för hög, därför är det avstängt från början.</div>`)}`)}
-      ${group("Kost och kropp", `<div class="prow" id="p-varden"><div class="prow-line"><button class="prow-head" data-tab="varden"><span class="pic">${icon("profil", 20)}</span><span class="grow"><b>Dina värden</b>
-          <span class="muted small">${S.profileSet === false ? "Standardvärden · ställ in dina" : `${p.age} år · ${p.height} cm · ${fmtNum(p.weight)} kg · BMI ${fmtNum(Math.round(bmiOf(p) * 10) / 10)}`}</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>
-        ${profRow("kalori", "kost", "Kalorimål", `${tnum(m.kcal)} kcal · ${{ cut: "Gå ner i vikt", keep: "Behåll vikten", bulk: "Bygg muskler" }[p.goal] || ""}`, `<section class="card pbig"><b>${tnum(m.kcal)}</b><span>kcal om dagen · Protein ${m.protein} g · Fett ${m.fat} g · Kolhydrater ${m.carbs} g</span></section>
-          <section class="card"><label class="field">Mål<select data-prof="goal">${Object.entries(GOALS).map(([k, v]) => `<option value="${k}" ${p.goal === k ? "selected" : ""}>${v[0]}</option>`).join("")}</select></label>
-          <button class="link small" data-tab="varden" style="margin-top:8px">Kön, ålder, längd, vikt och aktivitet ställer du in under Dina värden</button>
-          <div class="muted" style="margin-top:10px">Underhåll (TDEE): ${tdee(p)} kcal · Mål: ${m.kcal} kcal</div>
-          <div class="muted">Protein ${m.protein} g · Fett ${m.fat} g · Kolhydrater ${m.carbs} g</div>
-          <label class="field" style="margin-top:10px">Eget kalorimål (lämna tomt för beräknat)
-            <input type="number" inputmode="numeric" id="override" value="${S.kcalOverride || ""}" placeholder="${m.kcal}"></label></section>`)}
+      ${group("Kost och kropp", `<div class="prow" id="p-varden"><div class="prow-line"><button class="prow-head" data-tab="varden"><span class="pic">${icon("kost", 20)}</span><span class="grow"><b>Ditt mål</b>
+          <span class="muted small">${tnum(m.kcal)} kcal · ${{ cut: "Gå ner i vikt", keep: "Behåll vikten", bulk: "Bygg muskler" }[p.goal] || ""}${S.profileSet === false ? " · standardvärden" : ""}</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>
         <div class="prow" id="p-vikt"><div class="prow-line"><button class="prow-head" data-tab="vagning"><span class="pic">${icon("vikt", 20)}</span><span class="grow"><b>Vikt</b>
           <span class="muted small">${S.hideWeight ? "Dold" : `Vägning varje ${WD_LONG[weighDay()]}`}</span></span><span class="chev">${icon("right", 18)}</span></button></div></div>`)}
       ${group(sbEnabled ? "Vänner och notiser" : "Notiser", `${sbEnabled ? `<div class="prow" id="p-vanner"><div class="prow-line"><button class="prow-head" data-tab="vanner"><span class="pic">${icon("vanner", 20)}</span><span class="grow"><b>Vänner</b>
@@ -2103,6 +2096,7 @@ function saveSetup() {
   // Har man hoppat över kalorimålet påminner Kost om att ställa in det
   if (!S.setupDone && S.profileSet !== true) S.profileSet = false;
   if (!S.setupDone) S.tourAsked = false;   // nya användare erbjuds rundturen på Hem
+  else if (S.todo) S.todo.schema = true;   // Kom igång-listan: schemat är valt
   S.setupDone = true;
   draft = null;
   // Ändrat upplägg: tillbaka dit man kom ifrån (Träna, Profil eller Hem)

@@ -53,17 +53,16 @@ def views(page):
     open_app(page)
     page.evaluate("setTheme('auto')")   # följer färgschemat som testet väljer
     yield "Välkommen", "#app"
-    for step, name in [(1, "Steg 1, program"), (2, "Steg 2, pass och dagar"), (3, "Steg 3, mål")]:
-        page.click(f'[data-onb="{step}"]')
-        if step == 2:
-            page.click('[data-mode="fixed"]')
-        yield name, "#app"
     page.evaluate("document.getElementById('app').insertAdjacentHTML('beforeend', `<div id='inl'>${loginView()}</div>`)")
     yield "Logga in", "#inl"
     page.evaluate("account.step = 'code'; account.email = 'a@b.se'; document.getElementById('inl').innerHTML = loginView(); account.step = 'email'")
     yield "Logga in, kod", "#inl"
     page.evaluate("document.getElementById('inl').remove()")
-    finish_setup(page)
+    finish_setup(page, todo=True)
+    yield "Hem första gången", "#app"
+    page.evaluate("tab = 'varden'; goalMore = true; render()")
+    yield "Ditt mål", "#app"
+    page.evaluate("goalMore = false; S.todo.hidden = true; tab = 'idag'; render()")
     page.evaluate("""() => { const D = S.plan.days;
       for (const [o, k] of [[-1, 0], [-3, 1], [-5, 2], [-8, 0], [-10, 1]]) S.log[shift(TODAY, o)] = {workouts: [{dayId: D[k].id, done: true,
         sets: {bankpress: [{kg: 80, reps: 8, ok: true}], marklyft: [{kg: 120, reps: 5, ok: true}]}}], dailies: {plankan: true, lop: {km: 5}},
@@ -155,8 +154,6 @@ def views(page):
     page.evaluate("histView = 'kalender'")
     go(page, "profil")
     yield "Profil", "#app"
-    page.evaluate("document.querySelector('[data-psec=kalori]').click()")
-    yield "Profil, kalorimål", "#app"
     page.evaluate("profOpen = 'konto'; render()")
     yield "Profil, konto", "#app"
     page.evaluate("profOpen = null; setupFrom = 'pass'; tab = 'upplagg'; daysOpen = true; render()")

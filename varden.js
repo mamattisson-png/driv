@@ -1,6 +1,6 @@
 "use strict";
-// ---------- Dina värden ----------
-// En hel sida för kön, ålder, längd, vikt och aktivitetsnivå. Ålder, längd och vikt ställs in med en linjal
+// ---------- Ditt mål ----------
+// Målet (gå ner, behålla, bygga) och kalorimålet överst; under Gör kalorimålet exakt kön, ålder, längd, vikt och aktivitetsnivå. Ålder, längd och vikt ställs in med en linjal
 // som man drar i sidled; BMI och förbrukningen räknas om direkt. Inget måste fyllas i: utan egna värden
 // används standardvärdena (S.profileSet är då false). Värdena styr kalorimålet och hur mycket motion förbränner.
 // Laddas före app.js.
@@ -72,9 +72,14 @@ function vardenView() {
   const p = S.profile, back = { pass: "Träna", kost: "Kost", idag: "Hem", historik: "Historik" }[vardenBack] || "Inställningar";
   const set = S.profileSet !== false;
   return `<div class="varden"><button class="backbtn backlink" data-tab="${vardenBack}">${icon("left", 18)}${back}</button>
-    <h1>Dina värden</h1>
-    <div class="muted lead">Ger rätt kalorimål och visar vad din träning förbränner. Inget måste fyllas i.</div>
-    ${set ? "" : `<div class="vnote">${icon("info", 16)}<span>Standardvärden används tills du ändrar något.</span></div>`}
+    <h1>Ditt mål</h1>
+    <div class="muted lead" style="margin-bottom:14px">Välj vad du vill, så räknas kalorimålet fram.</div>
+    <div class="gtiles">${Object.entries(GOALS).map(([k, v]) => `<button data-goalpick="${k}" class="gtile ${p.goal === k ? "on" : ""}" aria-pressed="${p.goal === k}">
+      <span class="gic">${{ cut: "↓", keep: "=", bulk: "↑" }[k]}</span><b>${v[0].split(" (")[0]}</b><small>${v[1] > 0 ? `+${v[1]} kcal` : v[1] < 0 ? `−${-v[1]} kcal` : "Som nu"}</small></button>`).join("")}</div>
+    <div class="card goalres"><span class="grow"><span class="klabel accent">Per dag</span><b class="goalnum">${tnum(macros().kcal)} <small>kcal</small></b>${S.kcalOverride ? `<small class="muted">Eget mål</small>` : ""}</span><span class="gprot"><b>${macros().protein} g</b><small>protein</small></span></div>
+    <button class="goalmore ${goalMore ? "on" : ""}" data-goalmore aria-expanded="${goalMore}"><span class="grow col"><b>Gör kalorimålet exakt</b>
+      <span class="muted small">${set ? `${p.sex === "f" ? "Kvinna" : "Man"}, ${p.age} år, ${p.height} cm, ${fmtNum(p.weight)} kg` : "Nu räknas det på en vanlig vuxen. Fyll i dina värden."}</span></span>${icon(goalMore ? "up" : "down", 18)}</button>
+    ${goalMore ? `<div class="goalfields">
     <div class="klabel sechead">Kön</div>
     <div class="seg two vsex">${[["m", "Man"], ["f", "Kvinna"]].map(([k, l]) => `<button data-vsex="${k}" class="${p.sex === k ? "on" : ""}" aria-pressed="${p.sex === k}">${l}</button>`).join("")}</div>
     <div class="klabel sechead">Ålder</div>${ruler("age")}
@@ -87,7 +92,9 @@ function vardenView() {
     }).join("")}</div>
     <div class="klabel sechead">Det här räknas fram</div>
     ${vardenSummary()}
-    ${set ? `<button class="link vreset" data-vreset>Återställ standardvärden</button>` : ""}</div>`;
+    <label class="field" style="margin-top:14px">Eget kalorimål (lämna tomt för beräknat)
+      <input type="number" inputmode="numeric" id="override" value="${S.kcalOverride || ""}" placeholder="${macros().kcal}"></label>
+    ${set ? `<button class="link vreset" data-vreset>Återställ standardvärden</button>` : ""}</div>` : ""}</div>`;
 }
 
 // Värdet ändras: sparas, och vikten följer med till dagens vägning om man redan vägt sig idag
