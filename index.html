@@ -663,6 +663,8 @@
     background: var(--accent-strong); color: var(--on-accent); font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
   /* Vilotimern ligger där knappen annars sitter: knappen flyttas upp ovanför den */
   body:has(.rest) .testpill { bottom: calc(env(safe-area-inset-bottom, 0px) + 96px + 72px); }
+  body:has(.focusbar) .testpill { bottom: calc(env(safe-area-inset-bottom, 0px) + 96px + 64px); }
+  body:has(.focusbar):has(.rest) .testpill { bottom: calc(env(safe-area-inset-bottom, 0px) + 96px + 64px + 72px); }
   .testmenu { position: fixed; z-index: 61; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 136px);
     width: min(280px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px;
     background: var(--card); border: 1px solid var(--accent); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
@@ -1938,7 +1940,15 @@ button.h3-card.h3-head { background: var(--card); padding: 12px 14px; }
 /* Pågående pass i bakgrunden: en rad överst som tar en tillbaka, och en prick på fliken Träna */
 .focusbar { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 14px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text); text-align: left; font-size: 14px; }
 .focusbar b { font-weight: 700; }
-.gear ~ .focusbar { width: calc(100% - 60px); }   /* plats åt kugghjulet uppe till höger */
+/* Pågående pass ligger nertill, ovanför menyn, som en minispelare; vilotimern läggs ovanpå den */
+.focusbar { position: fixed; z-index: 16; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); margin: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); background: var(--card); }
+body:has(.focusbar) { padding-bottom: calc(116px + 64px + env(safe-area-inset-bottom, 0px)); }
+body.resting:has(.focusbar) { padding-bottom: calc(136px + 64px + env(safe-area-inset-bottom, 0px)); }
+body:has(.focusbar) .rest { bottom: calc(96px + 64px + env(safe-area-inset-bottom, 0px)); }
+body:has(.focusbar) .kadd, body:has(.focusbar) .pagefoot { bottom: calc(88px + 64px + env(safe-area-inset-bottom, 0px)); }
+body.resting:not(.infocus):has(.focusbar) .pagefoot { bottom: calc(104px + 64px + env(safe-area-inset-bottom, 0px) + var(--rest-h, 72px)); }
+body.resting:has(.pagefoot):has(.focusbar) { padding-bottom: calc(116px + 64px + env(safe-area-inset-bottom, 0px) + var(--rest-h, 72px)); }
 .focusbar .ftimer { font-variant-numeric: tabular-nums; }
 .focusbar .fbgo { display: inline-flex; align-items: center; gap: 2px; color: var(--accent-text); font-weight: 700; flex: none; }
 .focusbar .fbdot, #nav .navdot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-strong); flex: none; animation: fbpulse 1.6s ease-in-out infinite; }
