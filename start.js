@@ -110,11 +110,11 @@ function daysPicker() {
   const sorted = draft.weekdays.slice().sort((a, b) => a - b);
   const plan = fixed && ok ? sorted.map((wd, i) => `${WD_LONG[wd]} ${esc(draft.days[i].name)}`).join(", ") : "";
   return `<div class="seg two">
-      <button data-mode="flex" class="${fixed ? "" : "on"}" aria-pressed="${!fixed}"><b>Olika dagar</b><span>Nästa pass i tur, när du har tid</span></button>
-      <button data-mode="fixed" class="${fixed ? "on" : ""}" aria-pressed="${fixed}"><b>Fasta dagar</b><span>Varje pass har en veckodag</span></button></div>
+      <button data-mode="flex" class="${fixed ? "" : "on"}" aria-pressed="${!fixed}"><b>När det passar</b><span>Nästa pass i tur, vilken dag som helst</span></button>
+      <button data-mode="fixed" class="${fixed ? "on" : ""}" aria-pressed="${fixed}"><b>Fasta veckodagar</b><span>Till exempel måndag, onsdag och fredag</span></button></div>
     ${fixed ? `<div class="card wdcard"><div class="seg wd">${WD.map((name, i) => `<button data-wd="${i}" class="${draft.weekdays.includes(i) ? "on" : ""}" aria-pressed="${draft.weekdays.includes(i)}" aria-label="${cap(WD_LONG[i])}">${name[0]}</button>`).join("")}</div>
       <div class="muted small">${ok ? `<span class="oktext">${icon("check", 14)}</span> ${cap(plan)}` : `Välj ${n} dagar (${draft.weekdays.length} valda)`}</div></div>`
-      : `<div class="muted small daysnote">Appen föreslår nästa pass i ordningen när du tränar, vilken dag det än är.</div>`}`;
+      : ""}`;
 }
 
 // Gym, Motion eller Båda: Motion är programmet Bara motion, Båda är ett gymprogram med motionspass tillagda
@@ -249,10 +249,11 @@ function upplaggView() {
         <span class="row"><button class="grow" data-count="${n - 1}" ${n > c[0] ? "" : "disabled"} aria-label="Färre pass">${icon("minus", 18)}</button>
           <button class="grow" data-count="${n + 1}" ${n < c[c.length - 1] && draft.days.length < 7 ? "" : "disabled"} aria-label="Fler pass">${icon("plus", 18)}</button></span></div>
       <button class="card utile" data-daysopen aria-expanded="${daysOpen}"><span class="row between"><span class="klabel">Dagar</span><span class="accenttext small">${daysOpen ? "Stäng" : "Ändra"}</span></span>
-        <b class="uday">${fixed ? "Fasta dagar" : "Olika dagar"}</b>
+        <b class="uday">${fixed ? "Fasta veckodagar" : "När det passar"}</b>
         <span class="udots" aria-label="${fixed ? draft.weekdays.slice().sort((a, b) => a - b).map(i => WD_LONG[i]).join(", ") : "Nästa pass i tur"}">${WD.map((w, i) => `<i class="${fixed && draft.weekdays.includes(i) ? "on" : ""}">${w[0]}</i>`).join("")}</span></button></div>
     ${daysOpen || (fixed && !draftOk()) ? `<div class="dayspick">${daysPicker()}</div>` : ""}
-    ${head("Passen", draft.days.length > 1 ? `<span class="muted small">Dra för att flytta</span>` : "")}
+    ${head("Passen i ordning", draft.days.length > 1 ? `<span class="muted small">Dra för att flytta</span>` : "")}
+    <div class="muted small up-lead">${fixed ? "Passen fördelas på dina dagar i den här ordningen." : "Du kör passen i den här ordningen. Efter det sista börjar det om."}</div>
     ${planList(true)}
     <div class="muted small finish-note">${k === "motion" ? "Varje pass har en aktivitet, tid och nivå." : "Övningarna i gympassen ändrar du under Träna."}</div>`}
     ${draft.fromHelp && !draft.helpKinds ? `<button class="ph-link ph-kinds" data-phkinds>${icon("edit", 16)}Vill du hellre träna motion eller utan schema?</button>` : ""}
