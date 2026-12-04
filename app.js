@@ -1194,7 +1194,7 @@ const VIEWS = {
   rekord() { return rekordView(); },
   manad() { return monthPage(); },
   vagning() {
-    const back = { pass: "Träna", dailys: "Dailys", kost: "Kost", historik: "Historik", profil: "Inställningar", varden: "Dina värden" }[vikBack] || "Hem";
+    const back = { pass: "Träna", dailys: "Dailys", kost: "Kost", historik: "Historik", profil: "Inställningar", varden: "Ditt mål" }[vikBack] || "Hem";
     const days = Object.keys(weights()).sort().reverse(), last = latestWeight();
     // Förändringen de senaste åtta veckorna; grön när den går åt det håll målet säger
     const old = days.filter(d => d >= shift(TODAY, -wRange)).pop(), diff = last && old && old !== last.date ? Math.round((last.kg - weights()[old]) * 10) / 10 : null;

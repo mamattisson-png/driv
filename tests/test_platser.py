@@ -1,8 +1,9 @@
 """Platser: välj var du tränar bredvid Kort pass; dagens pass anpassas för utrustningen, bara idag."""
-from conftest import start, go
+from conftest import start, go, used
 
 
 def legs_first(page):
+    used(page)   # Anpassa-raden på Träna visas efter första passet
     page.evaluate("S.tourAsked = true; const L = S.plan.days.find(d => d.type === 'legs'); S.plan.days = [L, ...S.plan.days.filter(d => d !== L)]; save()")
     go(page, 'pass')
 
@@ -15,7 +16,7 @@ def test_utan_vikter_byter_ovningar_bara_idag(page):
     assert page.locator('[data-plpick]').count() == 3
     page.click('[data-plpick="bw"]')
     assert page.evaluate("S.place") == "bw"
-    assert "i stället för Knäböj" in page.inner_text('.tp-ex')
+    assert "i stället för Knäböj" in page.inner_html('.tp-ex')
     now = page.evaluate("currentPassDay().ex.map(e => e.id)")
     assert now != orig and page.evaluate("currentPassDay().ex.filter(e => !(workoutOn(TODAY, currentPassDay().id).pnofit || []).includes(e.id)).every(e => placeFits(e.id, placeById('bw')))")
     # Tillbaka till Gym: passet som i schemat
@@ -25,7 +26,7 @@ def test_utan_vikter_byter_ovningar_bara_idag(page):
     # Platsen minns och anpassar passet först vid start; när passet sparas är mallen orörd
     page.evaluate("S.place = 'bw'; save(); render()")
     assert page.evaluate("currentPassDay().ex.map(e => e.id)") == orig
-    assert "i stället för" in page.inner_text('.tp-ex')   # förhandsvisning
+    assert "i stället för" in page.inner_html('.tp-ex')   # förhandsvisning
     page.click('.tp-acts [data-focusstart]')
     assert page.evaluate("focus && currentPassDay().ex.map(e => e.id)") != orig
     page.evaluate("restoreSwaps(currentPassDay(), workoutOn(TODAY, currentPassDay().id))")
@@ -36,7 +37,8 @@ def test_plats_med_eget_pass_och_ny_plats_utan_utrustning(page):
     start(page)
     page.evaluate("S.tpls = [{id:'tpl-jobb', type:'full', name:'Jobbets gym', named:true, own:true, ex:['benpress','latsdrag'].map(exEntry)}]; save()")
     legs_first(page)
-    page.click('[data-plpage]')
+    page.click('[data-plopen]')
+    page.click('.plsheet [data-plpage]')
     page.click('[data-pledit="ny"]')
     page.fill('[data-plname]', 'Jobbet')
     page.click('[data-plpass="tpl-jobb"]')

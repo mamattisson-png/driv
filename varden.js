@@ -1,6 +1,6 @@
 "use strict";
-// ---------- Dina värden ----------
-// En hel sida för kön, ålder, längd, vikt och aktivitetsnivå. Ålder, längd och vikt ställs in med en linjal
+// ---------- Ditt mål ----------
+// Målet (gå ner, behålla, bygga) och kalorimålet överst; under Gör kalorimålet exakt kön, ålder, längd, vikt och aktivitetsnivå. Ålder, längd och vikt ställs in med en linjal
 // som man drar i sidled; BMI och förbrukningen räknas om direkt. Inget måste fyllas i: utan egna värden
 // används standardvärdena (S.profileSet är då false). Värdena styr kalorimålet och hur mycket motion förbränner.
 // Laddas före app.js.

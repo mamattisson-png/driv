@@ -1,9 +1,10 @@
 """Stretch under vilan: förslag för musklerna i övningen, appens egen gubbe, försvinner när vilan är slut."""
-from conftest import start
+from conftest import start, used
 
 
 def test_stretch_suggestion_during_rest(page):
     start(page)
+    used(page, 3)   # stretch i vilan visas efter några pass
     page.evaluate("S.tourAsked = true; save(); tab = 'pass'; startFocus(S.plan.days[0].id); render()")
     assert page.evaluate("stretchesFor('bankpress')[0]") == "brost_dorr"
     assert page.evaluate("stretchesFor('plankan').length >= 0")

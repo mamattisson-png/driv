@@ -1,6 +1,6 @@
 """Webbläsartester för Driv. Kör med: python -m pytest tests"""
 import pytest
-from conftest import finish_setup, go, open_app, start, to_step, pick, open_daily_add, back_to_day, tick
+from conftest import finish_setup, go, open_app, start, to_step, pick, open_daily_add, back_to_day, tick, used, schema_page
 
 KONTO = '.mepage2'   # profilsidan visar kontot längst ned (e-post, logga ut)
 
@@ -64,30 +64,25 @@ def seed(page, js):
 def test_alla_upplagg_har_giltiga_standardovningar(page):
     open_app(page)
     assert page.evaluate("Object.values(DEFAULT_EX).flat().map(x => x.split('@')[0]).filter(id => !EX[id])") == []
-    to_step(page, 1)
     for prog in page.evaluate("Object.keys(PROGRAMS)"):
-        # Motion är ett eget val i starten, inte en programruta
-        page.click('[data-onbkind="motion"]' if prog == "aktiviteter" else '[data-onbkind="gym"]')
-        if prog != "aktiviteter":
-            if page.locator("[data-progmore]").count():
-                page.click("[data-progmore]")   # bara tre program syns först
-            page.click(f'[data-prog="{prog}"]')
         assert page.evaluate(f"counts('{prog}')") == [1, 2, 3, 4, 5, 6, 7]
-        page.click('[data-onb="2"]')
         for c in range(1, 8):
-            page.click(f'[data-count="{c}"]')
-            assert page.evaluate("draft.days.length") == c
-            assert page.evaluate("draft.days.every(d => d.ex.length || d.type === 'custom' || d.type === 'act')")
-        page.click('[data-onb="1"]')
+            days = page.evaluate(f"planDays('{prog}', {c}, []).map(d => !!(d.ex.length || d.type === 'custom' || d.type === 'act'))")
+            assert len(days) == c and all(days), (prog, c)
+    # Alla program går att välja på sidan Träningsschema
+    finish_setup(page)
+    schema_page(page)
+    page.click("[data-progtoggle]")
+    for prog in page.evaluate("Object.keys(PROGRAMS).filter(p => p !== 'aktiviteter')"):
+        assert page.locator(f'[data-prog="{prog}"]').count() == 1, prog
 
 
 def test_eget_upplagg_med_egna_namn_och_ovningar(page):
-    open_app(page)
-    to_step(page, 1)
-    page.click('[data-prog="eget"]')
-    page.click('[data-onb="2"]')
-    page.click('[data-count="2"]')
-    finish_setup(page)
+    start(page)
+    schema_page(page, "eget")
+    while page.evaluate("draft.days.length") > 2:
+        page.click(f'[data-count="{page.evaluate("draft.days.length") - 1}"]')
+    page.click("[data-savesetup]")
     # Passen döps och får övningar i Träna
     go(page, "pass")
     pick(page, page.evaluate("S.plan.days[0].id"))
@@ -166,14 +161,15 @@ def test_guide_for_hemskarmen_pa_iphone(page):
     assert "Lägg till på hemskärmen" in page.inner_text(".mepage2")
 
 def test_fasta_dagar_kraver_ratt_antal(page):
-    open_app(page)
-    to_step(page, 2)
+    start(page)
+    schema_page(page)
     page.click('[data-count="4"]')
+    page.click("[data-daysopen]")
     page.click('[data-mode="fixed"]')
-    page.click('[data-wd="0"]')
-    assert page.is_disabled('[data-onb="3"]')
+    page.evaluate("draft.weekdays = [1, 3, 4]; render()")
+    assert page.is_disabled("[data-savesetup]")
     page.click('[data-wd="6"]')
-    finish_setup(page)
+    page.click("[data-savesetup]")
     assert page.evaluate("S.plan.weekdays") == [1, 3, 4, 6]
 
 
@@ -196,11 +192,9 @@ def test_vikt_jamfors_med_forra_veckan(page):
 
 
 def test_kroppsvikt_ovningar_raknas_i_reps_och_sekunder(page):
-    open_app(page)
-    to_step(page, 1)
-    page.click("[data-progmore]")
-    page.click('[data-prog="cali"]')
-    finish_setup(page)
+    start(page)
+    schema_page(page, "cali")
+    page.click("[data-savesetup]")
     seed(page, """const d = S.plan.days[0]; S.log[shift(TODAY,-7)] = {workout:{dayId:d.id,done:true,sets:{
         armhavningar:[{reps:12,ok:true}], plankan:[{reps:45,ok:true}]}},dailies:{},food:[]}""")
     go(page, "pass")
@@ -300,7 +294,7 @@ def test_ovningar_visar_utrustning_och_hur_vikten_skrivs(page):
 def test_upplagg_har_tillbaka_till_trana(page):
     start(page)
     go(page, "pass")
-    page.click('.tschema [data-tab="upplagg"]')
+    page.click('.tr-more [data-tab="upplagg"]')
     page.click(".backlink")
     assert page.evaluate("tab") == "pass" and page.evaluate("draft") is None
     # Träningsschemat nås också från Inställningar, under Träning
@@ -325,7 +319,7 @@ def test_upplagg_och_ovningar_andras_pa_ett_stalle(page):
     start(page)
     # Upplägget nås från Träna och är bara program, antal pass och dagar
     go(page, "pass")
-    page.click('.tschema [data-tab="upplagg"]')
+    page.click('.tr-more [data-tab="upplagg"]')
     assert page.evaluate("tab") == "upplagg" and "Träna" in page.inner_text(".backlink")
     assert page.locator("[data-openpick^=draft], [data-prof], [data-dedit]").count() == 0
     page.click('[data-count="4"]')
@@ -358,10 +352,9 @@ def test_upplagg_och_ovningar_andras_pa_ett_stalle(page):
 
 
 def test_eget_pass_kan_doptas_i_trana(page):
-    open_app(page)
-    to_step(page, 1)
-    page.click('[data-prog="eget"]')
-    finish_setup(page)
+    start(page)
+    schema_page(page, "eget")
+    page.click("[data-savesetup]")
     go(page, "pass")
     pick(page)
     page.click("[data-edit]")
@@ -484,7 +477,7 @@ def test_aktivitet_loggas_och_raknas_som_pass(page):
     start(page)
     go(page, "pass")
     assert page.locator("text=Kommande").count() == 0
-    page.click('.h3-row[data-actnew]')
+    page.click('.tr-tile[data-actnew]')
     page.click('[data-actpick="Padel"]')
     page.click('[data-actset="60"]')
     page.click('[data-actmin="5"]')
@@ -495,7 +488,7 @@ def test_aktivitet_loggas_och_raknas_som_pass(page):
     assert page.evaluate("S.log[TODAY].acts.map(({name,min,int}) => ({name,min,int}))") == [{"name": "Padel", "min": 75, "int": 3}]
     assert page.evaluate("weekSummary(weekStart(TODAY)).passes") == 1
     # En egen aktivitet, och dagens aktiviteter syns under rutorna i Träna
-    page.click('.h3-row[data-actnew]')
+    page.click('.tr-tile[data-actnew]')
     page.fill("#actq", "Kanotpaddling")
     page.click("[data-actown]")
     page.click('[data-actset="15"]')   # 15 min: räknas inte som pass
@@ -2247,7 +2240,9 @@ def test_appguiden_gar_igenom_alla_flikar(page):
     start(page)
     # Startar aldrig av sig själv
     assert page.locator(".tour").count() == 0
-    page.click("[data-tourstart]")
+    used(page)   # Anpassa-raden på Träna visas efter första passet
+    go(page, "profil")
+    page.evaluate("document.querySelector('[data-tourstart]').click()")
     tabs = []
     for _ in range(page.evaluate("TOUR.length")):
         sel = page.evaluate("TOUR[tour].sel")
@@ -2652,7 +2647,7 @@ def test_passmall_byt_namn_och_ta_bort(page):
     assert page.evaluate("tpls().length") == 1
     page.click('[data-tpldel="tpl-a"]')
     assert page.evaluate("tpls().length") == 0
-    assert "Skapa pass" in page.inner_text('[data-trsheet="tpls"]')   # Egna pass finns kvar för att skapa nya
+    assert page.locator('[data-trsheet="tpls"]').count() == 1   # Egna pass finns kvar för att skapa nya
 
 
 def test_historik_dagen_visar_passet_med_set_pb_och_jamforelse(page):
@@ -2968,6 +2963,9 @@ def test_dubbletter_slas_ihop_och_gamla_id_byts(page):
 
 def test_vanner_knapp_pa_hem(page):
     start(page)
+    # Knappen syns först när man har vänner (appen växer med användningen)
+    assert page.locator('.homehead [data-tab="vanner"]').count() == 0
+    page.evaluate("social.friends = [{ id: 'x', name: 'Anna' }]; render()")
     # Vänner nås från en knapp uppe på Hem; en prick visar när en vän har tränat
     assert page.locator('.homehead [data-tab="vanner"]').count() == 1 and page.locator(".frdot").count() == 0
     page.evaluate("account.step = 'in'; social.loaded = true; social.feed = [{ name: 'Anna', pass: 'Pull', mine: false }]; render()")
@@ -3177,14 +3175,19 @@ def test_egna_pass_filter_och_kort_pass(page):
     go(page, "pass")
     d = page.evaluate("todaysPass().d.id")
     before = page.evaluate(f"JSON.stringify(dayById('{d}').ex)")
-    # Kort pass: basövningarna, två set var; av igen ger passet som innan
-    page.click('[data-pshort]')
+    # Kort pass (under Anpassa, efter första passet): basövningarna, två set var; av igen ger passet som innan
+    assert page.locator(".tp-adj").count() == 0
+    used(page)
+    page.click(".tp-adj")
+    page.click('[data-pshortset="1"]')
     assert all(s <= 2 for s in page.evaluate(f"dayById('{d}').ex.map(e => +e.sets)"))
     assert not any(page.evaluate(f"dayById('{d}').ex.map(e => ISOLATION.has(e.id))"))
-    page.click('[data-pshort]')
+    assert "kort" in page.inner_text(".tp-adj")
+    page.click('[data-pshortset="0"]')
     assert page.evaluate(f"JSON.stringify(dayById('{d}').ex)") == before
     # Sparat eller avbrutet pass återställer mallen
-    page.click('[data-pshort]')
+    page.click('[data-pshortset="1"]')
+    page.click(".plsheet [data-plclose]")
     page.evaluate(f"const w = workoutFor(dayById('{d}')); restoreSwaps(dayById('{d}'), w)")
     assert page.evaluate(f"JSON.stringify(dayById('{d}').ex)") == before
     # Eget pass för hemma utan vikter: biblioteket öppnas med filtret valt

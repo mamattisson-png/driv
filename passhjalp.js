@@ -66,7 +66,7 @@ function phDays(a, prog) {
 }
 
 function phView() {
-  const qs = phQs(), n = qs.length, back = `<button class="backbtn" ${ph.step > 0 ? "data-phback" : "data-phclose"}>${icon("left", 18)}${ph.step > 0 ? "Tillbaka" : "Träna"}</button>`;
+  const qs = phQs(), n = qs.length, back = `<button class="backbtn" ${ph.step > 0 ? "data-phback" : "data-phclose"}>${icon("left", 18)}${ph.step > 0 ? "Tillbaka" : "Träningsschema"}</button>`;
   // En jämn stapel i stället för en ruta per fråga: att målfrågan bara finns för gym syns då inte som ett hopp
   const dots = `<div class="ph-bar" aria-hidden="true"><i style="width:${Math.round(100 * Math.min(ph.step + 1, n) / n)}%"></i></div>`;
   if (ph.step < n) {
@@ -98,7 +98,7 @@ document.addEventListener("click", ev => {
   ev.stopImmediatePropagation();
   const ds = t.dataset;
   if (ds.phopen !== undefined) { ph = { step: 0 }; draft = null; if (typeof trSheet !== "undefined") trSheet = null; editing = false; tab = "pass"; }
-  else if (ds.phclose !== undefined) ph = null;
+  else if (ds.phclose !== undefined) { ph = null; setupFrom = "pass"; tab = "upplagg"; }   // Passhjälp öppnas från Träningsschema
   else if (ds.phback !== undefined) { ph.step--; ph.pick = null; }
   else if (ds.phpick) ph.pick = ds.phpick;
   else if (ds.phkinds !== undefined) { draft.helpKinds = true; render(); return; }
