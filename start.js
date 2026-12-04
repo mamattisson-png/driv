@@ -35,12 +35,8 @@ function welcomeView() {
       ${pt("check", "Bygg dina vanor", "Dailys är små saker du vill göra varje dag, som plankan eller vitaminerna.")}
       ${pt("vanner", "Peppa varandra", "Se när vännerna har tränat och peppa dem med ett tryck.")}</div>
     <p class="wwhy">Varför Driv? <em>Det är enkelt.</em></p>
-    <div class="welcome-cta">${sbEnabled && account.step !== "in"
-      ? `<button class="primary wide bigbtn" data-welcomelogin="create">Skapa konto</button>
-      <button class="wide bigbtn" data-welcomelogin="login">Logga in</button>
-      <button class="link wnoacct" data-onb="1">Fortsätt utan konto</button>`
-      : `<button class="primary wide bigbtn" data-onb="1">Kom igång</button>`}
-      <span class="muted small">Tar ungefär en minut. Allt går att ändra sen.</span></div></div>`;
+    <div class="welcome-cta"><button class="primary wide bigbtn" data-peek>Kom igång</button>
+      ${account.step === "in" ? "" : `<span class="muted small wlogin">Har du redan ett konto? <button class="link" data-welcomelogin="login">Logga in</button></span>`}</div></div>`;
 }
 
 // Googles "G" på inloggningsknappen (enligt Googles riktlinjer för inloggningsknappar)

@@ -1287,8 +1287,9 @@ const VIEWS = {
       <div class="muted h3-date">${date}</div><h1 class="h3-greet">${greeting}</h1>
       ${usedPasses() ? streakStrip() + onceTip("svit", "Din veckosvit", "Siffran vid flamman visar hur många veckor i rad du har klarat.") : ""}${pz && !done && !started ? pauseCard("h3") : ""}
       ${typeof monthCard === "function" ? monthCard() : ""}
-      ${typeof friendsNudge === "function" ? friendsNudge() : ""}${accountNudge()}${installNudge()}
+      ${typeof friendsNudge === "function" ? friendsNudge() : ""}${todoOn() ? "" : accountNudge()}${installNudge()}
       ${homeCards}
+      ${todoCard()}
 </div>${typeof placeSheet === "function" ? placeSheet() : ""}`;
   },
 
@@ -2103,6 +2104,7 @@ function saveSetup() {
   // Har man hoppat över kalorimålet påminner Kost om att ställa in det
   if (!S.setupDone && S.profileSet !== true) S.profileSet = false;
   if (!S.setupDone) S.tourAsked = false;   // nya användare erbjuds rundturen på Hem
+  else if (S.todo) S.todo.schema = true;   // Kom igång-listan: schemat är valt
   S.setupDone = true;
   draft = null;
   // Ändrat upplägg: tillbaka dit man kom ifrån (Träna, Profil eller Hem)
