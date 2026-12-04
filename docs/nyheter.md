@@ -8,6 +8,10 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 
 ## Nästa version
 
+## Version 0.13 · 5 december 2026
+
+- Pågående pass, vilan och menyn är en och samma ruta längst ner. Därifrån fortsätter du passet med ett tryck.
+
 ## Version 0.12 · 4 december 2026
 
 - Kom igång tar dig rakt in i appen. Det du kan ställa in finns som en lista på Hem.

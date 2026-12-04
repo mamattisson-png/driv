@@ -661,6 +661,10 @@
   .testpill { position: fixed; z-index: 61; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
     display: flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 12px; border-radius: 16px; border: 0;
     background: var(--accent-strong); color: var(--on-accent); font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+  /* Vilotimern ligger där knappen annars sitter: knappen flyttas upp ovanför den */
+  body:has(.rest) .testpill { bottom: calc(env(safe-area-inset-bottom, 0px) + 96px + var(--rest-h, 72px)); }
+  body:has(.focusbar) .testpill { bottom: calc(env(safe-area-inset-bottom, 0px) + 96px + var(--live-h)); }
+  body:has(.focusbar):has(.rest) .testpill { bottom: calc(env(safe-area-inset-bottom, 0px) + 96px + var(--live-h) + var(--rest-h, 72px)); }
   .testmenu { position: fixed; z-index: 61; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 136px);
     width: min(280px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px;
     background: var(--card); border: 1px solid var(--accent); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
@@ -1936,7 +1940,24 @@ button.h3-card.h3-head { background: var(--card); padding: 12px 14px; }
 /* Pågående pass i bakgrunden: en rad överst som tar en tillbaka, och en prick på fliken Träna */
 .focusbar { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 14px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text); text-align: left; font-size: 14px; }
 .focusbar b { font-weight: 700; }
-.gear ~ .focusbar { width: calc(100% - 60px); }   /* plats åt kugghjulet uppe till höger */
+/* Pågående pass, vilan och menyn är en enda ruta nertill: passet överst, vilan i mitten och flikarna längst ner.
+   Raderna ligger fast direkt ovanför menyn med samma bredd, och bara den översta har rundade hörn. */
+:root { --live-h: 52px; }
+.focusbar, body.resting:not(.infocus):not(:has(.overlay)) .rest {
+  position: fixed; z-index: 6; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  max-width: 616px; width: auto; margin: 0 auto; background: var(--nav-bg); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 24px 24px 0 0; box-shadow: none; }
+.focusbar { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); height: var(--live-h); padding: 0 18px; }
+body.resting:not(.infocus):not(:has(.overlay)) .rest { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); overflow: hidden; padding-left: 16px; padding-right: 16px; }
+body.resting:not(.infocus):not(:has(.overlay)) .focusbar { bottom: calc(88px + var(--rest-h, 72px) + env(safe-area-inset-bottom, 0px)); }
+body.resting:not(.infocus):not(:has(.overlay)):has(.focusbar) .rest { border-radius: 0; border-top: 0; }
+body:has(.focusbar) nav, body.resting:not(.infocus):not(:has(.overlay)) nav { border-top-left-radius: 0; border-top-right-radius: 0; border-top-color: transparent; }
+/* Innehållet slutar ovanför hela rutan */
+body:has(.focusbar) { padding-bottom: calc(116px + var(--live-h) + env(safe-area-inset-bottom, 0px)); }
+body.resting:has(.focusbar) { padding-bottom: calc(116px + var(--live-h) + var(--rest-h, 72px) + env(safe-area-inset-bottom, 0px)); }
+body:has(.focusbar) .kadd, body:has(.focusbar) .pagefoot { bottom: calc(88px + var(--live-h) + env(safe-area-inset-bottom, 0px)); }
+body.resting:not(.infocus):has(.focusbar) .pagefoot { bottom: calc(88px + var(--live-h) + var(--rest-h, 72px) + env(safe-area-inset-bottom, 0px)); }
+body.resting:has(.pagefoot):has(.focusbar) { padding-bottom: calc(116px + var(--live-h) + env(safe-area-inset-bottom, 0px) + var(--rest-h, 72px)); }
 .focusbar .ftimer { font-variant-numeric: tabular-nums; }
 .focusbar .fbgo { display: inline-flex; align-items: center; gap: 2px; color: var(--accent-text); font-weight: 700; flex: none; }
 .focusbar .fbdot, #nav .navdot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-strong); flex: none; animation: fbpulse 1.6s ease-in-out infinite; }

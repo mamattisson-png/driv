@@ -173,6 +173,7 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 170 | Anpassa dagens pass samlar Kort pass och plats i en rad och ett ark | Träna | Hög | Klar | Alla |
 | 171 | Sidan Ditt mål: mål, kalorimål och värden på ett ställe; Inställningar har en rad dit | Kost | Hög | Klar | Alla |
 | 172 | Enklare Träna (utan schemaruta och förklaringstexter, Mer som fyra rutor), tydligare välkomsttexter och schema (När det passar, Fasta veckodagar, Passen i ordning) | Design | Medel | Klar | Alla |
+| 173 | Pågående pass, vilotimern och menyn i en ruta nertill; Test-knappen i testläget hamnar inte över vilotimern | Träna | Medel | Klar | Alla |
 
 ## Detaljer och acceptanskriterier
 
