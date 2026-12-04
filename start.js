@@ -127,9 +127,9 @@ function onbKinds() {
   const k = draftKind();
   const opt = (id, ic, cls, title, sub) => `<button class="onbkind ${k === id ? "on" : ""}" data-onbkind="${id}" role="radio" aria-checked="${k === id}">
     <span class="okic ${cls}">${icon(ic, 22)}</span><span class="grow"><b>${title}</b><small>${sub}</small></span><span class="okrad" aria-hidden="true"></span></button>`;
-  return `<div class="onbkinds" role="radiogroup" aria-label="Hur vill du träna?">${opt("gym", "trana", "g", "Gym", "Färdiga program med övningar, set och vikter")}
-    ${opt("motion", "aktivitet", "m", "Motion", "Promenad, löpning, yoga, cykling … med tid och mål")}
-    ${opt("both", "plus", "b", "Båda", "Ett gymprogram och motion samma vecka")}
+  return `<div class="onbkinds" role="radiogroup" aria-label="Hur vill du träna?">${opt("gym", "trana", "g", "Gym", "Färdiga program med övningar och vikter")}
+    ${opt("motion", "aktivitet", "m", "Motion", "Promenad, löpning, yoga, cykling …")}
+    ${opt("both", "plus", "b", "Båda", "Gym och motion i samma vecka")}
     ${opt("free", "edit", "b", "Inget schema", "Logga det du gör, när du gör det")}</div>`;
 }
 function setDraftKind(kind) {
@@ -178,21 +178,24 @@ function onbView() {
   ensureDraft();
   const pr = PROGRAMS[draft.program], n = draft.count;
   if (onb === 1) return `${stepTop(1, 'data-onb="0"', "Tillbaka")}${accountNote()}
-    <h1>Hur vill du träna?</h1><div class="muted lead">Du kan blanda och ändra när du vill.</div>
+    <h1>Hur vill du träna?</h1><div class="muted lead">Du kan ändra det sen.</div>
     ${onbKinds()}
-    ${draftKind() === "motion" || draft.free ? "" : `<div class="klabel sechead">Välj gymprogram</div><div class="muted small" style="margin:-4px 4px 8px">Övningarna är redan ifyllda.</div>${progTiles(draft.program, true, true)}${progTilesOwn(draft.program)}`}
     <div class="stepcta"><button class="primary wide bigbtn" data-onb="2">Nästa</button></div>`;
-  if (onb === 2 && draft.free) return `${stepTop(2, 'data-onb="1"', "Program")}
+  if (onb === 2 && draft.free) return `${stepTop(2, 'data-onb="1"', "Tillbaka")}
     <h1>Hur ofta?</h1><div class="muted lead">Hur många gånger i veckan vill du träna? Allt du loggar räknas: ${draft.motionOnly ? "promenad, löpning, padel …" : "gympass, löpning, padel …"}</div>
     ${draft.motionOnly ? `<div class="klabel sechead">Upplägg</div>${motionPlan()}` : ""}
     <div class="klabel sechead">Träna i veckan</div>
     <div class="seg count">${[1, 2, 3, 4, 5, 6, 7].map(c => `<button data-count="${c}" class="${n === c ? "on" : ""}" aria-pressed="${n === c}">${c}</button>`).join("")}</div>
     <div class="muted small daysnote">Du kan välja ett schema när som helst under Träningsschema.</div>
     <div class="stepcta"><button class="primary wide bigbtn" data-onb="3">Nästa</button></div>`;
-  if (onb === 2) return `${stepTop(2, 'data-onb="1"', "Program")}
+  if (onb === 2) return `${stepTop(2, 'data-onb="1"', "Tillbaka")}
     <h1>Hur ofta?</h1><div class="muted lead">${draftKind() === "motion" ? "Hur många gånger i veckan vill du röra på dig? Vad och hur länge ändrar du sen under Träningsschema."
-      : draft.program === "eget" ? "Hur många pass vill du ha i veckan?" : `${pr.name} är gjort för ${pr.best} pass i veckan.${draftKind() === "both" ? " Motionspassen kommer utöver dem." : ""}`}</div>
-    ${draftKind() === "motion" ? `<div class="klabel sechead">Upplägg</div>${motionPlan()}` : ""}
+      : `Vi har valt ett program åt dig. Byt om du vill.${draftKind() === "both" ? " Motionspassen kommer utöver gympassen." : ""}`}</div>
+    ${draftKind() === "motion" ? `<div class="klabel sechead">Upplägg</div>${motionPlan()}` : `<div class="klabel sechead">Program</div>
+      <section class="card progcard" aria-label="Ditt program">
+        <span class="grow col"><b class="progname">${esc(pr.name)}</b><span class="muted small">${esc(pr.info || "Döp passen och välj övningar själv")}</span></span>
+        <button class="linkbtn2" data-progtoggle aria-expanded="${progOpen}">${progOpen ? "Stäng" : "Byt"}${icon(progOpen ? "up" : "down", 14)}</button></section>
+      ${progOpen ? `<div class="progpick">${progTiles(draft.program, true)}${progTilesOwn(draft.program)}</div>` : ""}`}
     <div class="klabel sechead">${draftKind() === "motion" ? "Motionspass i veckan" : draftKind() === "both" ? "Gympass i veckan" : "Pass i veckan"}</div>
     <div class="seg count">${counts(draft.program).map(c => `<button data-count="${c}" class="${n === c ? "on" : ""}" aria-pressed="${n === c}">${c}</button>`).join("")}</div>
     <div class="muted small daysnote">Passen blir: <b class="strong">${draft.days.map(d => esc(d.name)).join(", ")}</b>${pr.fit.includes(n) ? "" : `. ${pr.name} är gjort för ${pr.best} pass, så passen har anpassats`}${n === 7 ? ". Sju pass i veckan kräver bra återhämtning" : ""}</div>
