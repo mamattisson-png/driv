@@ -1074,7 +1074,7 @@ def test_logga_in_fran_startsidan(page):
     # Ny enhet: tom webbläsare och utloggad, startsidan visas
     page.evaluate("localStorage.clear(); sessionStorage.removeItem('sess')")
     page.reload()
-    assert page.locator('.welcome [data-onb="1"]').count() == 1
+    assert page.locator('.welcome [data-peek]').count() == 1
     page.click('[data-welcomelogin="login"]')
     assert "Logga in" in page.inner_text(".login h1")
     assert "bara för att logga in" in page.inner_text(".login")
@@ -2275,32 +2275,41 @@ def test_nollstall_allt_borjar_pa_valkomstsidan(page):
     page.click("[data-reset]")
     page.click("[data-reset]")
     assert page.evaluate("[tab, onb, S.setupDone]") == ["upplagg", 0, False]
-    assert page.locator('[data-onb="1"]').count() == 1 and "Hur vill du träna" not in page.inner_text("#app")
+    assert page.locator('[data-peek]').count() == 1 and "Hur vill du träna" not in page.inner_text("#app")
     assert page.locator("[data-welcomelogin]").count() == 0
-    page.click('[data-onb="1"]')
-    assert "Hur vill du träna" in page.inner_text("#app")
+    page.click('[data-peek]')
+    assert page.evaluate("[tab, S.setupDone]") == ["idag", True]
 
 
-def test_valkomstsidan_tre_vagar_in_och_rundtur(page):
+def test_valkomstsidan_kom_igang_och_logga_in(page):
     page.context.route("**/config.js", lambda r: r.fulfill(
         body='window.DRIV_CONFIG = { supabaseUrl: "https://exempel.supabase.co", supabaseAnonKey: "nyckel" };',
         content_type="application/javascript"))
     open_app(page, SUPABASE_MOCK)
     assert "Varför Driv? Det är enkelt." in page.inner_text(".welcome")
-    # Skapa konto och Logga in går till samma kodinloggning med olika rubrik
-    page.click('[data-welcomelogin="create"]')
-    assert "Skapa konto" in page.inner_text(".login h1")
-    page.click('.login [data-welcomelogin="login"]')
+    # Har man ett konto loggar man in direkt; Skapa konto nås från inloggningen
+    page.click('[data-welcomelogin="login"]')
     assert "Logga in" in page.inner_text(".login h1")
+    page.click('.login [data-welcomelogin="create"]')
+    assert "Skapa konto" in page.inner_text(".login h1")
     page.click('.login .backbtn')
-    # Utan konto: ingen varning i starten (Hem påminner om att spara loggarna senare)
-    page.click(".wnoacct")
-    assert "Du kör utan konto" not in page.inner_text("#app")
-    finish_setup(page)
-    # Rundturen erbjuds en gång på Hem
-    assert page.locator(".tour-offer").count() == 1
-    page.click("[data-tourskip]")
-    assert page.locator(".tour-offer").count() == 0 and page.evaluate("S.tourAsked") is True
+    # Kom igång: rakt in på Hem utan frågor, med Kom igång-listan och utan rundtur
+    finish_setup(page, todo=True)
+    assert page.evaluate("[tab, S.plan.program, S.plan.days.length]") == ["idag", "ppl", 3]
+    assert page.locator(".tour-offer").count() == 0
+    todo = page.inner_text(".todo")
+    assert "Välj hur du vill träna" in todo and "Ställ in ditt mål" in todo and "Spara dina framsteg" in todo
+    # Schemat sparat och målet valt bockas av; Dölj tar bort listan
+    page.click('.todo [data-tab="upplagg"]')
+    page.click("[data-savesetup]")
+    go(page, "idag")
+    assert page.locator(".todo-row.ok").count() == 1
+    page.click('.todo [data-tab="varden"]')
+    page.click('[data-goalpick="cut"]')
+    go(page, "idag")
+    assert page.locator(".todo-row.ok").count() == 2
+    page.click("[data-todohide]")
+    assert page.locator(".todo").count() == 0
 
 
 def test_kvinnlig_figur_efter_kon_och_installning(page):

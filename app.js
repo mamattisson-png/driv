@@ -1180,7 +1180,6 @@ const VIEWS = {
   upplagg() {
     if (S.setupDone) return upplaggView();
     if (welcomeLogin && sbEnabled && account.step !== "in") return loginView();
-    if (account.step === "in" && !onb && !welcomeAgain) onb = 1;
     return onb ? onbView() : welcomeView();
   },
 

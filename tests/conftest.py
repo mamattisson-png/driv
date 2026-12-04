@@ -69,18 +69,17 @@ def open_app(page, init_script=None):
     return page
 
 
-def finish_setup(page):
-    """Går igenom starten med de val som står: Kom igång, tre steg och Klart."""
-    for step in ("1", "2", "3"):
-        if page.locator(f'[data-onb="{step}"]').count():
-            page.click(f'[data-onb="{step}"]')
-    page.click("[data-savesetup]")
+def finish_setup(page, todo=False):
+    """Kom igång: rakt in i appen med förvalt schema. Kom igång-listan på Hem döljs om inte todo=True."""
+    page.click("[data-peek]")
+    if not todo:
+        page.evaluate("S.todo.hidden = true; save(); render()")
 
 
 def to_step(page, n):
-    """Från välkomstsidan till ett steg i starten (1 program, 2 pass och dagar, 3 mål)."""
-    for step in range(1, n + 1):
-        page.click(f'[data-onb="{step}"]')
+    """Stegen i den tidigare starten (1 hur, 2 pass och dagar, 3 mål). De nås inte längre från välkomstsidan,
+    men vyn finns kvar och testas direkt."""
+    page.evaluate(f"onb = {n}; render()")
 
 
 def start(page, init_script=None, dailys=True):

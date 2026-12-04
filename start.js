@@ -35,8 +35,9 @@ function welcomeView() {
       ${pt("check", "Bygg dina vanor", "Dailys är små saker du vill göra varje dag, som plankan eller vitaminerna.")}
       ${pt("vanner", "Peppa varandra", "Se när vännerna har tränat och peppa dem med ett tryck.")}</div>
     <p class="wwhy">Varför Driv? <em>Det är enkelt.</em></p>
+    ${accountNote()}
     <div class="welcome-cta"><button class="primary wide bigbtn" data-peek>Kom igång</button>
-      ${account.step === "in" ? "" : `<span class="muted small wlogin">Har du redan ett konto? <button class="link" data-welcomelogin="login">Logga in</button></span>`}</div></div>`;
+      ${account.step === "in" || !sbEnabled ? "" : `<span class="muted small wlogin">Har du redan ett konto? <button class="link" data-welcomelogin="login">Logga in</button></span>`}</div></div>`;
 }
 
 // Googles "G" på inloggningsknappen (enligt Googles riktlinjer för inloggningsknappar)
@@ -86,7 +87,7 @@ function loginView() {
 // Inloggad men utan sparat upplägg: ett besked överst i stegen
 function accountNote() {
   if (account.step !== "in") return "";   // utan konto: ingen varning i starten, Hem påminner om att spara loggarna senare
-  return `<div class="card note-card"><b>Inloggad som ${esc(account.email)}.</b> <span class="muted">${cloud.status === "cloud" ? "Kontot har inget sparat upplägg än. Välj ett här, så sparas det på kontot."
+  return `<div class="card note-card"><b>Inloggad som ${esc(account.email)}.</b> <span class="muted">${cloud.status === "cloud" ? "Kontot har inget sparat upplägg än. Tryck på Kom igång, så sparas det på kontot."
     : cloud.status === "error" ? "Kunde inte hämta från kontot. Ladda om sidan." : "Hämtar från kontot…"}</span></div>`;
 }
 

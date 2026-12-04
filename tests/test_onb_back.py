@@ -1,12 +1,12 @@
-"""Tillbaka från första steget leder till välkomstsidan, även inloggad utan sparat schema."""
+"""Inloggad utan sparat schema: välkomstsidan visar kontot, och Kom igång tar en in i appen."""
 from conftest import open_app
 
 
-def test_back_from_step_one_shows_welcome_when_logged_in(page):
+def test_inloggad_utan_schema_ser_valkomstsidan(page):
     open_app(page)
-    page.evaluate("account.step = 'in'; account.email = 'test@example.com'; onb = 0; tab = 'upplagg'; S.setupDone = false; render()")
-    assert page.locator('[data-onb="0"]').count() == 1
-    page.click('[data-onb="0"]')
+    # Inloggad utan sparat schema: välkomstsidan med beskedet om kontot, och Kom igång tar en in
+    page.evaluate("account.step = 'in'; account.email = 'test@example.com'; cloud.status = 'cloud'; onb = 0; tab = 'upplagg'; S.setupDone = false; render()")
     assert page.locator('.welcome').count() == 1
-    page.click('[data-onb="1"]')
-    assert page.locator('[data-onb="2"]').count() == 1
+    assert "Inloggad som test@example.com" in page.inner_text(".welcome")
+    page.click('[data-peek]')
+    assert page.evaluate("[tab, S.setupDone]") == ["idag", True]
