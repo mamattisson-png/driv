@@ -30,10 +30,10 @@ function welcomeView() {
   return `<div class="welcome">
     <div class="welcome-glow" aria-hidden="true"></div>
     ${brandBig()}
-    <div class="wpoints">${pt("trana", "Träna efter ett schema", "Passen, vikterna och vad som är nästa")}
-      ${pt("kost", "Håll koll på maten", "Ett kalorimål som passar dig")}
-      ${pt("check", "Bygg dina vanor", "Dailys: små saker att bocka av varje dag")}
-      ${pt("vanner", "Peppa varandra", "Se när vännerna har tränat")}</div>
+    <div class="wpoints">${pt("trana", "Träna efter ett schema", "Ett färdigt veckoschema. Driv minns dina vikter och visar nästa pass.")}
+      ${pt("kost", "Håll koll på maten", "Skanna eller sök det du äter och se hur mycket som är kvar av dagens mål.")}
+      ${pt("check", "Bygg dina vanor", "Dailys är små saker du vill göra varje dag, som plankan eller vitaminerna.")}
+      ${pt("vanner", "Peppa varandra", "Se när vännerna har tränat och peppa dem med ett tryck.")}</div>
     <p class="wwhy">Varför Driv? <em>Det är enkelt.</em></p>
     <div class="welcome-cta">${sbEnabled && account.step !== "in"
       ? `<button class="primary wide bigbtn" data-welcomelogin="create">Skapa konto</button>
