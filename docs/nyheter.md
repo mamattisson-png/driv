@@ -8,6 +8,15 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 
 ## Nästa version
 
+## Version 0.12 · 4 december 2026
+
+- Kom igång tar dig rakt in i appen. Det du kan ställa in finns som en lista på Hem.
+- Har du redan ett konto loggar du in direkt från första sidan.
+- Hem visar mer efter hand: veckosviten efter ditt första pass, dailys när du har lagt till några och vänner när du har vänner.
+- Anpassa dagens pass: välj plats och kort pass på ett ställe.
+- Ny sida Ditt mål: välj gå ner, behålla eller bygga och se kalorimålet direkt. Du hittar den under Inställningar.
+- Träna är enklare, och schemat har tydligare val för dagar och ordningen på passen.
+
 ## Version 0.11 · 2 december 2026
 
 - Nya användare väljer själva sina dailys, med ett förslag att börja med.

@@ -8,8 +8,8 @@
 const day0 = () => (todaysPass().d || S.plan.days[0]).id;
 // Bara det som är svårt att upptäcka själv, i så få steg som möjligt. Flikarna förklarar sig själva.
 const TOUR_ALL = [
-  { tab: "pass", sel: ".pl-bar", title: "Anpassa dagens pass",
-    text: "Tränar du hemma eller på jobbet? Byt plats här, så byts övningarna som inte går. Kort pass tar bara basövningarna. Allt gäller bara idag." },
+  { tab: "pass", sel: ".tp-adj", title: "Anpassa dagens pass",
+    text: "Tränar du hemma eller har ont om tid? Tryck på Anpassa och välj plats eller kort pass. Övningarna som inte går byts, och allt gäller bara idag." },
   { tab: "pass", prep: () => startFocus(day0()), sel: "[data-fmore]", title: "Under passet",
     text: "Under ⋯ byter du övning, lägger till uppvärmning eller kör övningar som superset." },
   { tab: "kost", prep: () => openMealEditor(0), sel: "#fname", title: "Logga mat",
