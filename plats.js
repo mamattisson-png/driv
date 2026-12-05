@@ -17,6 +17,9 @@ let placeAsk = null;      // plats som saknar utrustning och frågas om i arket
 let placesPage = false;   // Träna → Platser
 let placeEdit = null;     // platsen som redigeras (id eller "ny")
 let placeDraft = null;
+let startOpen = false;    // arket öppnades av Starta: tid, plats eller eget pass väljs innan passet börjar
+let startPick = null;     // valt eget pass i startarket
+let startDirect = false;  // startknappen i arket: passet startas som det valts
 
 const places = () => S.places || (S.places = JSON.parse(JSON.stringify(PLACE_DEFAULT)));
 const placeById = id => places().find(p => p.id === id);
@@ -82,10 +85,11 @@ function choosePlace(d, id) {
 // Före start: en ihågkommen plats anpassar dagens pass, och en plats med eget pass startar det i stället.
 // Bara för passet som är på tur idag (inte egna pass eller äldre dagar).
 function placeBeforeStart(id) {
-  const d = dayById(id), p = curPlace();
+  const direct = startDirect, d = dayById(id), p = curPlace();
+  startDirect = false;   // startarket: passet som valdes där startas, platsen anpassar det fortfarande
   if (!d || !S.plan.days.includes(d) || editDate) return id;
   const t = placePass(p);
-  if (t) return t.id;
+  if (t) return direct ? id : t.id;
   const w = workoutOn(logDate(), d.id);
   if (!placeAll(p) && !(w && w.place === p.id) && !(w && Object.keys(w.sets || {}).length)) {
     const ww = workoutFor(d); ww.place = p.id; planDay(d, !!ww.short);
@@ -125,7 +129,7 @@ function adjustSummary(d) {
 const adjustLine = (d, cls = "") => `<button class="h3-place ${cls}" data-plopen="${d.id}">${icon(curPlace().ic || "hem", 14)}<span>${adjustSummary(d)}</span><span class="h3-place-byt">Anpassa</span></button>`;
 function placeHomeLine(d) {
   const w = workoutOn(logDate(), d.id);
-  return placesUsed() || (w && w.short) ? adjustLine(d) : "";
+  return "";   // tid och plats väljs när passet startas
 }
 function placeSheet() {
   const d = placeOpen && dayById(placeOpen);
@@ -143,16 +147,24 @@ function placeSheet() {
   const w = workoutOn(logDate(), d.id), short = !!(w && w.short), sets = d.ex.reduce((a, e) => { const o = ((w && w.psets) || []).find(s => s.id === e.id); return a + (+(o ? o.sets : e.sets) || 0); }, 0)
     + ((w && w.premoved) || []).reduce((a, r) => a + (+r.entry.sets || 0), 0);
   const opt = (on, attrs, title, sub) => `<button class="pl-opt ${on ? "on" : ""}" ${attrs} aria-pressed="${on}"><span class="grow"><b>${title}</b><small>${sub}</small></span>${on ? icon("check", 18) : ""}</button>`;
-  return `<div class="overlay" data-plclose><div class="sheet plsheet" role="dialog" aria-label="Anpassa dagens pass">
-    <div class="row between"><h2>Anpassa ${esc(d.name)}</h2><button class="small ghost iconbtn" data-plclose aria-label="Stäng">${icon("close", 18)}</button></div>
-    ${ask ? "" : `<div class="klabel up-kl">Tid</div>
-    <div class="pl-two">${opt(!short, 'data-pshortset="0"', "Hela passet", sets ? `~${Math.max(5, Math.round(sets * 2.5 / 5) * 5)} min` : "Som i schemat")}${opt(short, 'data-pshortset="1"', "Kort pass", "Basövningarna, två set")}</div>
-    <div class="klabel up-kl">Plats</div>`}
-    ${ask ? `<div class="pl-ask"><b>Vad finns på ${esc(ask.name)}?</b>${placeGearChips(placeDraft && placeDraft.gear, "data-plaskgear")}
+  const own = startOpen && typeof tpls === "function" ? tpls().filter(t => !t.hjalp && t.ex.length) : [], pick = startPick && dayById(startPick);
+  const placeList = ask ? `<div class="pl-ask"><b>Vad finns på ${esc(ask.name)}?</b>${placeGearChips(placeDraft && placeDraft.gear, "data-plaskgear")}
       <button class="primary wide" data-plaskdone>Klar</button></div>`
     : places().map(p => `<button class="pl-opt ${p.id === cur.id ? "on" : ""}" data-plpick="${p.id}" aria-pressed="${p.id === cur.id}">
       <span class="pl-ic">${icon(p.ic || "hem", 20)}</span><span class="grow"><b>${esc(p.name)}</b><small>${sub(p)}</small></span>${p.id === cur.id ? icon("check", 18) : ""}</button>`).join("")
-      + `<button class="linkbtn2 pl-edit" data-plpage>Ändra platser</button>`}</div></div>`;
+      + `<button class="linkbtn2 pl-edit" data-plpage>Ändra platser</button>`;
+  const time = `<div class="klabel up-kl">Tid</div>
+    <div class="pl-two">${opt(!short, 'data-pshortset="0"', "Hela passet", sets ? `~${Math.max(5, Math.round(sets * 2.5 / 5) * 5)} min` : "Som i schemat")}${opt(short, 'data-pshortset="1"', "Kort pass", "Basövningarna, två set")}</div>`;
+  // Startarket: vilket pass (dagens eller ett eget), och för dagens pass tid och plats
+  const body = !startOpen ? `${ask ? "" : time + `<div class="klabel up-kl">Plats</div>`}${placeList}`
+    : `${own.length && !ask ? `<div class="klabel up-kl">Pass</div>${opt(!pick, 'data-stpick=""', esc(d.name), "Dagens pass i schemat")}
+        ${own.map(t => opt(startPick === t.id, `data-stpick="${t.id}"`, esc(t.name), `Eget pass · ${t.ex.length} ${t.ex.length === 1 ? "övning" : "övningar"}`)).join("")}` : ""}
+      ${pick ? "" : `${ask ? "" : time + `<div class="klabel up-kl">Var tränar du?</div>`}${placeList}`}
+      ${ask ? "" : `${own.length ? "" : `<p class="muted small st-hint">Tränar du ibland på ett annat gym, till exempel på jobbet? Gör ett eget pass under Träna → Egna pass, så kan du välja det här.</p>`}
+      <button class="primary wide bigbtn st-go" data-focusstart="${pick ? pick.id : d.id}" data-go>${icon("play", 18)}Starta ${esc(pick ? pick.name : d.name)}</button>`}`;
+  return `<div class="overlay" data-plclose><div class="sheet plsheet ${startOpen ? "stsheet" : ""}" role="dialog" aria-label="${startOpen ? "Starta passet" : "Anpassa dagens pass"}">
+    <div class="row between"><h2>${startOpen ? "Starta" : "Anpassa"} ${esc(pick ? pick.name : d.name)}</h2><button class="small ghost iconbtn" data-plclose aria-label="Stäng">${icon("close", 18)}</button></div>
+    ${body}</div></div>`;
 }
 const placeGearChips = (sel, attr) => `<div class="pl-gearpick">${PLACE_GEAR.map(([k, n]) => {
   const on = Array.isArray(sel) && sel.includes(k);
@@ -161,21 +173,17 @@ const placeGearChips = (sel, attr) => `<div class="pl-gearpick">${PLACE_GEAR.map
 // Träna → Platser: lista och redigering
 function placesView() {
   if (placeEdit) {
-    const p = placeDraft, all = p.gear === "alla", L = typeof tpls === "function" ? tpls().filter(t => !t.hjalp) : [];
+    const p = placeDraft, all = p.gear === "alla";
     return `<div class="plv"><button class="backbtn" data-plback>${icon("left", 18)}Platser</button>
       <input class="up-name" data-plname maxlength="30" value="${esc(p.name)}" placeholder="Namn, till exempel Jobbet" aria-label="Namn">
       <div class="klabel up-kl">Vad finns här?</div>
       <button class="pl-opt ${all ? "on" : ""}" data-plall><span class="grow"><b>Allt</b><small>Passet körs som i schemat</small></span>${all ? icon("check", 18) : ""}</button>
       ${placeGearChips(all ? [] : p.gear, "data-plgear")}
-      <div class="klabel up-kl">Eget pass här</div>
-      <div class="pl-pass">${[["", "Inget, kör dagens pass"], ...L.map(t => [t.id, t.name])].map(([id, n]) =>
-        `<button class="${(p.pass || "") === id ? "on" : ""}" data-plpass="${id}">${esc(n)}</button>`).join("")}</div>
-      ${L.length ? "" : `<p class="muted small">Egna pass skapar du under Träna → Egna pass.</p>`}
       <button class="primary wide bigbtn" data-plsave>Spara</button>
       ${placeEdit !== "ny" && places().length > 1 ? `<button class="ghost wide dangertext" data-pldel>Ta bort platsen</button>` : ""}</div>`;
   }
   return `<div class="plv"><button class="backbtn" data-plback>${icon("left", 18)}Träna</button><h1>Platser</h1>
-    <p class="muted pl-intro">Var du tränar och vad som finns där. Du väljer plats bredvid Kort pass.</p>
+    <p class="muted pl-intro">Var du tränar och vad som finns där. Du väljer plats när du startar ett pass.</p>
     ${places().map(p => { const t = placePass(p);
       return `<button class="card pl-card" data-pledit="${p.id}"><span class="pl-ic">${icon(p.ic || "hem", 20)}</span><span class="grow"><b>${esc(p.name)}</b>
         <small class="muted">${t ? `Kör: ${esc(t.name)}` : placeAll(p) ? "Allt" : "Byter övningar som inte går"}</small>
@@ -190,18 +198,18 @@ document.addEventListener("click", ev => {
   ev.stopImmediatePropagation();
   const ds = t.dataset;
   if (ds.plopen) { placeOpen = ds.plopen; placeAsk = null; }
-  else if (ds.plclose !== undefined) { placeOpen = null; placeAsk = null; }
+  else if (ds.plclose !== undefined) { placeOpen = null; placeAsk = null; startOpen = false; }
   else if (ds.plpick) {
     const p = placeById(ds.plpick), d = dayById(placeOpen);
     if (!Array.isArray(p.gear) && p.gear !== "alla") { placeAsk = p.id; placeDraft = { gear: [] }; }
-    else { choosePlace(d, p.id); placeOpen = null; }
+    else { choosePlace(d, p.id); if (startOpen) startPick = placePass(p) ? placePass(p).id : null; else placeOpen = null; }
   }
   else if (ds.plaskgear) { const g = placeDraft.gear; const i = g.indexOf(ds.plaskgear); if (i >= 0) g.splice(i, 1); else g.push(ds.plaskgear); }
   else if (ds.plaskdone !== undefined) {
     const p = placeById(placeAsk); p.gear = placeDraft.gear.length ? placeDraft.gear.slice() : "alla";
-    choosePlace(dayById(placeOpen), p.id); placeAsk = null; placeOpen = null;
+    choosePlace(dayById(placeOpen), p.id); placeAsk = null; if (!startOpen) placeOpen = null;
   }
-  else if (ds.plpage !== undefined) { placeOpen = null; placesPage = true; placeEdit = null; window.scrollTo(0, 0); }
+  else if (ds.plpage !== undefined) { placeOpen = null; startOpen = false; placesPage = true; placeEdit = null; window.scrollTo(0, 0); }
   else if (ds.plback !== undefined) { if (placeEdit) placeEdit = null; else placesPage = false; window.scrollTo(0, 0); }
   else if (ds.pledit) {
     placeEdit = ds.pledit;
@@ -243,6 +251,30 @@ document.addEventListener("click", ev => {
   render();
 }, true);
 // Byter man flik stängs arket och platssidan
-document.addEventListener("click", ev => { if ((placeOpen || placesPage) && ev.target.closest && ev.target.closest("#nav [data-tab]")) { placeOpen = null; placesPage = false; placeEdit = null; } }, true);
+document.addEventListener("click", ev => { if ((placeOpen || placesPage) && ev.target.closest && ev.target.closest("#nav [data-tab]")) { placeOpen = null; startOpen = false; placesPage = false; placeEdit = null; } }, true);
 // Namnet sparas i utkastet medan man skriver, så att det står kvar när sidan ritas om
 document.addEventListener("input", ev => { if (placeDraft && ev.target.matches && ev.target.matches("[data-plname]")) placeDraft.name = ev.target.value; });
+
+// Starta på dagens pass i schemat öppnar startarket: hela eller kort pass, plats, eller ett eget pass i stället.
+// Lyssnar på window så att det hinner före fokuslägets start (som lyssnar på document).
+// Ett pass som redan är påbörjat, klart eller en motionsdag startar direkt som förut.
+window.addEventListener("click", ev => {
+  const t = ev.target.closest && ev.target.closest("[data-focusstart]");
+  if (!t || window.__directStart) return;   // __directStart: testerna startar passen direkt
+  if (t.dataset.go !== undefined) { startDirect = true; startOpen = false; placeOpen = null; placeAsk = null; return; }
+  const d = dayById(t.dataset.focusstart);
+  if (!d || !S.plan.days.includes(d) || !d.ex.length || editDate || focus || (typeof isActDay === "function" && isActDay(d))) return;
+  const w = workoutOn(logDate(), d.id);
+  if (w && (w.done || w.start || Object.values(w.sets || {}).some(a => a.some(x => x && x.ok)))) return;
+  ev.stopImmediatePropagation(); ev.preventDefault();
+  placeOpen = d.id; placeAsk = null; startOpen = true;
+  const pp = placePass(curPlace()); startPick = pp ? pp.id : null;
+  render();
+}, true);
+document.addEventListener("click", ev => {
+  const t = ev.target.closest && ev.target.closest("[data-stpick]");
+  if (!t) return;
+  ev.stopImmediatePropagation();
+  startPick = t.dataset.stpick || null;
+  render();
+}, true);

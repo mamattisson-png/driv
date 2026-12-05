@@ -17,7 +17,7 @@ def workout(page):
 def test_reps_start_from_visible_default_on_desktop_and_touch(browser,base_url,mobile,direction,expected):
     ctx=browser.new_context(is_mobile=mobile,has_touch=mobile,viewport={'width':390 if mobile else 1200,'height':844})
     ctx.route('**/config.js',lambda r:r.fulfill(body='window.DRIV_CONFIG={};',content_type='application/javascript'))
-    pg=ctx.new_page();pg.base_url=base_url
+    ctx.add_init_script('window.__directStart = true');pg=ctx.new_page();pg.base_url=base_url
     try:
         workout(pg)
         reps=pg.locator('.fset.active [data-f="reps"]')

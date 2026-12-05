@@ -31,7 +31,7 @@ function planDay(d, short) {
 }
 const swappedFrom = () => "";
 function shortBar(d, w) {
-  if (typeof adjustLine === "function") return adjustLine(d, "tp-adj");
+  if (typeof adjustLine === "function") return "";   // tid och plats väljs när passet startas (plats.js)
   const on = !!(w && w.short);
   const place = typeof placeChip === "function" ? placeChip(d) : "";
   return `<div class="pl-bar"><button class="pl-chip pl-short ${on ? "on" : ""}" data-pshort="${d.id}" aria-pressed="${on}">${icon("timer", 14)}Kort pass${on ? " · på" : ""}</button>${place}

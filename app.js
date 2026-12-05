@@ -1274,7 +1274,7 @@ const VIEWS = {
     const dailyCard = n => `<button class="h3-card h3-head ${dailysOk ? "done" : ""}" data-tab="dailys">${no(n, dailysOk)}<span class="grow"><b>${dailysOk ? "Dailys klara" : "Gör dina dailys"}</b>
         <small>${total ? `${completed} av ${total} idag` : "Lägg till det du vill göra varje dag"}</small></span>${icon("right", 18)}</button>`;
     // Under en paus: pausens kort i stället för passet och dailys (de går fortfarande att nå från flikarna)
-    const items = pz && !done && !started ? [[foodCard, foodOk]] : [[passCard, done || !!t.rest || weekDone], [foodCard, foodOk], ...(dailysOn() && hasDailys() ? [[dailyCard, dailysOk]] : [])];
+    const items = pz && !done && !started ? [[foodCard, foodOk]] : [...(schemaChosen() ? [[passCard, done || !!t.rest || weekDone]] : []), [foodCard, foodOk], ...(dailysOn() && hasDailys() ? [[dailyCard, dailysOk]] : [])];
     let nr = 0;
     const homeCards = [...items.filter(x => !x[1]), ...items.filter(x => x[1])].map(([f, ok]) => f(ok ? 0 : ++nr)).join("");
     return `<div class="home3">
@@ -1287,7 +1287,7 @@ const VIEWS = {
       ${usedPasses() ? streakStrip() + onceTip("svit", "Din veckosvit", "Siffran vid flamman visar hur många veckor i rad du har klarat.") : ""}${pz && !done && !started ? pauseCard("h3") : ""}
       ${typeof monthCard === "function" ? monthCard() : ""}
       ${typeof friendsNudge === "function" ? friendsNudge() : ""}${todoOn() ? "" : accountNudge()}${installNudge()}
-      ${homeCards}
+      ${schemaChosen() ? "" : schemaChoiceCard()}${homeCards}
       ${todoCard()}
 </div>${typeof placeSheet === "function" ? placeSheet() : ""}`;
   },
