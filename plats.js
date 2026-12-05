@@ -152,7 +152,7 @@ function placeSheet() {
       <button class="primary wide" data-plaskdone>Klar</button></div>`
     : places().map(p => `<button class="pl-opt ${p.id === cur.id ? "on" : ""}" data-plpick="${p.id}" aria-pressed="${p.id === cur.id}">
       <span class="pl-ic">${icon(p.ic || "hem", 20)}</span><span class="grow"><b>${esc(p.name)}</b><small>${sub(p)}</small></span>${p.id === cur.id ? icon("check", 18) : ""}</button>`).join("")
-      + `<button class="linkbtn2 pl-edit" data-plpage>Ändra platser</button>`}</div></div>`;
+      + `<div class="row between pl-foot"><button class="linkbtn2 pl-edit" data-plpage>Ändra platser</button><button class="linkbtn2" data-pltpl>Eget pass för en plats?</button></div>`}</div></div>`;
 }
 const placeGearChips = (sel, attr) => `<div class="pl-gearpick">${PLACE_GEAR.map(([k, n]) => {
   const on = Array.isArray(sel) && sel.includes(k);
@@ -168,9 +168,7 @@ function placesView() {
       <button class="pl-opt ${all ? "on" : ""}" data-plall><span class="grow"><b>Allt</b><small>Passet körs som i schemat</small></span>${all ? icon("check", 18) : ""}</button>
       ${placeGearChips(all ? [] : p.gear, "data-plgear")}
       <div class="klabel up-kl">Eget pass här</div>
-      <div class="pl-pass">${[["", "Inget, kör dagens pass"], ...L.map(t => [t.id, t.name])].map(([id, n]) =>
-        `<button class="${(p.pass || "") === id ? "on" : ""}" data-plpass="${id}">${esc(n)}</button>`).join("")}</div>
-      ${L.length ? "" : `<p class="muted small">Egna pass skapar du under Träna → Egna pass.</p>`}
+      <button class="vlink" data-pltpl><span class="grow"><b>${p.pass && L.find(t => t.id === p.pass) ? esc(L.find(t => t.id === p.pass).name) : "Inget, dagens pass körs"}</b><small>Egna pass kopplas till en plats under Egna pass</small></span>${icon("right", 18)}</button>
       <button class="primary wide bigbtn" data-plsave>Spara</button>
       ${placeEdit !== "ny" && places().length > 1 ? `<button class="ghost wide dangertext" data-pldel>Ta bort platsen</button>` : ""}</div>`;
   }
@@ -184,12 +182,13 @@ function placesView() {
 }
 
 document.addEventListener("click", ev => {
-  const t = ev.target.closest && ev.target.closest("[data-plopen],[data-plclose],[data-plpick],[data-plaskgear],[data-plaskdone],[data-plpage],[data-plback],[data-pledit],[data-plall],[data-plgear],[data-plpass],[data-plsave],[data-pldel],[data-plskip],[data-plswapnow]");
+  const t = ev.target.closest && ev.target.closest("[data-plopen],[data-plclose],[data-plpick],[data-plaskgear],[data-plaskdone],[data-plpage],[data-plback],[data-pledit],[data-plall],[data-plgear],[data-plpass],[data-plsave],[data-pldel],[data-plskip],[data-plswapnow],[data-pltpl]");
   if (!t) return;
   if (t.matches(".overlay") && ev.target !== t) return;   // klick inne i arket
   ev.stopImmediatePropagation();
   const ds = t.dataset;
-  if (ds.plopen) { placeOpen = ds.plopen; placeAsk = null; }
+  if (ds.pltpl !== undefined) { placeOpen = null; placeAsk = null; placesPage = false; placeEdit = null; placeDraft = null; tab = "pass"; trSheet = "tpls"; }
+  else if (ds.plopen) { placeOpen = ds.plopen; placeAsk = null; }
   else if (ds.plclose !== undefined) { placeOpen = null; placeAsk = null; }
   else if (ds.plpick) {
     const p = placeById(ds.plpick), d = dayById(placeOpen);

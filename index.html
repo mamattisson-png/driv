@@ -1872,6 +1872,15 @@ button.h3-card.h3-head { background: var(--card); padding: 12px 14px; }
 .tr-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tr-tile { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border: 0; border-radius: 16px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; text-align: left; }
 .tr-tile svg { color: var(--accent); flex: none; }
+.tr-tile .grow { display: flex; flex-direction: column; min-width: 0; }
+.tr-tile small { color: var(--muted); font-weight: 400; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tpl-lead { margin: 4px 0 12px; }
+.tplitem + .tplitem { border-top: 1px solid var(--line); }
+.tplitem .tplrow { border-top: 0 !important; }
+.tpl-place { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 6px 10px; border-radius: 10px; border: 1px dashed var(--line-strong); background: none; color: var(--muted); font: 600 13px "Lexend", sans-serif; }
+.tpl-place.on { border-style: solid; border-color: var(--accent); color: var(--accent-text); }
+.tplitem .pl-pass { margin: 0 0 12px; }
+.pl-foot { margin-top: 4px; }
 .todo { margin: 6px 0 12px; padding: 14px 16px 6px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
 .todo-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; }
 .todo .row + .todo-row { border-top: 0; margin-top: 4px; }

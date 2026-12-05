@@ -120,7 +120,7 @@ function traningView() {
       ${completedPassDate(sel) === TODAY ? `<button class="linkbtn2 tp-fix" data-trfix="${sel.id}">${icon("edit", 14)}Korrigera dagens pass</button>` : ""}</section>`;
   const acts = actsOn(TODAY);
   const row = (ic, title, sub, attrs, end = "right") => `<button class="h3-row" ${attrs}><span class="h3-ic">${icon(ic, 18)}</span><span class="grow"><b>${title}</b><small>${sub}</small></span>${icon(end, 18)}</button>`;
-  const tile = (ic, title, attrs) => `<button class="tr-tile" ${attrs}>${icon(ic, 18)}<span>${title}</span></button>`;
+  const tile = (ic, title, attrs, sub = "") => `<button class="tr-tile" ${attrs}>${icon(ic, 18)}<span class="grow"><span>${title}</span>${sub ? `<small>${sub}</small>` : ""}</span></button>`;
   return `<div class="muted small toplabel">Vecka ${weekNo(TODAY)} · ${passGoal(passes)}</div><h1>Träna</h1>
     ${tiles}
     ${list}
@@ -128,10 +128,10 @@ function traningView() {
     <section class="h3-list">${acts.map((a, i) => row("aktivitet", esc(a.name), esc([actLine(a), `${actKcal(a)} kcal`, actCounts(a) ? "+1 pass" : ""].filter(Boolean).join(" · ")), `data-actedit="${i}" data-actdate="${TODAY}"`, "edit")).join("")}</section>` : ""}
     <div class="klabel h3-sec">Mer</div>
     <section class="tr-more">
-      ${tile("aktivitet", "Annan träning", `data-actnew="" data-actdate="${TODAY}"`)}
-      ${tile("search", "Övningar", "data-exlib")}
-      ${tile("upplagg", "Schema", 'data-tab="upplagg"')}
-      ${tile("trana", "Egna pass", 'data-trsheet="tpls"')}
+      ${tile("aktivitet", "Annan träning", `data-actnew="" data-actdate="${TODAY}"`, "Padel, löpning …")}
+      ${tile("search", "Övningar", "data-exlib", "Sök och läs")}
+      ${tile("upplagg", "Schema", 'data-tab="upplagg"', esc(S.plan.free ? "Inget schema" : PROGRAMS[S.plan.program || "ppl"].name))}
+      ${tile("trana", "Egna pass", 'data-trsheet="tpls"', tpls().length ? esc(tpls().map(p => p.name).join(", ")) : "Jobbet, hemma, resan")}
     </section>
     ${trSheet === "dailys" ? dailysSheet() : trSheet === "tpls" ? tplSheet() : ""}`;
 }
@@ -194,32 +194,52 @@ function fixView(d) {
     ${pastLog(d, w, true)}
     <button class="primary wide bigbtn fixdone" data-fixdone>Klar</button>`;
 }
-let tplNew = null;   // { name, gear } medan ett eget pass skapas
+let tplNew = null;   // { name, gear, place } medan ett eget pass skapas
+let tplPlaceOpen = null;   // det egna pass vars platsval är utfällt
+// Ett eget pass kan höra till en plats: då körs det i stället för dagens pass när man väljer platsen i Anpassa.
+// Kopplingen sparas på platsen (place.pass) men ställs in här, på ett ställe.
+const tplPlace = id => typeof places === "function" ? places().find(p => p.pass === id) : null;
+function setTplPlace(id, placeId) {
+  for (const p of places()) if (p.pass === id) delete p.pass;
+  const p = placeId && placeById(placeId);
+  if (p) p.pass = id;
+}
+const tplPlaceChips = (sel, attr) => `<div class="pl-pass">${[["", "Ingen särskild"], ...places().map(p => [p.id, p.name])].map(([id, n]) =>
+  `<button class="${(sel || "") === id ? "on" : ""}" ${attr}="${id}">${esc(n)}</button>`).join("")}</div>`;
 function tplSheet() {
   const L = tpls();
-  const form = tplNew ? `<section class="card tplnew"><label class="field">Namn<input id="tplnewname" maxlength="30" value="${esc(tplNew.name)}" placeholder="Till exempel Jobbet"></label>
+  const form = tplNew ? `<section class="card tplnew"><label class="field">Namn<input id="tplnewname" maxlength="30" value="${esc(tplNew.name)}" placeholder="Till exempel Jobbets gym"></label>
+      <div class="klabel up-kl">Var kör du det?</div>${tplPlaceChips(tplNew.place, "data-tplnewplace")}
+      <div class="muted small">Väljer du en plats körs passet när du tränar där.</div>
       <div class="row sheetbtns"><button class="grow" data-tplnewcancel>Avbryt</button><button class="grow primary" data-tplcreate>Skapa och välj övningar</button></div></section>`
     : `<button class="primary wide" data-tplnew>${icon("plus", 16)}Skapa eget pass</button>`;
   return `<div class="overlay" data-trsheet=""><div class="sheet tplsheet" role="dialog" aria-label="Egna pass">
     <div class="row between"><div><span class="klabel">Utanför schemat</span><h2 class="sheeth">Egna pass</h2></div>
       <button class="small ghost iconbtn" data-trsheet="" aria-label="Stäng">${icon("close", 18)}</button></div>
-    ${L.length ? `<section class="h3-list">${L.map(p => `<div class="h3-row tplrow"><button class="grow tplopen" data-tplopen="${p.id}"><b>${esc(p.name)}</b>
+    <p class="muted small tpl-lead">Pass utanför schemat, till exempel för jobbets gym eller hemma. Koppla passet till en plats, så körs det när du tränar där.</p>
+    ${L.length ? `<section class="h3-list">${L.map(p => { const pl = tplPlace(p.id); return `<div class="tplitem"><div class="h3-row tplrow"><button class="grow tplopen" data-tplopen="${p.id}"><b>${esc(p.name)}</b>
         <small>${GEAR_SETS[p.gearSet] ? `${GEAR_SETS[p.gearSet][0]} · ` : ""}${p.ex.length} ${p.ex.length === 1 ? "övning" : "övningar"}${p.ex.length ? ` · ${esc(p.ex.slice(0, 3).map(e => EX[e.id] ? EX[e.id].name : e.id).join(", "))}${p.ex.length > 3 ? " …" : ""}` : ""}</small></button>
-      ${p.ex.length ? `<button class="small primary" data-focusstart="${p.id}" aria-label="Starta ${esc(p.name)}">${icon("play", 14)}Starta</button>` : ""}</div>`).join("")}</section>` : `<p class="muted small">Pass utanför schemat, till exempel ett för jobbets gym eller ett utan vikter hemma.</p>`}
+      ${p.ex.length ? `<button class="small primary" data-focusstart="${p.id}" aria-label="Starta ${esc(p.name)}">${icon("play", 14)}Starta</button>` : ""}</div>
+      <button class="tpl-place ${pl ? "on" : ""}" data-tplplace="${p.id}" aria-expanded="${tplPlaceOpen === p.id}">${icon(pl ? (pl.ic || "hem") : "hem", 14)}${pl ? `Körs på ${esc(pl.name)}` : "Ingen plats · koppla till en plats"}${icon(tplPlaceOpen === p.id ? "up" : "down", 14)}</button>
+      ${tplPlaceOpen === p.id ? tplPlaceChips(pl && pl.id, `data-tplsetplace="${p.id}" data-pl`) : ""}</div>`; }).join("")}</section>` : ""}
     ${form}
     <div class="muted small">Du kan också spara ett avslutat pass som eget pass.</div></div></div>`;
 }
 document.addEventListener("click", ev => {
-  const t = ev.target.closest && ev.target.closest("[data-tplnew],[data-tplnewcancel],[data-tplcreate]");
+  const t = ev.target.closest && ev.target.closest("[data-tplnew],[data-tplnewcancel],[data-tplcreate],[data-tplnewplace],[data-tplplace],[data-tplsetplace]");
   if (!t) return;
   ev.stopImmediatePropagation();
   const ds = t.dataset, f = document.getElementById("tplnewname");
   if (tplNew && f) tplNew.name = f.value;
-  if (ds.tplnew !== undefined) tplNew = { name: "" };
+  if (ds.tplnewplace !== undefined) tplNew.place = ds.tplnewplace || null;
+  else if (ds.tplplace !== undefined) tplPlaceOpen = tplPlaceOpen === ds.tplplace ? null : ds.tplplace;
+  else if (ds.tplsetplace !== undefined) { setTplPlace(ds.tplsetplace, ds.pl); tplPlaceOpen = null; save(); }
+  else if (ds.tplnew !== undefined) tplNew = { name: "", place: null };
   else if (ds.tplnewcancel !== undefined) tplNew = null;
   else if (ds.tplcreate !== undefined) {
     const name = (tplNew.name || "").trim().slice(0, 30) || `Eget pass ${tpls().length + 1}`, id = "tpl-" + Date.now().toString(36);
     tpls().push({ id, type: "full", name, named: true, own: true, ex: [] });
+    if (tplNew.place) setTplPlace(id, tplNew.place);
     tplNew = null; trSheet = null; save();
     openLibrary({ kind: "workout", target: id, compose: true }); render(); return;
   }
