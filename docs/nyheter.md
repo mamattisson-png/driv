@@ -8,6 +8,11 @@ samlar ändringar som ännu inte är släppta och syns bara för utvecklaren til
 
 ## Nästa version
 
+## Version 0.14 · 12 december 2026
+
+- När du trycker på Starta väljer du hela eller kort pass, var du tränar eller ett av dina egna pass, till exempel för jobbets gym.
+- Som ny väljer du själv ditt schema, eller tar hjälp att hitta ett. Inget schema är förvalt.
+
 ## Version 0.13 · 5 december 2026
 
 - Pågående pass, vilan och menyn är en och samma ruta längst ner. Därifrån fortsätter du passet med ett tryck.
