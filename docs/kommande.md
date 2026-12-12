@@ -174,6 +174,8 @@ Senast uppdaterad: 2026-11-06. Status bygger på dokumenterade publiceringar och
 | 171 | Sidan Ditt mål: mål, kalorimål och värden på ett ställe; Inställningar har en rad dit | Kost | Hög | Klar | Alla |
 | 172 | Enklare Träna (utan schemaruta och förklaringstexter, Mer som fyra rutor), tydligare välkomsttexter och schema (När det passar, Fasta veckodagar, Passen i ordning) | Design | Medel | Klar | Alla |
 | 173 | Pågående pass, vilotimern och menyn i en ruta nertill; Test-knappen i testläget hamnar inte över vilotimern | Träna | Medel | Klar | Alla |
+| 174 | Startval: Starta öppnar ett ark med pass (dagens eller eget), tid och plats; raden Anpassa och Eget pass per plats borttagna | Träna | Hög | Klar | Alla |
+| 175 | Inget förvalt schema för nya användare: Hem och Träna visar Välj ditt schema med Hjälp mig välja och Jag väljer själv | Träna | Hög | Klar | Alla |
 
 ## Detaljer och acceptanskriterier
 

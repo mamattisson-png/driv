@@ -52,6 +52,7 @@ def page(browser, base_url):
     ctx.route("**/config.js", lambda r: r.fulfill(body="window.DRIV_CONFIG = {};", content_type="application/javascript"))
     ctx.route("https://world.openfoodfacts.org/**", lambda r: r.fulfill(
         json=OFF_PRODUCT if "7310000000001" in r.request.url else {"status": 0}))
+    ctx.add_init_script("window.__directStart = true")   # startarket (plats.js) testas för sig
     pg = ctx.new_page()
     pg.set_default_timeout(int(os.environ.get("PW_TIMEOUT", "30000")))
     pg.errors = []
@@ -69,11 +70,10 @@ def open_app(page, init_script=None):
     return page
 
 
-def finish_setup(page, todo=False):
-    """Kom igång: rakt in i appen med förvalt schema. Kom igång-listan på Hem döljs om inte todo=True."""
+def finish_setup(page, todo=False, schema=True):
+    """Kom igång: rakt in i appen. schema=True väljer standardschemat; Kom igång-listan på Hem döljs om inte todo=True."""
     page.click("[data-peek]")
-    if not todo:
-        page.evaluate("S.todo.hidden = true; save(); render()")
+    page.evaluate(f"S.todo.schema = {'true' if schema else 'false'}; S.todo.hidden = {'false' if todo else 'true'}; save(); render()")
 
 
 def used(page, n=1):

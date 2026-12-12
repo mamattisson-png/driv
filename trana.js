@@ -62,6 +62,10 @@ function ring(pct, size = 64, cls = "") {
 
 function traningView() {
   if (S.plan.free) return freeTrainView();
+  if (!schemaChosen()) return `<div class="muted small toplabel">Vecka ${weekNo(TODAY)}</div><h1>Träna</h1>${schemaChoiceCard()}
+    <div class="klabel h3-sec">Mer</div><section class="tr-more">${[["aktivitet", "Annan träning", `data-actnew="" data-actdate="${TODAY}"`], ["search", "Övningar", "data-exlib"], ["trana", "Egna pass", 'data-trsheet="tpls"']]
+      .map(([ic, t, a]) => `<button class="tr-tile" ${a}>${icon(ic, 18)}<span>${t}</span></button>`).join("")}</section>
+    ${trSheet === "tpls" ? tplSheet() : ""}`;
   const t = todaysPass(), d = t.d, w = t.w, done = w && w.done, started = !done && (t.active || (w && Object.values(w.sets).some(a => a.some(x => x && x.ok))));
   const passes = weekSummary(weekStart(TODAY)).passes, n = S.plan.days.length;
   const dayCard = `<section class="card daypass" aria-label="${passLabel(t)}">

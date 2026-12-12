@@ -44,7 +44,7 @@ def test_render_and_navigation_clear_editing_mode(page):
 def test_ok_remains_in_reduced_mobile_visual_viewport(browser,base_url):
     ctx=browser.new_context(is_mobile=True,has_touch=True,viewport={'width':390,'height':844})
     ctx.route('**/config.js',lambda r:r.fulfill(body='window.DRIV_CONFIG={};',content_type='application/javascript'))
-    pg=ctx.new_page();pg.base_url=base_url
+    ctx.add_init_script('window.__directStart = true');pg=ctx.new_page();pg.base_url=base_url
     try:
         workout(pg)
         pg.locator('.fset.active input[data-f="kg"]').fill('25')

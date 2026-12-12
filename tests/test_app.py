@@ -2288,21 +2288,27 @@ def test_valkomstsidan_kom_igang_och_logga_in(page):
     page.click('.login [data-welcomelogin="create"]')
     assert "Skapa konto" in page.inner_text(".login h1")
     page.click('.login .backbtn')
-    # Kom igång: rakt in på Hem utan frågor, med Kom igång-listan och utan rundtur
-    finish_setup(page, todo=True)
-    assert page.evaluate("[tab, S.plan.program, S.plan.days.length]") == ["idag", "ppl", 3]
+    # Kom igång: rakt in på Hem utan frågor och utan förvalt schema, med Kom igång-listan och utan rundtur
+    finish_setup(page, todo=True, schema=False)
+    assert page.evaluate("tab") == "idag"
     assert page.locator(".tour-offer").count() == 0
+    # Inget pass att starta förrän schemat är valt: man tar hjälp eller väljer själv
+    assert page.locator(".h3-passcard").count() == 0 and "Välj ditt schema" in page.inner_text(".schemachoice")
+    assert page.locator(".schemachoice [data-phopen]").count() == 1
     todo = page.inner_text(".todo")
-    assert "Välj hur du vill träna" in todo and "Ställ in ditt mål" in todo and "Spara dina framsteg" in todo
-    # Schemat sparat och målet valt bockas av; Dölj tar bort listan
-    page.click('.todo [data-tab="upplagg"]')
+    assert "Ställ in ditt mål" in todo and "Spara dina framsteg" in todo and "schema" not in todo
+    go(page, "pass")
+    assert "Välj ditt schema" in page.inner_text(".schemachoice") and page.locator(".tp-acts").count() == 0
+    # Jag väljer själv: schemat sparas och passet står på Hem
+    page.click('.schemachoice [data-tab="upplagg"]')
     page.click("[data-savesetup]")
     go(page, "idag")
-    assert page.locator(".todo-row.ok").count() == 1
+    assert page.locator(".schemachoice").count() == 0 and page.locator(".h3-passcard").count() == 1
+    assert page.locator(".todo-row.ok").count() == 0
     page.click('.todo [data-tab="varden"]')
     page.click('[data-goalpick="cut"]')
     go(page, "idag")
-    assert page.locator(".todo-row.ok").count() == 2
+    assert page.locator(".todo-row.ok").count() == 1
     page.click("[data-todohide]")
     assert page.locator(".todo").count() == 0
 
@@ -3175,14 +3181,12 @@ def test_egna_pass_filter_och_kort_pass(page):
     go(page, "pass")
     d = page.evaluate("todaysPass().d.id")
     before = page.evaluate(f"JSON.stringify(dayById('{d}').ex)")
-    # Kort pass (under Anpassa, efter första passet): basövningarna, två set var; av igen ger passet som innan
-    assert page.locator(".tp-adj").count() == 0
-    used(page)
-    page.click(".tp-adj")
+    # Kort pass väljs när passet startas: basövningarna, två set var; Hela passet ger passet som innan
+    page.evaluate("window.__directStart = false")
+    page.click('.tp-acts [data-focusstart]')
     page.click('[data-pshortset="1"]')
     assert all(s <= 2 for s in page.evaluate(f"dayById('{d}').ex.map(e => +e.sets)"))
     assert not any(page.evaluate(f"dayById('{d}').ex.map(e => ISOLATION.has(e.id))"))
-    assert "kort" in page.inner_text(".tp-adj")
     page.click('[data-pshortset="0"]')
     assert page.evaluate(f"JSON.stringify(dayById('{d}').ex)") == before
     # Sparat eller avbrutet pass återställer mallen

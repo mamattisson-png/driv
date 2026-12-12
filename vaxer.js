@@ -23,7 +23,6 @@ const todoOn = () => !!(S.todo && !S.todo.hidden);
 function todoCard() {
   if (!todoOn()) return "";
   const items = [
-    [S.todo.schema, "Välj hur du vill träna", `Nu: ${esc(S.plan.free ? "inget schema" : PROGRAMS[S.plan.program || "ppl"].name)}, ${S.plan.count} pass i veckan`, 'data-tab="upplagg"'],
     [S.profileSet === true, "Ställ in ditt mål", "Kalorimålet bygger nu på standardvärden", 'data-tab="varden"'],
     ...(sbEnabled ? [[account.step === "in", "Spara dina framsteg", "Skapa ett konto eller logga in", "data-gokonto"]] : []),
   ];
@@ -32,6 +31,11 @@ function todoCard() {
   return `<section class="todo"><div class="row between"><span class="klabel accent">Kom igång · ${done} av ${items.length}</span><button class="linkbtn2" data-todohide>Dölj</button></div>
     ${items.map(([ok, t, s, a]) => `<button class="todo-row ${ok ? "ok" : ""}" ${a}><span class="todo-c">${ok ? icon("check", 14) : ""}</span><span class="grow"><b>${t}</b><small>${ok ? "Klart" : s}</small></span>${ok ? "" : icon("right", 18)}</button>`).join("")}</section>`;
 }
+// Inget förvalt schema: en ny användare väljer själv eller tar hjälp. Kortet står där passet annars står, på Hem och Träna.
+const schemaChosen = () => !(S.todo && S.todo.schema === false);
+const schemaChoiceCard = () => `<section class="card schemachoice"><span class="klabel accent">Träning</span><h2>Välj ditt schema</h2>
+  <p class="muted">Svara på några frågor så föreslår vi ett, eller välj själv.</p>
+  <button class="primary wide bigbtn" data-phopen>Hjälp mig välja</button><button class="wide" data-tab="upplagg">Jag väljer själv</button></section>`;
 // En förklaring som visas en gång, där det nya syns
 function onceTip(key, title, text) {
   if ((S.seen || {})[key]) return "";
